@@ -8,6 +8,31 @@ for(const [,f] of fs.readFileSync('web/index.html','utf8').matchAll(/<script def
 vm.runInContext(`(async()=>{
 await init()
 assert.equal(volumes.length,15)
+const visaEntries=index.filter(x=>x.source==='far-list')
+assert.equal(visaEntries.length,177)
+const groups=visaEntries.flatMap(x=>x.groups)
+assert.equal(groups.length,201)
+assert.equal(groups.filter(g=>g.notes.length===0).length,1)
+assert.equal(groups.filter(g=>g.notes.some(s=>/informe/i.test(s))).length,193)
+for(const g of groups){
+ assert(g.p>=9&&g.end>=g.p&&g.end<=108&&g.packs.length)
+ assert(g.notes.length||g.code==='23B05')
+}
+assert.equal(new Set(volumes.map(v=>v.digest)).size,15)
+assert(!volumes.some(v=>v.digest.startsWith('e3b0c44298fc')))
+assert(cexsilLink().includes('ClientDebugLevel=1&amp;USUARIO=REINICIAR'))
+assert(cexsilLink().includes('noopener noreferrer'))
+assert(visaEntries[11].groups[0].notes.join(' ').includes('10⁹/l'))
+assert(visaEntries[12].groups[1].packs[0].includes('ELIQUIS 5 MG'))
+assert(visaEntries[52].search.includes('oralair'))
+assert(visaEntries[156].criteria.includes('mayor de 30'))
+assert(visaEntries[156].criteria.includes('no en monoterapia'))
+assert(visaEntries[106].groups[1].packs[0].includes('ADULTOS'))
+for(const x of visaEntries)for(const g of x.groups){
+ const html=itemDetails(x)
+ for(const n of g.notes)assert(html.includes(esc(n)),x.term)
+ assert(html.includes('page='+g.p),x.term)
+}
 assert.equal(passages.length,176)
 assert.equal(passages.filter(t=>t.mode==='art').length,145)
 for(const v of volumes){
@@ -89,6 +114,10 @@ for(const lang of [false,true]){
   go('catalog',{tab:pattern==='503425'?'pro':'far',filter:pattern})
   assert(indexedCatalog().includes(pattern==='503425'?pattern:'SEMAGLUTIDA'))
  }
+ go('catalog',{tab:'far',filter:'endocrinología semaglutida'})
+ assert(indexedCatalog().includes('SEMAGLUTIDA'))
+ go('catalog',{tab:'far',filter:'140990'})
+ assert(indexedCatalog().includes('UROMUNE'))
  go('catalog',{tab:'ort',filter:'709'})
  assert(ortCatalog().includes('SRM 040A'))
  toolAction('product','SRM 040A')

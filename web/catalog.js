@@ -13,7 +13,7 @@ const shelf=()=>'<div class="cat-shelf">'+docChoices().filter(([k])=>k!=='sns').
 const familyFilters=()=>select('family',[['',tr('Todas las familias','Familia guztiak')],...[...new Map(products.map(v=>v.family))].map(([es,e])=>[es,tr(es,e)]).sort((a,b)=>a[1].localeCompare(b[1]))],productFamily)+select('visaFilter',[['',tr('Visado vasco','Euskadiko bisatua')],['SI',tr('Con visado','Bisatuarekin')],['NO',tr('Sin visado según tabla','Taulan bisaturik ez')],['?',tr('Por confirmar','Egiaztatzeko')]],visibility)
 function catalogHeader(){
  const ort=tab==='ort'
- const prompt=ort?tr('Código actual, anterior o producto','Oraingo kodea, aurrekoa edo produktua'):tab==='pro'?tr('Código, producto o empresa','Kodea, produktua edo enpresa'):tr('Principio activo, marca o ATC','Printzipio aktiboa, marka edo ATC')
+ const prompt=ort?tr('Código actual, anterior o producto','Oraingo kodea, aurrekoa edo produktua'):tab==='pro'?tr('Código, producto o empresa','Kodea, produktua edo enpresa'):tr('Fármaco, marca, ATC o requisito','Botika, marka, ATC edo baldintza')
  const filters=ort?familyFilters():tab==='pro'?select('nutri',[['',tr('Todos los grupos','Talde guztiak')],...[...new Set(index.map(x=>x.group).filter(Boolean))].sort().map(g=>[g,g])],nutriGroup):''
  return (ort?shelf():'')+'<div class="controls cat-filters">'+input('filter',prompt,filter)+filters+'</div>'
 }
@@ -108,13 +108,15 @@ function productDetail(v,start){
  '<div class="actions">'+quickCard('ort-ec')+quickCard('ort-renovar')+'</div>'+originals(original+sourceBtn('ort1','BOE · Anexo VI','#anvi:~:text='+encodeURIComponent(v.code)))+'</article>'
 }
 function indexedRow(x){
- const meta=x.cn?[x.company,x.group]:[x.atc,...(x.brands||[])]
+ const meta=x.cn?[x.company,x.group]:[x.atc,...(x.brands||[]),tr('p. ','or. ')+x.page,x.groups?.length>1?x.groups.length+tr(' grupos',' talde'):'']
  return btn('ix:'+index.indexOf(x),icon(x.cn?'pro':'far',19)+'<span>'+esc(x.cn?x.cn+' · '+x.pack:x.term)+'<small>'+esc(meta.filter(Boolean).join(' · ')||src[x.source].title)+'</small></span><b>›</b>','indexrow')
 }
 function indexedCatalog(){
  const words=norm(filter).split(' ').filter(t=>t&&!['de','del','la','para','visado','codigo'].includes(t))
- const rows=index.filter(x=>x.source===tab+'-list'&&(!nutriGroup||x.group===nutriGroup)&&words.every(w=>x.search.includes(w)))
- return resultHead(rows.length)+(rows.length?'<div class="box">'+rows.slice(0,limit).map(indexedRow).join('')+'</div>'+more(rows.length):emptyCatalog())+
+ if(sensitive(filter))return block()
+ const rows=index.filter(x=>x.source===tab+'-list'&&(!nutriGroup||x.group===nutriGroup)&&words.every(w=>x.search.includes(w)||x.criteria?.includes(w)))
+ if(tab==='far'&&words.length)rows.sort((a,b)=>Number(words.every(w=>b.search.includes(w)))-Number(words.every(w=>a.search.includes(w))))
+ return resultHead(rows.length)+(tab==='far'?'<p class="meta">'+tr('Busca por marca, presentación, ATC, especialidad o requisito.','Bilatu marka, aurkezpena, ATC, espezialitatea edo baldintza.')+'</p>':'')+(rows.length?'<div class="box">'+rows.slice(0,limit).map(indexedRow).join('')+'</div>'+more(rows.length):emptyCatalog())+
  info(tr('Listado de Euskadi de 01/12/2026. Abre la ficha para comprobar los datos y las condiciones disponibles. La financiación requiere valorar cada caso.','Euskadiko 2026/12/01eko zerrenda. Ireki fitxa datuak eta eskuragarri dauden baldintzak ikusteko. Finantzaketa kasuan kasu baloratu behar da.'))+controlLine('gv/med')+originals(sourceBtn(tab+'-list')+sourceBtn('far-gv'))
 }
 function itemDetails(x){
@@ -125,6 +127,7 @@ function itemDetails(x){
  const meta=diet?[[tr('Código nacional','Kode nazionala'),x.cn],[tr('Grupo','Taldea'),x.group],[tr('Presentación','Aurkezpena'),x.pack],[tr('Empresa','Enpresa'),x.company]]:[['ATC',x.atc],[tr('Marcas identificadas','Identifikatutako markak'),x.brands?.join(' · ')]]
  return '<section class="box pad ortDetail"><div class="actions noprint">'+goBack()+btn('print',icon('print',16)+tr('Imprimir','Inprimatu'),'mini')+'</div><h2>'+esc(diet?x.term.split(' · ')[1]:x.term)+'</h2><p class="meta">'+esc(src[x.source].title)+' · '+tr('pág. ','or. ')+x.page+'</p><div class="results">'+meta.filter(([,v])=>v).map(pair=>dataRow(...pair)).join('')+'</div>'+
  info(diet?tr('Confirma que el envase y el código coinciden con la prescripción. Comprueba indicación, vía de administración e informe antes del visado.','Egiaztatu ontzia eta kodea preskripzioarekin bat datozela. Begiratu indikazioa, administrazio bidea eta txostena bisatu aurretik.'):tr('Figura en el índice vasco de visado. La inclusión del principio activo no acredita la financiación de todas sus presentaciones ni indicaciones.','Euskadiko bisatu aurkibidean dago. Printzipio aktiboa agertzeak ez du aurkezpen eta indikazio guztien finantzaketa bermatzen.'))+
+ (diet?'':visaDetails(x))+
  (matches.length?heading(tr('Presentaciones con ficha local','Tokiko fitxadun aurkezpenak'))+matches.map(m=>'<section class="localref"><h3>'+esc(m.name)+'</h3><p>'+esc(eu?m.eu:m.financing)+'</p>'+btn('drug:'+m.cn,'CN '+m.cn+' · CIMA / BIFIMED','mini')+'</section>').join(''):'')+
  (!diet?'<div class="actions">'+(activeId!=null?btn('selectactive:'+activeId,tr('Buscar presentaciones en CIMA','Bilatu aurkezpenak CIMAn'),'primary'):'')+jump('live','live',tr('Contrastar código nacional','Egiaztatu kode nazionala'))+'</div>':'')+
  heading(tr('Guías de Inspección','Ikuskaritza gidak'))+rows(cardsForEntry.map(id=>byId[id]),true)+originals(sourceBtn(x.source,src[x.source].title,'#page='+x.page)+sourceBtn('far-gv'))+'</section>'

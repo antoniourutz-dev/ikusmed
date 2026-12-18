@@ -151,7 +151,7 @@ async function loadCN(){
  el.innerHTML=checkedAt(r)+'<p>'+esc(v.name)+'</p>'+table.map(([t,d])=>dataRow(t,d||tr('Sin dato','Daturik ez'))).join('')+((v.revoked||v.suspended)?info(tr('Revisa el estado de suspensión o revocación en CIMA.','Egiaztatu etendura edo ezeztapena CIMAn.'),true):'')+(v.url?originals(link(v.url,tr('Ficha técnica','Fitxa teknikoa')+' · CIMA ↗','mini')):'')
  if(k==='cima'){
  const related=bySubstance(v.active)
- if(related.length)el.innerHTML+='<div class="cross">'+tr('Coincidencias en el índice de visados de Euskadi','Euskadiko bisatuen aurkibideko emaitzak')+related.map(ixLink).join('')+'<small>'+tr('Comprueba indicación, formulación y presentación en el PDF vigente.','Egiaztatu indikazioa, formulazioa eta aurkezpena indarreko PDFan.')+'</small></div>'
+ if(related.length)el.innerHTML+='<div class="cross">'+tr('Coincidencias en el índice de visados de Euskadi','Euskadiko bisatuen aurkibideko emaitzak')+related.map(ixLink).join('')+'<small>'+tr('Abre la ficha de visado y contrasta indicación, formulación y presentación.','Ireki bisatuaren fitxa eta egiaztatu indikazioa, formulazioa eta aurkezpena.')+'</small></div>'
  }
  if(v.locale==='/eu')el.innerHTML+='<div class="actions">'+link(makeBif(code).replace('/farmacia/','/eu/farmacia/'),tr('Consulta realizada en el portal EU de BIFIMED','Kontsulta BIFIMEDeko EU atarian egin da'),'textbtn')+'</div>'
  if(v.indications?.length)el.innerHTML+='<details><summary>'+tr('Resoluciones por indicación','Indikazioaren araberako ebazpenak')+'</summary>'+v.indications.map(([ind,status,decision])=>'<p>'+esc(ind)+'</p><b>'+esc(status)+'</b><p>'+esc(decision)+'</p>').join('<hr>')+'</details>'

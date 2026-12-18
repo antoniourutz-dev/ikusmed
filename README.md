@@ -44,3 +44,11 @@ La ruta `#normas` busca en la selección local de `web/normas.json`. Un enlace c
 El corte de 18/12/2026 contiene 145 artículos de diez disposiciones, 19 bases de la convocatoria de adherencia de 2026 y una selección de la Directriz 1/2026 (instrucciones 1, 2, 3, 9 y 10 en ES y EU) y del apartado de diagnóstico de los dos protocolos de dietéticos. No incluye disposiciones finales, modificaciones posteriores, todas las instrucciones, tablas de importes ni formularios. Los textos se muestran en el idioma de la publicación extraída. Los PDF se han convertido a texto automáticamente y requieren cotejo profesional.
 
 Cada volumen guarda el identificador de fuente de web/data, su huella SHA-256, la página inicial de cada apartado y el texto. Para actualizar, contrastar el PDF de origen y su vigencia, volver a extraer el contenido si cambia, separar las columnas por idioma, revisar cortes y numeración (incluido 19 bis), actualizar el corte y las pruebas. No sustituir la edición sin comprobar las remisiones de las fichas. La compilación de producción no descarga ni modifica documentación oficial.
+
+## Visados de Euskadi
+
+La selección de 01/12/2026 se conserva en `web/visados.json`. La fuente far-list del catálogo identifica la edición. El campo digest guarda la huella SHA-256 de los bytes del PDF original calculada antes de procesarlo. La unión por nombre y página mantiene separadas las entradas homónimas. Cada grupo conserva página inicial y final, código, líneas de presentación y condiciones en el orden de lectura de la columna. Los rótulos son ayudas de lectura. La extracción documental requiere cotejo y no evalúa una prescripción ni resuelve la financiación.
+
+Al cambiar la edición, revisar encabezamientos, filas partidas, celdas compartidas y valores con superíndices. Verificar los grupos de anticoagulantes, la discrepancia de semaglutida, las autovacunas de la página 106 y el colector de la 102. No deducir requisitos de una celda vacía. Actualizar conjuntamente índice, fichas, páginas, edición y pruebas.
+
+El acceso a CEXSIL es un enlace externo de intranet. Gestionar las credenciales exclusivamente en el entorno corporativo autorizado. IkusMed no almacena ni transmite contraseñas.

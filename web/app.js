@@ -240,6 +240,7 @@ $('#modal').addEventListener('cancel',e=>{e.preventDefault();closeCard()})
 window.addEventListener('popstate',route)
 async function init(){
  try{
+ const visas=fetch('visados.json').then(r=>r.json()).catch(()=>null)
  const texts=fetch('normas.json').then(r=>r.json()).catch(()=>[])
  const files=await Promise.all(['it','far','ort','ayu','cen','ges','viajes','presentaciones','establecimientos'].map(k=>fetch('data/'+k+'.json').then(r=>r.json())))
  const directoryData=files.pop();meds=files.pop();let group=new Map()
@@ -261,6 +262,7 @@ async function init(){
  group.get(src.nom.url).areas.push('far','pro')
  for(let k of ['norm','bopv','boe'])group.get(src[k].url).areas.push(...Object.keys(areas))
  group.get(src['far-list'].url).areas.push('far','pro');group.get(src['pro-list'].url).areas.push('pro')
+ attachVisas(await visas)
  indexTexts(await texts)
  saved=saved.filter(k=>byId[k]);for(let k in flags)if(!byId[k])delete flags[k]
  route()
