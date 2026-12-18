@@ -1,0 +1,11 @@
+.concertRow{display:flex;align-items:center;text-align:left;justify-content:space-between;width:100%;padding:14px 18px;gap:12px;background:transparent;color:inherit;border:0;line-height:1.4;overflow-wrap:anywhere}
+.concertRow+.concertRow{border-top:1px solid #dfe7ea}
+.concertRow:hover,.concertRow:focus-visible{background:#edf8f6}
+.concertRow small{display:block;font-size:.92rem;margin-top:3px}
+.concertRow svg{flex:none;color:var(--act)}
+.concertBody{padding:clamp(16px,3vw,30px);margin:16px 0;line-height:1.55;overflow-wrap:anywhere}
+.concertBody h2{margin:0 0 6px}
+.concertBody strong{color:var(--act)}
+.concertBody dt{font-weight:700;border-top:1px solid #dfe7ea;padding-top:12px}
+.concertBody dd{margin:3px 0 14px;max-width:85ch}
+.concertBody small{display:block;font-size:.9rem}

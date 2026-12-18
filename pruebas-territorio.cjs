@@ -7,6 +7,26 @@ const env=vm.createContext({document:dom,window:surface,innerWidth:1350,location
 for(const [,f] of fs.readFileSync('web/index.html','utf8').matchAll(/<script defer src="([^"?]+)/g))vm.runInContext(fs.readFileSync('web/'+f,'utf8'),env,{filename:f})
 vm.runInContext(`(async()=>{
 await init()
+assert.equal(new Set(concertEntries.map(e=>e.id)).size,concertEntries.length)
+assert.equal(concertEntries.filter(e=>!e.group).length,11)
+assert(!/electrocardiogra|electromiogra|\\b(?:EMG|ECG)\\b/i.test(JSON.stringify(concertEntries)))
+for(const e of concertEntries){
+ location.hash='#conciertos/'+e.id
+ route()
+ assert(pageIntro().includes(e.title)&&pageIntro().includes(e.group?'abril de 2023':'26/02/2025'),e.id)
+}
+assert(concertFind('R13.12').some(e=>e.id==='orofaringea'))
+assert(concertFind('oxigeno').some(e=>e.id==='oxigeno'))
+assert(concertFind('logopedia disfonia').some(e=>e.id==='disfonia'))
+go('results',{term:'disfonia'})
+assert(results().includes('concert:disfonia'))
+dispatch('concert','disfonia')
+assert.equal(location.hash,'#conciertos/disfonia')
+assert(pageIntro().includes('37 sesiones')&&pageIntro().includes('exceptuada'))
+go('conciertos',{filter:'TIS 12345678'})
+assert.equal(concertList(),block())
+go('home')
+console.log('Fichas de conciertos comprobadas',concertEntries.length)
 assert.equal(volumes.length,15)
 const visaEntries=index.filter(x=>x.source==='far-list')
 assert.equal(visaEntries.length,177)
@@ -91,7 +111,7 @@ assert.deepEqual(Array.from(variants(products.find(x=>x.code==='PIT 000A')),x=>[
 assert(variants(products.find(x=>x.code==='PSA 020A')).some(r=>r.check&&!r.amounts.length))
 for(const lang of [false,true]){
  eu=lang
- for(const h of ['home','normas','services','dir','dir/stores','dva','ort','catalog/ort','catalog/far','live','calc/ort/SRM040A','sources','ayu','tools','guide']){
+ for(const h of ['home','conciertos','conciertos/afasia','normas','services','dir','dir/stores','dva','ort','catalog/ort','catalog/far','live','calc/ort/SRM040A','sources','ayu','tools','guide']){
   location.hash='#'+h
   route()
   const html=pageIntro()

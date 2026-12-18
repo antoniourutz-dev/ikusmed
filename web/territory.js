@@ -7,7 +7,7 @@ const official=()=>link(ext(eu?'insEU':'dir'),icon('book',17)+tr('Inspección m�
 const jump=(k,i,t)=>btn('go:'+k,icon(i,17)+(t||label(k)),'mini')
 const toOrth=()=>btn('cat:ort',icon('ort',18)+tr('Catálogo ortoprotésico','Ortoprotesien katalogoa'),'mini')
 const cexsilLink=()=>link('https://cexsilweb.portal.ss/cexsil.html?ClientDebugLevel=1&USUARIO=REINICIAR','CEXSIL · '+tr('Red interna','Barne-sarea')+' ↗','mini')
-const strip=()=>'<div class="territory noprint">'+official()+jump('dir','tel')+toOrth()+jump('dva','file')+cexsilLink()+'</div>'
+const strip=()=>'<div class="territory noprint">'+official()+jump('dir','tel')+toOrth()+jump('conciertos','book')+jump('dva','file')+cexsilLink()+'</div>'
 const links=ks=>'<div class="actions">'+ks.map(k=>Array.isArray(k)?sourceBtn(...k):sourceBtn(k)).join('')+'</div>'
 const quickCard=(id,title)=>btn('open:'+id,esc(title||txt(byId[id]).q),'mini')
 const contactTypes={
@@ -93,7 +93,7 @@ function servicePage(){
  [tr('Visado farmacéutico','Farmazia bisatua'),jump('far','far')+sourceBtn('pf',tr('Prestaciones farmacéuticas','Farmazia prestazioak'))+jump('live','live')],
  [tr('Tarjeta provisional de aparcamiento','Behin-behineko aparkatze txartela'),quickCard('ayu-tarjeta')+sourceBtn('ayu5',tr('Decreto 50/2016','50/2016 Dekretua'))],
  [label('dva'),jump('dva','file',tr('Guías y solicitudes','Gidak eta eskaerak'))+sourceBtn('va-cita',tr('Cita previa','Hitzordua'))],
- [tr('Volantes para centros concertados','Itunpeko zentroetarako bolanteak'),quickCard('rei-concertado')+jump('dir','tel')],
+ [tr('Volantes para centros concertados','Itunpeko zentroetarako bolanteak'),jump('conciertos','book')+quickCard('rei-concertado')+jump('dir','tel')],
  [tr('Normativa de referencia','Erreferentziazko araudia'),[['ley16','Ley 16/2003'],['ort1','RD 1030/2006'],['ort9','RD 1506/2012'],['ort2','D 9/1997'],['baremo','29/03/2007'],['ayu5','D 50/2016'],['ley40','Ley 40/2015'],['ort8','SCB/45/2019'],['snd44','SND/44/2022']].map(x=>sourceBtn(...x)).join('')],
  [tr('Delegaciones y oficinas','Ordezkaritzak eta bulegoak'),jump('dir','tel')]]
  return '<div class="actions">'+official()+cexsilLink()+'</div><div class="contactgrid services">'+groups.map(([t,h])=>'<section class="box contact"><h3>'+t+'</h3><div class="actions">'+h+'</div></section>').join('')+'</div>'
