@@ -1,0 +1,984 @@
+{
+  "sources": [
+    {
+      "id": "it1",
+      "org": "BOE",
+      "title": "Ley General de la Seguridad Social · RDL 8/2015",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724",
+      "kind": "norma"
+    },
+    {
+      "id": "it2",
+      "org": "BOE",
+      "title": "RD 625/2014 · Gestión y control de los primeros 365 días de IT",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-7684",
+      "kind": "norma"
+    },
+    {
+      "id": "it3",
+      "org": "BOE",
+      "title": "RD 1430/2009 · Revisión de altas y determinación de contingencia",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2009-15442",
+      "kind": "norma"
+    },
+    {
+      "id": "it4",
+      "org": "BOE",
+      "title": "Ley 36/2011 · Jurisdicción social",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2011-15936",
+      "kind": "norma"
+    },
+    {
+      "id": "it5",
+      "org": "BOE",
+      "title": "RDL 31/2026 · Cambios en la protección de la Seguridad Social",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2026-21872",
+      "kind": "norma"
+    },
+    {
+      "id": "it6",
+      "org": "Seguridad Social",
+      "title": "Formularios de incapacidad temporal · INSS e ISM",
+      "url": "https://www.seg-social.es/wps/portal/wss/internet/Pensionistas/Servicios/34887/40968/41028/desc41028?changeLanguage=es",
+      "kind": "tramite"
+    },
+    {
+      "id": "it7",
+      "org": "Euskadi.eus",
+      "title": "Inspección médica · Prestaciones y delegaciones territoriales",
+      "url": "https://www.euskadi.eus/informacion/inspeccion-medica/web01-a2inform/es/",
+      "kind": "guia"
+    },
+    {
+      "id": "it8",
+      "org": "Seguridad Social",
+      "title": "Procedimiento de incapacidad temporal · Competencias y duración",
+      "url": "https://www.seg-social.es/wps/portal/wss/internet/InformacionUtil/44539/43384/44673",
+      "kind": "guia"
+    }
+  ],
+  "cards": [
+    {
+      "id": "it-mutua",
+      "area": "it",
+      "q": "¿Quién resuelve una propuesta de alta de la mutua en contingencia común?",
+      "a": "La propuesta no da el alta. Inspección debe comunicar el resultado a la mutua y al INSS en un máximo de 5 días hábiles desde el día siguiente a la recepción.",
+      "steps": [
+        "En los primeros 365 días, comprueba la cobertura y la motivación. Traslada de inmediato la propuesta al facultativo responsable.",
+        "El facultativo emite el alta o confirma la baja. Si la mantiene, debe explicar diagnóstico, tratamiento, discrepancia, atención y controles previstos.",
+        "Si el facultativo no responde o Inspección discrepa, esta puede acordar el alta. Si deniega la propuesta, adjunta informe motivado."
+      ],
+      "warn": "Una citación de Inspección para valorar la propuesta no suspende ese plazo.",
+      "eu": {
+        "q": "Nork ebazten du mutuaren alta-proposamena kontingentzia arruntean?",
+        "a": "Proposamenak ez du alta ematen. Ikuskaritzak mutuari eta INSSri jakinarazi behar die emaitza, proposamena jaso eta biharamunetik gehienez 5 egun balioduneko epean.",
+        "steps": [
+          "Lehen 365 egunetan, egiaztatu estaldura eta arrazoiak. Bidali proposamena berehala mediku arduradunari.",
+          "Medikuak alta emango du edo baja berretsiko du. Bajari eutsiz gero, diagnostikoa, tratamendua, desadostasuna eta aurreikusitako arreta eta kontrolak azaldu behar ditu.",
+          "Medikuak erantzuten ez badu edo Ikuskaritza ados ez badago, Ikuskaritzak alta erabaki dezake. Proposamena ukatuz gero, erantsi txosten arrazoitua."
+        ],
+        "warn": "Proposamena baloratzeko Ikuskaritzaren hitzorduak ez du epea eteten."
+      },
+      "refs": [
+        [
+          "it1",
+          "Art. 82.4.b",
+          "#a82"
+        ],
+        [
+          "it2",
+          "Art. 6.1–2",
+          "#a6"
+        ]
+      ],
+      "keys": "propuesta de alta mutua contingencia común atención primaria no está de acuerdo cinco días hábiles discrepancia MAP médica baja IT Osakidetza"
+    },
+    {
+      "id": "it-silencio",
+      "area": "it",
+      "q": "¿Qué pasa si la propuesta de alta queda sin respuesta en plazo?",
+      "a": "En contingencia común, si Inspección no responde en forma y plazo, la mutua puede pedir el alta al INSS. La falta de respuesta no produce el alta.",
+      "steps": [
+        "Verifica recepción, transcurso de 5 días hábiles desde el día siguiente y comunicaciones. Registra por separado cuándo recibe el INSS la nueva solicitud.",
+        "Para resolver esta segunda solicitud, el art. 82.4.b de la LGSS establece 5 días hábiles desde el día siguiente a su recepción."
+      ],
+      "warn": "El art. 6.3 del RD 625/2014 indica 4 días. Prioriza la ley de rango superior y contrasta el criterio operativo con la unidad jurídica antes de fijar el vencimiento.",
+      "eu": {
+        "q": "Zer gertatzen da alta-proposamenari garaiz erantzuten ez bazaio?",
+        "a": "Kontingentzia arruntean, Ikuskaritzak behar bezala eta garaiz erantzuten ez badu, mutuak alta eska diezaioke INSSri. Erantzunik ezak ez dakar alta.",
+        "steps": [
+          "Egiaztatu jasotze-data, biharamunetik aurrera 5 egun baliodun igaro direla eta jakinarazpenak. Bereiz erregistratu INSSk eskaera berria noiz jaso duen.",
+          "Bigarren eskaera ebazteko, Gizarte Segurantzaren Lege Orokorraren 82.4.b artikuluak 5 egun baliodun ezartzen ditu, eskaera jaso eta biharamunetik."
+        ],
+        "warn": "625/2014 Errege Dekretuaren 6.3 artikuluak 4 egun aipatzen ditu. Eman lehentasuna maila handiagoko legeari eta egiaztatu irizpidea unitate juridikoarekin epemuga zehaztu aurretik."
+      },
+      "refs": [
+        [
+          "it1",
+          "Art. 82.4.b",
+          "#a82"
+        ],
+        [
+          "it2",
+          "Art. 6.3",
+          "#a6"
+        ]
+      ],
+      "keys": "mutua sin respuesta silencio plazo INSS cuatro cinco días hábiles alta escalado"
+    },
+    {
+      "id": "it-alta",
+      "area": "it",
+      "q": "¿Quién puede dar el alta durante los primeros 365 días de baja?",
+      "a": "En contingencia común, tras el reconocimiento, puede emitirla el facultativo del servicio público de salud o la inspección médica de ese servicio o del INSS.",
+      "steps": [
+        "En contingencia profesional, identifica la cobertura. Si gestiona la mutua o empresa colaboradora, interviene su médico. Si protege una entidad gestora, consulta el art. 5.2.",
+        "Verifica emisor, causa del alta, diagnóstico definitivo y fecha de baja inicial. El INSS conserva su competencia inspectora."
+      ],
+      "warn": "En el régimen ordinario del art. 5, los efectos laborales comienzan al día siguiente de la emisión. Comprueba si hay revisión con efectos suspensivos.",
+      "eu": {
+        "q": "Nork eman dezake alta bajaren lehen 365 egunetan?",
+        "a": "Kontingentzia arruntean, azterketaren ondoren, osasun-zerbitzu publikoko medikuak edo zerbitzu horretako edo INSSko ikuskaritza medikoak eman dezake alta.",
+        "steps": [
+          "Kontingentzia profesionalean, egiaztatu estaldura. Mutuak edo enpresa laguntzaileak kudeatzen badu, haren medikuak esku hartzen du. Erakunde kudeatzaileak babesten badu, ikusi 5.2 artikulua.",
+          "Egiaztatu igorlea, altaren arrazoia, behin betiko diagnostikoa eta hasierako bajaren data. INSSk ikuskaritza-eskumena du."
+        ],
+        "warn": "5. artikuluaren araubide arruntean, lan-ondorioak alta eman eta biharamunean hasten dira. Egiaztatu ondorioak eteten dituen berrikuspenik dagoen."
+      },
+      "refs": [
+        [
+          "it2",
+          "Art. 5.1–2",
+          "#a5"
+        ],
+        [
+          "it1",
+          "Art. 170.1",
+          "#a170"
+        ],
+        [
+          "it7",
+          "Incapacidad temporal y permanente"
+        ],
+        [
+          "it1",
+          "DA 1.ª.4",
+          "#daprimera"
+        ]
+      ],
+      "keys": "quién puede dar el alta antes de 365 días INSS inspección MAP Osakidetza mutuas competencia accidente laboral"
+    },
+    {
+      "id": "it-prorroga",
+      "area": "it",
+      "q": "¿Qué ocurre al agotar 365 días de incapacidad temporal sin alta?",
+      "a": "La falta de alta supone la prórroga de la IT por hasta 180 días más. En el régimen general, solo la inspección médica del INSS puede emitir el alta una vez agotados los 365 días.",
+      "steps": [
+        "Revisa los días acumulados, incluidas recaídas computables. En el reconocimiento de la última confirmación se informa del cambio de competencia.",
+        "Cesan las confirmaciones. El servicio público comunica el agotamiento al INSS de inmediato, como máximo el primer hábil siguiente. La competencia médica del INSS se extiende al régimen del mar."
+      ],
+      "warn": "El día 365 no genera por sí mismo un alta ni reconoce una incapacidad permanente.",
+      "eu": {
+        "q": "Zer gertatzen da 365 eguneko baja agortzean altarik ez badago?",
+        "a": "Altarik ezak aldi baterako ezintasuna beste 180 egunera arte luzatzea dakar. Araubide orokorrean, 365 egunak agortuta, INSSko ikuskaritza medikoak soilik eman dezake alta.",
+        "steps": [
+          "Berrikusi metatutako egunak, zenbatu beharreko berrerortzeak barne. Azken berrespeneko azterketan eskumen-aldaketaren berri ematen da.",
+          "Berrespenak amaitzen dira. Zerbitzu publikoak berehala jakinaraziko dio INSSri epea agortu dela, gehienez hurrengo egun baliodunean. INSSren mediku-eskumenak itsasoko erregimena ere hartzen du."
+        ],
+        "warn": "365. egunak berez ez dakar ez alta, ez ezintasun iraunkorra aitortzea."
+      },
+      "refs": [
+        [
+          "it1",
+          "Art. 170.2",
+          "#a170"
+        ],
+        [
+          "it1",
+          "Art. 169.1.a",
+          "#a169"
+        ],
+        [
+          "it2",
+          "Art. 5.3",
+          "#a5"
+        ],
+        [
+          "it8",
+          "Trámites y duración máxima"
+        ],
+        [
+          "it1",
+          "DA 1.ª.4",
+          "#daprimera"
+        ]
+      ],
+      "keys": "agotados 365 días un año 366 12 meses prórroga automática sin alta quién controla partes competencia INSS"
+    },
+    {
+      "id": "it-recaida",
+      "area": "it",
+      "q": "¿Cuándo es recaída y quién puede emitir una nueva baja tras alta del INSS?",
+      "a": "Como regla general, es recaída si la baja por patología igual o similar se produce dentro de los 180 días naturales siguientes a la fecha de efectos del alta anterior. Los períodos se acumulan.",
+      "steps": [
+        "Comprueba emisor, fecha de emisión y fecha de efectos. Si dio el alta el INSS, solo su inspección puede emitir otra baja por patología igual o similar en los 180 días siguientes al alta.",
+        "En los primeros 365 días, diferencia la fecha de expedición del alta del INSS para la competencia (art. 7.5 del RD 625/2014) y la de efectos para la acumulación. Si difieren en el límite, solicita contraste."
+      ],
+      "warn": "Cada baja por menstruación incapacitante secundaria es un proceso nuevo. Tras denegación de incapacidad permanente hay reglas específicas.",
+      "eu": {
+        "q": "Noiz da berrerortzea eta nork eman dezake baja INSSren altaren ondoren?",
+        "a": "Oro har, aurreko altak ondorioak izan eta hurrengo 180 egun naturaletan patologia bera edo antzekoa dela eta berriz baja hartzea da berrerortzea. Aldi horiek batu egiten dira.",
+        "steps": [
+          "Egiaztatu igorlea, emate-data eta ondorio-data. INSSk alta eman badu, haren ikuskaritzak soilik eman dezake patologia beragatiko edo antzekoagatiko baja altaren ondorengo 180 egunetan.",
+          "Lehen 365 egunetan bereizi INSSk alta emandako eguna eskumenerako (625/2014 EDren 7.5 art.) eta ondorioen eguna epeak batzeko. Mugako datak desberdinak badira, eskatu egiaztapena."
+        ],
+        "warn": "Bigarren mailako hileko ezgaitzaileagatiko baja bakoitza prozesu berria da. Ezintasun iraunkorra ukatu ondoren arau bereziak daude."
+      },
+      "refs": [
+        [
+          "it1",
+          "Art. 169.2",
+          "#a169"
+        ],
+        [
+          "it1",
+          "Art. 170.1–2",
+          "#a170"
+        ],
+        [
+          "it2",
+          "Art. 7.5",
+          "#a7"
+        ],
+        [
+          "it6",
+          "Recaídas en procesos de IT"
+        ],
+        [
+          "it1",
+          "DA 1.ª.4",
+          "#daprimera"
+        ]
+      ],
+      "keys": "recaída nueva baja mismo diagnóstico similar patología 180 días seis meses INSS recaer"
+    },
+    {
+      "id": "it-disconformidad",
+      "area": "it",
+      "q": "¿Cómo mostrar disconformidad con un alta del INSS tras agotar 365 días?",
+      "a": "Por curación, mejoría o incomparecencia injustificada, hay 4 días naturales siguientes a la notificación para manifestar disconformidad ante la inspección médica del servicio público de salud.",
+      "steps": [
+        "Usa el modelo oficial y avisa a la empresa el día de presentación o el siguiente hábil. Distingue la fecha de resolución de la de notificación.",
+        "Si discrepa, la inspección del servicio público dispone de hasta 7 días naturales para proponer la reconsideración motivada. El INSS se pronuncia en los 7 naturales siguientes.",
+        "Excluye el alta con propuesta de incapacidad permanente. Si el INSS ratifica el alta tras la discrepancia, la IT se prolonga hasta la última resolución."
+      ],
+      "warn": "Si se confirma el alta o no hay pronunciamiento en los 11 días naturales siguientes a la resolución, el alta adquiere plenos efectos. Hasta entonces se considera prorrogada la IT.",
+      "eu": {
+        "q": "Nola adierazi desadostasuna INSSren altarekin 365 egunak agortuta?",
+        "a": "Sendatzea, hobera egitea edo justifikaziorik gabe ez agertzea bada arrazoia, jakinarazpenaren ondorengo 4 egun natural daude osasun-zerbitzu publikoko ikuskaritza medikoan desadostasuna adierazteko.",
+        "steps": [
+          "Erabili eredu ofiziala eta jakinarazi enpresari aurkezpen-egunean edo hurrengo egun baliodunean. Bereizi ebazpenaren eta jakinarazpenaren datak.",
+          "Ados ez badago, zerbitzu publikoko ikuskaritzak gehienez 7 egun natural ditu erabakia berriz aztertzeko proposamen arrazoitua egiteko. INSSk hurrengo 7 egun naturaletan erantzungo du.",
+          "Baztertu ezintasun iraunkorreko proposamenarekin emandako alta. Desadostasunaren ostean INSSk alta berresten badu, ABEa azken ebazpenera arte luzatzen da."
+        ],
+        "warn": "Alta berresten bada edo ebazpenaren ondorengo 11 egun naturaletan erabakirik ez badago, altak ondorio osoak izango ditu. Ordura arte luzatutzat joko da aldi baterako ezintasuna."
+      },
+      "refs": [
+        [
+          "it1",
+          "Art. 170.3",
+          "#a170"
+        ],
+        [
+          "it3",
+          "Art. 3",
+          "#a3"
+        ],
+        [
+          "it6",
+          "Disconformidad con el alta del INSS"
+        ]
+      ],
+      "keys": "impugnación alta INSS agotados 365 días cuatro 4 naturales disconformidad desacuerdo plazo recurso"
+    },
+    {
+      "id": "it-revision",
+      "area": "it",
+      "q": "¿Cómo se revisa el alta de la mutua por contingencia profesional?",
+      "a": "Si la mutua o empresa colaboradora emitió el alta profesional antes de agotar 12 meses, la persona interesada puede solicitar revisión al INSS o ISM en los 10 días hábiles siguientes a la notificación. Al iniciarse se suspenden los efectos del alta.",
+      "steps": [
+        "Motiva la solicitud y adjunta el historial relacionado o copia de su petición a la entidad colaboradora. Informa a la empresa el mismo día o el siguiente hábil.",
+        "La mutua dispone de 4 días hábiles improrrogables para aportar antecedentes tras el requerimiento. La entidad gestora resuelve en un máximo de 15 hábiles desde la aportación de la entidad colaboradora, previo informe de valoración."
+      ],
+      "warn": "Si se confirma el alta o fija otra fecha de extinción, puede haber importes indebidamente percibidos desde la fecha establecida.",
+      "eu": {
+        "q": "Nola berrikusten da mutuaren alta kontingentzia profesionalean?",
+        "a": "Mutuak edo enpresa laguntzaileak 12 hilabeteak agortu aurretik eman badu alta profesionala, interesdunak berrikuspena eska diezaioke INSSri edo ISMri, jakinarazpenaren ondorengo 10 egun baliodunetan. Hastean altaren ondorioak eten egiten dira.",
+        "steps": [
+          "Arrazoitu eskaera eta erantsi lotutako historia edo erakunde laguntzaileari egindako eskaeraren kopia. Jakinarazi enpresari egun berean edo hurrengo egun baliodunean.",
+          "Mutuak 4 egun baliodun luzaezin ditu aurrekariak emateko, eskaera jaso ondoren. Erakunde kudeatzaileak gehienez 15 egun baliodun ditu ebazteko, erakunde laguntzaileak agiriak eman ondoren eta balorazio-txostena jasota."
+        ],
+        "warn": "Alta berretsiz gero edo beste amaiera-data bat ezarriz gero, baliteke data horretatik aurrera kobratutako zenbatekoak itzuli behar izatea."
+      },
+      "refs": [
+        [
+          "it3",
+          "Art. 4.1–8",
+          "#a4"
+        ],
+        [
+          "it6",
+          "Revisión del alta por contingencias profesionales"
+        ]
+      ],
+      "keys": "impugnar alta mutua accidente de trabajo profesional empresa colaboradora 10 hábiles revisión INSS suspensión"
+    },
+    {
+      "id": "it-impugnacion",
+      "area": "it",
+      "q": "¿Es necesaria la reclamación previa para impugnar un alta médica?",
+      "a": "La ley exceptúa las resoluciones expresas de alta de la entidad gestora al agotarse los 365 días. Si procede reclamación previa por alta, el plazo es de 11 días desde la notificación.",
+      "steps": [
+        "En esa vía, la entidad debe contestar en 7 días. Si no responde, se entiende desestimada.",
+        "Para demandar por alta hay 20 días desde la notificación de la denegación o el silencio. Si hay exención, se parte de los plenos efectos del alta o la notificación del alta definitiva."
+      ],
+      "warn": "Primero distingue la vía especial de mutua y la disconformidad tras 365 días. Comprueba pie de recursos y cómputo con asesoría jurídica.",
+      "eu": {
+        "q": "Aldez aurreko erreklamazioa behar da alta medikoa aurkaratzeko?",
+        "a": "Legeak salbuesten ditu erakunde kudeatzaileak 365 egunak agortzean alta emateko berariazko ebazpenak. Aurretiazko erreklamazioa behar bada, jakinarazpenetik 11 egun daude.",
+        "steps": [
+          "Bide horretan erakundeak 7 egun ditu erantzuteko. Erantzun ezean, ezetsitzat jotzen da.",
+          "Alta dela eta demanda jartzeko 20 egun daude, ezespena jakinarazi edo isiltasuna gertatu denetik. Salbuespena badago, altaren ondorio osoetatik edo behin betiko altaren jakinarazpenetik zenbatu."
+        ],
+        "warn": "Bereizi lehenik mutuaren bide berezia eta 365 egunen ondorengo desadostasuna. Egiaztatu errekurtsoen atala eta epeen zenbaketa aholkularitza juridikoarekin."
+      },
+      "refs": [
+        [
+          "it4",
+          "Art. 71.1–6",
+          "#a71"
+        ],
+        [
+          "it1",
+          "Art. 170.3 y 170.6",
+          "#a170"
+        ],
+        [
+          "it3",
+          "Art. 4",
+          "#a4"
+        ]
+      ],
+      "keys": "reclamación previa alta médica impugnar plazo demanda judicial 11 días 20 días"
+    },
+    {
+      "id": "it-contingencia",
+      "area": "it",
+      "q": "¿Quién determina si la contingencia es común o profesional?",
+      "a": "Desde la baja puede iniciarse el procedimiento de determinación de contingencia. Resuelve la dirección provincial del INSS, o del ISM en el régimen del mar, previo informe del equipo de valoración de incapacidades.",
+      "steps": [
+        "Puede iniciarse de oficio, a instancia del trabajador o representante, o por mutua o empresa colaboradora afectada. El servicio público puede instarlo motivadamente.",
+        "Adjunta antecedentes, informes y pruebas pertinentes por el canal oficial. La resolución determina la contingencia, posible recaída, efectos y responsabilidades."
+      ],
+      "warn": "Si ya hay baja común del servicio público, se abona lo que corresponda por esta vía hasta la resolución y se regulariza si procede.",
+      "eu": {
+        "q": "Nork zehazten du kontingentzia arrunta edo profesionala den?",
+        "a": "Baja ematen denetik has daiteke kontingentzia zehazteko prozedura. INSSko probintzia-zuzendaritzak ebazten du, edo ISMkoak itsasoko araubidean, ezintasunak baloratzeko taldearen txostena jaso ondoren.",
+        "steps": [
+          "Ofizioz has daiteke, langileak edo haren ordezkariak eskatuta, edo eragindako mutuaren edo enpresa laguntzailearen eskariz. Zerbitzu publikoak eskaera arrazoitua egin dezake.",
+          "Erantsi dagozkion aurrekariak, txostenak eta probak bide ofizialetik. Ebazpenak kontingentzia, balizko berrerortzea, ondorioak eta erantzukizunak zehazten ditu."
+        ],
+        "warn": "Zerbitzu publikoak baja arrunta eman badu, dagokiona ordaintzen da ebazpena iritsi arte eta ondoren, hala badagokio, egokitu egiten da."
+      },
+      "refs": [
+        [
+          "it3",
+          "Art. 6.1–6",
+          "#a6"
+        ],
+        [
+          "it2",
+          "Art. 3",
+          "#a3"
+        ],
+        [
+          "it6",
+          "Determinación de la contingencia de IT"
+        ]
+      ],
+      "keys": "determinación cambio contingencia laboral accidente trabajo profesional común solicitud discrepancia INSS"
+    },
+    {
+      "id": "it-plazos",
+      "area": "it",
+      "q": "¿Qué plazos hay en la determinación de contingencia de IT?",
+      "a": "Las entidades afectadas requeridas que no hayan iniciado el trámite tienen 4 días hábiles improrrogables para informar y aportar antecedentes.",
+      "steps": [
+        "El trabajador dispone de 10 días hábiles para documentar y alegar si no inició el procedimiento.",
+        "La dirección provincial del INSS resuelve en un máximo de 15 días hábiles desde la aportación de las partes o el agotamiento de los plazos, previo informe del equipo de valoración."
+      ],
+      "warn": "No cuentes los 15 días automáticamente desde la solicitud.",
+      "eu": {
+        "q": "Zer epe daude bajaren kontingentzia zehazteko?",
+        "a": "Izapidea hasi ez duten erakunde ukituek 4 egun baliodun luzaezin dituzte, eskaera jaso ondoren, informazioa eta aurrekariak emateko.",
+        "steps": [
+          "Langileak prozedura hasi ez badu, 10 egun baliodun ditu agiriak eta alegazioak aurkezteko.",
+          "INSSko probintzia-zuzendaritzak gehienez 15 egun baliodun ditu ebazteko, alderdiek agiriak aurkezten dituztenetik edo epeak agortzen direnetik, balorazio-taldearen txostena jasota."
+        ],
+        "warn": "Ez zenbatu 15 egunak automatikoki eskaeraren datatik."
+      },
+      "refs": [
+        [
+          "it3",
+          "Art. 6.2 y 5",
+          "#a6"
+        ]
+      ],
+      "keys": "plazo alegaciones antecedentes determinación contingencia diez cuatro quince días"
+    },
+    {
+      "id": "it-derivacion",
+      "area": "it",
+      "q": "¿Qué debe aportar la mutua si deriva a atención primaria por origen común?",
+      "a": "Tras el reconocimiento y las pruebas pertinentes, debe entregar un informe con patología, diagnóstico, tratamiento, motivos del origen común y los informes de las pruebas realizadas.",
+      "steps": [
+        "El facultativo del servicio público valora si procede la baja común. Si discrepa, puede promover la determinación de contingencia.",
+        "La persona interesada también puede reclamar la calificación ante el INSS si se emite la baja común."
+      ],
+      "warn": "La derivación no exime de prestar la atención precisa en urgencia o riesgo vital.",
+      "eu": {
+        "q": "Zer eman behar du mutuak jatorri arruntagatik lehen arretara bideratzean?",
+        "a": "Azterketaren eta dagozkion proben ondoren, patologia, diagnostikoa, tratamendua eta jatorri arruntaren arrazoiak azaldu behar ditu txosten batean, eta egindako proben txostenak eman.",
+        "steps": [
+          "Zerbitzu publikoko medikuak baloratuko du baja arrunta dagokion. Ados ez badago, kontingentzia zehazteko eska dezake.",
+          "Baja arrunta emanez gero, interesdunak ere kalifikazioa aurkara dezake INSSren aurrean."
+        ],
+        "warn": "Bideratzeak ez du salbuesten larrialdian edo bizia arriskuan dagoenean beharrezko arreta ematetik."
+      },
+      "refs": [
+        [
+          "it2",
+          "Art. 3.2",
+          "#a3"
+        ],
+        [
+          "it3",
+          "Art. 6",
+          "#a6"
+        ]
+      ],
+      "keys": "mutua rechaza accidente me envía médico cabecera primaria informe derivación"
+    },
+    {
+      "id": "it-partes",
+      "area": "it",
+      "q": "¿Cada cuánto se emiten los partes de confirmación de baja?",
+      "a": "La duración estimada determina los intervalos máximos en días naturales. Se puede revisar antes.",
+      "steps": [
+        "De 5 a 30 días, primera revisión hasta 7 días desde la baja y después hasta 14 entre confirmaciones. De 31 a 60, hasta 7 y 28 respectivamente.",
+        "Desde 61 días, hasta 14 y 35 respectivamente. Si se actualiza el diagnóstico, se emite confirmación con la nueva estimación y se ajustan las siguientes."
+      ],
+      "warn": "Si se prevén menos de 5 días se aplica la regla de baja y alta en el mismo acto.",
+      "eu": {
+        "q": "Zenbatean behin egiten dira baja berresteko agiriak?",
+        "a": "Aurreikusitako iraupenak ezartzen ditu gehieneko tarteak, egun naturaletan. Lehenago ere egin daiteke azterketa.",
+        "steps": [
+          "5 eta 30 egun bitartean, lehen azterketa baja eman eta gehienez 7 egunera eta gero 14 gehienez berrespenen artean. 31tik 60ra, 7 eta 28 hurrenez hurren.",
+          "61 egunetik aurrera, 14 eta 35 gehienez, hurrenez hurren. Diagnostikoa eguneratuz gero, egin berrespena aurreikuspen berriarekin eta egokitu hurrengoak."
+        ],
+        "warn": "5 egun baino gutxiago aurreikusten badira, baja eta alta egintza berean emateko araua aplikatzen da."
+      },
+      "refs": [
+        [
+          "it2",
+          "Art. 2.3–4",
+          "#a2"
+        ]
+      ],
+      "keys": "partes confirmación plazos revisiones duración baja corta media larga 7 14 28 35 días"
+    },
+    {
+      "id": "it-corta",
+      "area": "it",
+      "q": "¿Se pueden emitir la baja y el alta en la misma consulta?",
+      "a": "Sí. Si se estiman menos de 5 días naturales, ambas se emiten en el mismo acto médico.",
+      "steps": [
+        "El alta puede fecharse el día de la baja o en cualquiera de los 3 naturales siguientes.",
+        "La persona puede solicitar revisión el día fijado para el alta. Si continúa incapacitada, el facultativo puede confirmar la baja."
+      ],
+      "warn": "Una previsión de exactamente 5 días ya pertenece al tramo de 5 a 30.",
+      "eu": {
+        "q": "Baja eta alta kontsulta berean eman daitezke?",
+        "a": "Bai. 5 egun natural baino gutxiago aurreikusiz gero, biak egintza mediko berean ematen dira.",
+        "steps": [
+          "Altaren data bajaren egun bera edo hurrengo 3 egun naturaletako bat izan daiteke.",
+          "Pertsonak azterketa eska dezake altarako ezarritako egunean. Oraindik lan egiteko ezinduta badago, medikuak baja berrets dezake."
+        ],
+        "warn": "Zehazki 5 egun aurreikusiz gero, 5 eta 30 egun arteko tartea dagokio."
+      },
+      "refs": [
+        [
+          "it2",
+          "Art. 2.3.a",
+          "#a2"
+        ]
+      ],
+      "keys": "baja muy corta menos cinco días simultánea alta misma fecha"
+    },
+    {
+      "id": "it-informes",
+      "area": "it",
+      "q": "¿Cuándo se requieren informes complementarios y de control de IT?",
+      "a": "En procesos gestionados por el servicio público y previstos para más de 30 días naturales, el segundo parte de confirmación lleva informe complementario. Se actualiza cada dos confirmaciones posteriores.",
+      "steps": [
+        "Si la previsión inicial era menor, acompáñalo a la confirmación que se emita tras superar 30 días. Incluye evolución, tratamiento, pruebas y repercusión funcional.",
+        "Cada trimestre desde la baja, Inspección o atención primaria bajo su supervisión emite el informe de control que justifica mantener la IT."
+      ],
+      "warn": "El informe de control tiene su propio calendario, independiente del complementario.",
+      "eu": {
+        "q": "Noiz behar dira bajaren txosten osagarriak eta kontrolekoak?",
+        "a": "Zerbitzu publikoak kudeatutako prozesuetan, 30 egun natural baino gehiago aurreikusten badira, bigarren berrespenarekin batera txosten osagarria doa. Ondoren bi berrespenetik behin eguneratzen da.",
+        "steps": [
+          "Hasierako aurreikuspena laburragoa bazen, gehitu 30 egunak igaro ondoko berrespenari. Adierazi bilakaera, tratamendua, probak eta eragin funtzionala.",
+          "Baja hasi eta hiru hilean behin, Ikuskaritzak edo haren gainbegiradapeko lehen arretak bajari eustea justifikatzen duen kontrol-txostena egiten du."
+        ],
+        "warn": "Kontrol-txostenak bere egutegia du, txosten osagarriarenaz bestelakoa."
+      },
+      "refs": [
+        [
+          "it2",
+          "Art. 4.1–2",
+          "#a4"
+        ]
+      ],
+      "keys": "informe complementario informe control trimestral 30 días segundo parte"
+    },
+    {
+      "id": "it-empresa",
+      "area": "it",
+      "q": "¿Tiene el trabajador que llevar el parte de baja a la empresa?",
+      "a": "El circuito ordinario es telemático. El facultativo entrega una copia a la persona trabajadora y la entidad emisora transmite los datos al INSS.",
+      "steps": [
+        "El envío debe ser inmediato y como máximo el primer día hábil siguiente a la expedición. El INSS comunica los datos administrativos a la empresa como máximo el primer hábil tras recibirlos.",
+        "La empresa envía por RED los datos requeridos de inmediato y en un máximo de 3 hábiles desde la comunicación de la baja, salvo colectivos exentos de incorporarse a RED."
+      ],
+      "warn": "Distingue este circuito de los avisos a la empresa exigidos en determinados procedimientos de revisión.",
+      "eu": {
+        "q": "Langileak baja-agiria enpresara eraman behar du?",
+        "a": "Ohiko bidea telematikoa da. Medikuak kopia bat ematen dio langileari eta erakunde igorleak datuak INSSri bidaltzen dizkio.",
+        "steps": [
+          "Berehala bidali behar dira, beranduenez agiria egin ondorengo lehen egun baliodunean. INSSk enpresari datu administratiboak jakinarazten dizkio, jaso osteko lehen egun baliodunean beranduenez.",
+          "Enpresak RED bidez bidaltzen ditu eskatutako datuak berehala eta gehienez 3 egun baliodunetan baja jakinarazi ondoren, REDen sartzeko betebeharrik ez duten taldeetan izan ezik."
+        ],
+        "warn": "Bereizi bide hori eta berrikuspen-prozedura batzuetan enpresari egin beharreko jakinarazpenak."
+      },
+      "refs": [
+        [
+          "it2",
+          "Art. 7.1–2",
+          "#a7"
+        ]
+      ],
+      "keys": "parte empresa entrega papel RED empleador trabajador enviar baja tres días copia"
+    },
+    {
+      "id": "it-cita",
+      "area": "it",
+      "q": "¿Qué pasa si se falta a un reconocimiento del INSS o de la mutua?",
+      "a": "Durante los primeros 365 días, la cita de control del art. 9 se comunica al menos 4 días hábiles antes. Si no se acude, el subsidio se suspende cautelarmente desde el día siguiente a la cita. Hay 10 días hábiles siguientes a la cita para justificarlo.",
+      "steps": [
+        "Comprueba si hubo preaviso insuficiente, informe del servicio público que desaconseje acudir u otra causa suficiente acreditada.",
+        "La justificación en plazo permite reponer el pago desde la suspensión. Sin ella, la entidad declara la extinción con efectos desde la suspensión."
+      ],
+      "warn": "La revisión convocada por Inspección dentro de una propuesta de alta de mutua tiene reglas propias en el art. 82.4.b.",
+      "eu": {
+        "q": "Zer gertatzen da INSSren edo mutuaren kontrol-azterketara joan ezean?",
+        "a": "Lehen 365 egunetan, 9. artikuluko kontrol-hitzordua gutxienez 4 egun baliodun lehenago jakinarazi behar da. Joan ezean, sorospena kautelaz eteten da biharamunetik. Hitzorduaren ondorengo 10 egun baliodun daude huts egitea justifikatzeko.",
+        "steps": [
+          "Egiaztatu jakinarazpena berandu egin zen, zerbitzu publikoaren txostenak ez joatea gomendatzen zuen edo bestelako arrazoi nahikoa frogatu den.",
+          "Garaiz justifikatzeak ordainketa etendako egunetik berreskuratzea ahalbidetzen du. Bestela, erakundeak eskubidea egun hartatik amaitutzat jotzen du."
+        ],
+        "warn": "Mutuaren alta-proposamen baten barruan Ikuskaritzak deitutako azterketak arau bereziak ditu 82.4.b artikuluan."
+      },
+      "refs": [
+        [
+          "it2",
+          "Art. 9.3–7",
+          "#a9"
+        ],
+        [
+          "it1",
+          "Art. 82.4.b",
+          "#a82"
+        ]
+      ],
+      "keys": "incomparecencia reconocimiento mutua no acudir cita suspensión extinción subsidio justificar"
+    },
+    {
+      "id": "it-limite",
+      "area": "it",
+      "q": "¿Qué sucede al agotar 545 días de IT? ¿Se puede llegar a 730?",
+      "a": "A los 545 días naturales computables se extingue el subsidio por agotamiento. Debe examinarse la posible incapacidad permanente en un máximo de 90 días naturales.",
+      "steps": [
+        "Comprueba si se justifica demorar la calificación porque sigue el tratamiento y hay expectativa de recuperación o mejoría para reincorporarse.",
+        "La suma de IT y prolongación de efectos no puede superar 730 días naturales en esa demora. Verifica cuándo se notifica la resolución de calificación para los efectos económicos."
+      ],
+      "warn": "Los 730 días no constituyen una prórroga ordinaria de la baja.",
+      "eu": {
+        "q": "Zer gertatzen da 545 egunak agortzean? 730 egunera hel daiteke?",
+        "a": "Zenbatu beharreko 545 egun naturalak agortzean sorospena amaitzen da. Ezintasun iraunkorra aztertu behar da gehienez 90 egun naturaletan.",
+        "steps": [
+          "Egiaztatu kalifikazioa atzeratzeko arrazoirik dagoen, tratamenduak jarraitzen duelako eta lanera itzultzeko sendatzea edo hobera egitea espero delako.",
+          "Atzerapen horretan, aldi baterako ezintasunak eta ondorioen luzapenak batuta ezin dira 730 egun natural gainditu. Egiaztatu kalifikazio-ebazpena noiz jakinarazten den, ondorio ekonomikoetarako."
+        ],
+        "warn": "730 egunak ez dira bajaren ohiko luzapena."
+      },
+      "refs": [
+        [
+          "it1",
+          "Art. 174.1–2 y 5",
+          "#a174"
+        ],
+        [
+          "it1",
+          "Art. 169.2",
+          "#a169"
+        ]
+      ],
+      "keys": "545 días 730 demora calificación incapacidad permanente plazo máximo 90 días prórroga IT"
+    },
+    {
+      "id": "it-denegacion",
+      "area": "it",
+      "q": "¿Cabe otra baja tras denegarse la incapacidad permanente?",
+      "a": "Para patología igual o similar, distingue si el expediente se inició antes de agotar 545 días y si se ha consumido ya el máximo de IT.",
+      "steps": [
+        "Si se inició antes y queda período de IT, solo la inspección del INSS puede emitir la baja dentro de los 180 días naturales posteriores a la denegación. El proceso se reanuda hasta un máximo de 545 días.",
+        "Agotados los 545 días, un nuevo derecho exige en general más de 180 días naturales desde la resolución de incapacidad permanente y cumplir los requisitos de acceso."
+      ],
+      "warn": "Antes de transcurrir 180 días desde la denegación, el INSS puede admitir excepcionalmente un único nuevo proceso a efectos económicos si aprecia posible recuperación. Consulta el art. 174.3.",
+      "eu": {
+        "q": "Ezintasun iraunkorra ukatu ondoren beste baja bat har daiteke?",
+        "a": "Patologia bera edo antzekoa denean, bereizi espedientea 545 egunak agortu aurretik hasi zen eta gehieneko epea agortu den.",
+        "steps": [
+          "Lehenago hasi bazen eta oraindik egunak geratzen badira, INSSko ikuskaritzak bakarrik eman dezake baja ukapenaren ondorengo 180 egun naturaletan. Prozesuari berriro ekiten zaio 545 egunera arte gehienez.",
+          "545 egunak agortuta, eskubide berria izateko oro har 180 egun natural baino gehiago igaro behar dira ezintasun iraunkorraren ebazpenetik eta baldintzak bete behar dira."
+        ],
+        "warn": "Ukapenetik 180 egun igaro aurretik, INSSk behin bakarrik onar dezake salbuespenez beste prozesu bat ondorio ekonomikoetarako, sendatzea posible ikusten badu. Ikusi 174.3 artikulua."
+      },
+      "refs": [
+        [
+          "it1",
+          "Art. 174.1 y 3",
+          "#a174"
+        ],
+        [
+          "it6",
+          "Recaídas en procesos de IT"
+        ]
+      ],
+      "keys": "denegación IP incapacidad permanente nueva baja 180 días tras 545 resolución INSS"
+    },
+    {
+      "id": "it-permanente",
+      "area": "it",
+      "q": "¿El alta con propuesta de incapacidad permanente extingue la IT?",
+      "a": "Sí, cualquiera que sea el momento de emisión. Los efectos económicos se prolongan hasta la notificación de la resolución de calificación de la incapacidad permanente.",
+      "steps": [
+        "Distingue alta con propuesta de la resolución que reconoce o deniega la prestación.",
+        "Si se reconoce, los efectos parten de la resolución. Si la prestación es superior a la percibida durante la prolongación, se retrotraen al día siguiente a la extinción de la IT."
+      ],
+      "warn": "La mera propuesta no reconoce un grado de incapacidad permanente.",
+      "eu": {
+        "q": "Ezintasun iraunkorra proposatzen duen altak amaitzen al du baja?",
+        "a": "Bai, noiz eman den gorabehera. Ondorio ekonomikoak ezintasun iraunkorraren kalifikazio-ebazpena jakinarazi arte luzatzen dira.",
+        "steps": [
+          "Bereizi proposamena dakarren alta eta prestazioa aitortzen edo ukatzen duen ebazpena.",
+          "Aitortzen bada, ondorioak ebazpenaren datatik hasiko dira. Prestazioa luzapenean jasotakoa baino handiagoa bada, aldi baterako ezintasuna amaitu eta hurrengo egunera atzeratzen dira ondorioak."
+        ],
+        "warn": "Proposamenak berez ez du ezintasun iraunkorreko gradurik aitortzen."
+      },
+      "refs": [
+        [
+          "it1",
+          "Art. 174.4–5",
+          "#a174"
+        ],
+        [
+          "it1",
+          "Art. 170.2",
+          "#a170"
+        ]
+      ],
+      "keys": "alta propuesta IP incapacidad permanente efectos económicos pago extinción"
+    },
+    {
+      "id": "it-carencia",
+      "area": "it",
+      "q": "¿Qué cotización mínima se exige y cuándo empieza el subsidio ordinario?",
+      "a": "En régimen general, por enfermedad común ordinaria se requieren 180 días cotizados en los 5 años anteriores al hecho causante. Por accidente, laboral o no, o enfermedad profesional no hay cotización mínima.",
+      "steps": [
+        "Comprueba también los requisitos generales. En enfermedad común ordinaria y accidente no laboral, se abona desde el día 4 de la baja, a cargo de la empresa del 4 al 15, incluidos.",
+        "En accidente de trabajo o enfermedad profesional se abona desde el día siguiente. El salario del día de baja corresponde a la empresa."
+      ],
+      "warn": "Las situaciones especiales tienen reglas propias. Consulta la versión de la ley aplicable al inicio del proceso.",
+      "eu": {
+        "q": "Zenbat kotizatu behar da eta noiz hasten da ohiko sorospena?",
+        "a": "Araubide orokorrean, gaixotasun arrunterako 180 egun kotizatu behar dira gertaera eragilearen aurreko 5 urteetan. Istripuetan, lanekoak izan edo ez, eta lanbide-gaixotasunean ez da gutxieneko kotizaziorik behar.",
+        "steps": [
+          "Egiaztatu baldintza orokorrak ere. Gaixotasun arruntean eta lanekoa ez den istripuan, bajaren 4. egunetik ordaintzen da, enpresaren kontura 4.etik 15.era, biak barne.",
+          "Lan-istripuan edo lanbide-gaixotasunean biharamunetik ordaintzen da. Baja-eguneko soldata enpresari dagokio."
+        ],
+        "warn": "Egoera bereziek arau propioak dituzte. Ikusi prozesua hastean aplikatu beharreko legearen bertsioa."
+      },
+      "refs": [
+        [
+          "it1",
+          "Art. 172",
+          "#a172"
+        ],
+        [
+          "it1",
+          "Art. 173.1",
+          "#a173"
+        ],
+        [
+          "it1",
+          "Art. 169.1.a",
+          "#a169"
+        ],
+        [
+          "it5",
+          "DT 1.ª",
+          "#dt"
+        ],
+        [
+          "it5",
+          "DF 4.ª.2",
+          "#df-4"
+        ]
+      ],
+      "keys": "cotización mínima carencia subsidio enfermedad común accidente laboral paga empresa día cuarto"
+    },
+    {
+      "id": "it-gestacion",
+      "area": "it",
+      "q": "¿Desde qué día existe la situación especial de IT por gestación?",
+      "a": "Desde el primer día de la semana 39 de gestación. En esta situación, el subsidio tiene como límite la fecha del parto.",
+      "steps": [
+        "Verifica la semana y la fecha de baja. Revisa los períodos mínimos de cotización según edad conforme a los arts. 172 y 178.1.",
+        "Comprueba si ya percibe la prestación por riesgo durante el embarazo. Esta se mantiene mientras persista la situación que la justifica."
+      ],
+      "warn": "Distingue la gestación desde la semana 39 de una incapacidad por enfermedad o del riesgo asociado al puesto de trabajo.",
+      "eu": {
+        "q": "Noiz hasten da haurdunaldiko aldi baterako ezintasun berezia?",
+        "a": "Haurdunaldiko 39. asteko lehen egunean. Egoera horretan erditze-data da sorospenaren muga.",
+        "steps": [
+          "Egiaztatu astea eta bajaren data. Berrikusi adinaren araberako gutxieneko kotizazioaldiak 172. eta 178.1 artikuluen arabera.",
+          "Egiaztatu haurdunaldiko arriskuagatiko prestazioa jasotzen duen. Prestazio horri eusten zaio egoera justifikatzen duen arrazoiak dirauen bitartean."
+        ],
+        "warn": "Bereizi 39. astetik aurrerako haurdunaldia, gaixotasunagatiko ezintasuna eta lanpostuarekin lotutako arriskua."
+      },
+      "refs": [
+        [
+          "it1",
+          "Art. 169.1.a.2.ª",
+          "#a169"
+        ],
+        [
+          "it1",
+          "Art. 172.a",
+          "#a172"
+        ],
+        [
+          "it1",
+          "Art. 173",
+          "#a173"
+        ],
+        [
+          "it1",
+          "Art. 178.1",
+          "#a178"
+        ]
+      ],
+      "keys": "semana 39 gestación embarazo riesgo parto baja maternidad"
+    },
+    {
+      "id": "it-donacion",
+      "area": "it",
+      "q": "¿Qué cubre la IT especial de quien dona órganos o tejidos para trasplante?",
+      "a": "Incluye los días de preparación médica, incluso discontinuos, con asistencia de la Seguridad Social e impedimento laboral, y el período desde el ingreso para preparación o trasplante hasta el alta por curación.",
+      "steps": [
+        "Verifica la finalidad del procedimiento y los períodos de impedimento. No se exige cotización mínima en régimen general.",
+        "La prestación es del 100 % de la base reguladora de IT por contingencias comunes. Contrasta el inicio del abono con el art. 173.1 aplicable por fecha."
+      ],
+      "warn": "El supuesto se refiere a la persona donante. Comprueba los cambios normativos con efectos de diciembre de 2026 antes de liquidar.",
+      "eu": {
+        "q": "Zer hartzen du barne organo edo ehun emailearen baja bereziak?",
+        "a": "Prestaketa medikoko egunak hartzen ditu barne, baita etenak ere, Gizarte Segurantzaren arreta jaso eta lanerako ezintasuna dagoenean, eta prestaketarako edo transplanterako ospitaleratze-egunetik sendatzeagatiko altara arteko aldia.",
+        "steps": [
+          "Egiaztatu prozeduraren helburua eta ezintasun-aldiak. Araubide orokorrean ez da gutxieneko kotizaziorik eskatzen.",
+          "Prestazioa kontingentzia arruntengatiko aldi baterako ezintasunaren oinarri arautzailearen % 100 da. Egiaztatu ordainketaren hasiera dataren arabera dagokion 173.1 artikuluan."
+        ],
+        "warn": "Egoera emaileari dagokio. Likidatu aurretik, egiaztatu 2026ko abendutik ondorioak dituzten arau-aldaketak."
+      },
+      "refs": [
+        [
+          "it1",
+          "Art. 169.1.a.3.ª",
+          "#a169"
+        ],
+        [
+          "it1",
+          "Art. 171.1",
+          "#a171"
+        ],
+        [
+          "it1",
+          "Art. 172.a",
+          "#a172"
+        ],
+        [
+          "it1",
+          "Art. 173.1",
+          "#a173"
+        ],
+        [
+          "it5",
+          "DT 1.ª",
+          "#dt"
+        ],
+        [
+          "it5",
+          "DF 4.ª.2",
+          "#df-4"
+        ]
+      ],
+      "keys": "donar donante donación de órganos tejidos trasplante preparación intervención subsidio 100 %"
+    },
+    {
+      "id": "it-menstruacion",
+      "area": "it",
+      "q": "¿Se acumulan las bajas por menstruación incapacitante secundaria?",
+      "a": "No. Cada episodio se considera un proceso nuevo y no se acumula a efectos de la duración máxima y la posible prórroga.",
+      "steps": [
+        "Confirma que corresponde a esta situación especial, con asistencia del servicio público e impedimento para trabajar.",
+        "En régimen general no se exige cotización mínima. Comprueba la redacción del art. 173.1 aplicable al inicio para el pago."
+      ],
+      "warn": "Esta excepción al régimen de recaídas no se extiende automáticamente a las demás situaciones especiales.",
+      "eu": {
+        "q": "Bigarren mailako hileko ezgaitzaileagatiko bajak batzen dira?",
+        "a": "Ez. Aldi bakoitza prozesu berria da eta ez da metatzen gehieneko iraupena eta balizko luzapena zenbatzeko.",
+        "steps": [
+          "Egiaztatu egoera berezi hori den, zerbitzu publikoaren laguntzarekin eta lanerako ezintasunarekin.",
+          "Araubide orokorrean ez da gutxieneko kotizaziorik eskatzen. Ordaintzeko, egiaztatu prozesua hastean aplikatzekoa den 173.1 artikuluaren idazkera."
+        ],
+        "warn": "Berrerortzeen salbuespen hori ez zaie automatikoki beste egoera bereziei aplikatzen."
+      },
+      "refs": [
+        [
+          "it1",
+          "Art. 169.1.a y 2",
+          "#a169"
+        ],
+        [
+          "it1",
+          "Art. 172.a",
+          "#a172"
+        ],
+        [
+          "it1",
+          "Art. 173.1",
+          "#a173"
+        ],
+        [
+          "it5",
+          "DT 1.ª",
+          "#dt"
+        ],
+        [
+          "it5",
+          "DF 4.ª.2",
+          "#df-4"
+        ]
+      ],
+      "keys": "menstruación incapacitante secundaria dismenorrea nueva baja recaída enfermedad carencia"
+    },
+    {
+      "id": "it-especiales",
+      "area": "it",
+      "q": "¿Qué supuestos especiales de IT incorpora la reforma de diciembre de 2026?",
+      "a": "El art. 169 incluye la patología limitante por trastorno menopáusico secundario codificado y determinadas lesiones por violencia de género de pareja o expareja. Se requieren asistencia e impedimento para trabajar por esa causa.",
+      "steps": [
+        "Comprueba la fecha de inicio. Las modificaciones producen efectos el 1 de diciembre de 2026. Para procesos anteriores, revisa la regla transitoria y la redacción aplicable.",
+        "En lesiones, verifica el vínculo previsto, la codificación, las formas de acreditación y su momento, incluida la relación causal expresa que exige el art. 169.1.a.5.ª."
+      ],
+      "warn": "No basta la etiqueta diagnóstica. La acreditación se revisa solo en el circuito profesional autorizado.",
+      "eu": {
+        "q": "Zer egoera berezi gehitzen ditu 2026ko abenduko erreformak?",
+        "a": "169. artikuluak bigarren mailako menopausia-nahasmendu kodetuak eragindako patologia mugatzailea eta bikotekidearen edo bikotekide ohiaren genero-indarkeriak eragindako zenbait lesio jasotzen ditu. Osasun-arreta eta arrazoi horrengatiko lanerako ezintasuna behar dira.",
+        "steps": [
+          "Egiaztatu hasiera-data. Aldaketek 2026ko abenduaren 1etik dituzte ondorioak. Aurreko prozesuetarako, berrikusi arau iragankorra eta aplikatu beharreko idazkera.",
+          "Lesioetan, egiaztatu aurreikusitako lotura, kodifikazioa, frogatzeko moduak eta unea, 169.1.a.5 artikuluak eskatzen duen kausazko erlazio esplizitua barne."
+        ],
+        "warn": "Diagnostikoaren etiketa ez da nahikoa. Egiaztagiriak baimendutako bide profesionalean soilik berrikusi."
+      },
+      "refs": [
+        [
+          "it1",
+          "Art. 169.1.a, 4.ª y 5.ª",
+          "#a169"
+        ],
+        [
+          "it1",
+          "Art. 172.a",
+          "#a172"
+        ],
+        [
+          "it5",
+          "DT 1.ª",
+          "#dt"
+        ],
+        [
+          "it5",
+          "DF 4.ª.2",
+          "#df-4"
+        ]
+      ],
+      "keys": "menopausia trastorno menopáusico secundario violencia género lesiones pareja situaciones especiales diciembre 2026"
+    },
+    {
+      "id": "it-observacion",
+      "area": "it",
+      "q": "¿Cuánto puede durar la observación por enfermedad profesional con baja?",
+      "a": "El período de observación con baja prescrita dura como máximo 180 días. Puede prorrogarse otros 180 si lo requiere el estudio y diagnóstico.",
+      "steps": [
+        "Comprueba que se necesita aplazar el diagnóstico definitivo y que existe baja laboral prescrita.",
+        "Contabiliza los períodos de observación al revisar el máximo de IT y su posible prórroga."
+      ],
+      "warn": "El segundo período no es automático. Debe justificarse la necesidad de continuar el estudio.",
+      "eu": {
+        "q": "Zenbat iraun dezake bajadun lanbide-gaixotasunaren behaketak?",
+        "a": "Baja aginduta dagoenean, behaketak 180 egun iraun dezake gehienez. Beste 180 egunez luza daiteke azterketak eta diagnostikoak hala eskatzen badute.",
+        "steps": [
+          "Egiaztatu behin betiko diagnostikoa atzeratu beharra dagoela eta laneko baja aginduta dagoela.",
+          "Zenbatu behaketa-aldiak aldi baterako ezintasunaren gehieneko epea eta luzapena berrikustean."
+        ],
+        "warn": "Bigarren aldia ez da automatikoa. Azterketarekin jarraitu beharra justifikatu behar da."
+      },
+      "refs": [
+        [
+          "it1",
+          "Art. 169.1.b y 2",
+          "#a169"
+        ],
+        [
+          "it1",
+          "Art. 176.1",
+          "#a176"
+        ]
+      ],
+      "keys": "enfermedad profesional observación estudio diagnóstico baja 180 días"
+    }
+  ]
+}

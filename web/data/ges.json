@@ -1,0 +1,488 @@
+{
+  "sources": [
+    {
+      "id": "dir",
+      "title": "Inspección médica · Oficinas y prestaciones",
+      "url": "https://www.euskadi.eus/informacion/inspeccion-medica/web01-a2inform/es/",
+      "kind": "guia",
+      "org": "Gobierno Vasco"
+    },
+    {
+      "id": "dto",
+      "title": "Delegación Territorial de Salud de Gipuzkoa · Competencias",
+      "url": "https://www.euskadi.eus/delegacion-territorial-de-gipuzkoa/xiii/web01-s2osa/es/",
+      "kind": "guia",
+      "org": "Gobierno Vasco"
+    },
+    {
+      "id": "sapu",
+      "title": "Atención al paciente y a las personas usuarias",
+      "url": "https://sede.euskadi.eus/informacion/servicio-de-atencion-al-paciente-y-usuario-departamento-salud/web01-a2inform/es/",
+      "kind": "tramite",
+      "org": "Gobierno Vasco"
+    },
+    {
+      "id": "proc",
+      "title": "Ley 39/2015 · Procedimiento administrativo común",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-10565",
+      "kind": "norma",
+      "org": "BOE"
+    },
+    {
+      "id": "cal",
+      "title": "Calendario y hora oficial de la sede electrónica de Euskadi · 2026",
+      "url": "https://www.euskadi.eus/gobierno-vasco/-/calendario-fecha-y-hora-oficial/",
+      "kind": "guia",
+      "org": "Gobierno Vasco"
+    },
+    {
+      "id": "qx",
+      "title": "Decreto 65/2006 · Garantía de espera quirúrgica",
+      "url": "https://www.euskadi.eus/bopv2/datos/2006/04/0601803a.pdf",
+      "kind": "norma",
+      "org": "BOPV"
+    },
+    {
+      "id": "dx",
+      "title": "Decreto 230/2012 · Cardiología y oncología",
+      "url": "https://www.euskadi.eus/bopv2/datos/2012/11/1204877a.pdf",
+      "kind": "norma",
+      "org": "BOPV"
+    },
+    {
+      "id": "hc",
+      "title": "Ley 41/2002 · Autonomía del paciente y documentación clínica",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2002-22188",
+      "kind": "norma",
+      "org": "BOE"
+    },
+    {
+      "id": "norm",
+      "title": "Normativa sanitaria de la Comunidad Autónoma de Euskadi",
+      "url": "https://www.euskadi.eus/informacion/normativa-sanitaria-de-la-comunidad-autonoma-de-euskadi/web01-s2osa/es/",
+      "kind": "guia",
+      "org": "Gobierno Vasco"
+    },
+    {
+      "id": "mt",
+      "title": "Manual de tiempos óptimos de incapacidad temporal · 4.ª edición",
+      "url": "https://www.seg-social.es/wps/wcm/connect/wss/d24cc76a-e1f4-49b6-b36f-fb8fc00a32a7/Manual%2BTiempos%2B%C3%93ptimos%2BIT_Castellano_v4.0_%2BAccesibilidad.pdf?CVID=&MOD=AJPERES",
+      "kind": "guia",
+      "org": "INSS"
+    },
+    {
+      "id": "reg",
+      "title": "Centros sanitarios · Autorizaciones y registro de profesionales",
+      "url": "https://www.euskadi.eus/informacion/autorizacion-de-centros-presentacion/web01-s2ing/es/",
+      "kind": "tramite",
+      "org": "Gobierno Vasco"
+    },
+    {
+      "id": "boe",
+      "title": "Buscador de legislación estatal y autonómica",
+      "url": "https://www.boe.es/buscar/legislacion.php",
+      "kind": "guia",
+      "org": "BOE"
+    },
+    {
+      "id": "bopv",
+      "title": "Boletín Oficial del País Vasco · Búsqueda avanzada",
+      "url": "https://apps.euskadi.eus/web01-bopv/es/p43aBOPVWebWar/buscarAvanzada.do?idioma=es&tipoBusqueda=2",
+      "kind": "guia",
+      "org": "BOPV"
+    },
+    {
+      "id": "nom",
+      "title": "Nomenclátor de facturación de farmacia del SNS",
+      "url": "https://dana.sanidad.gob.es/farmacia/nomenclator.do",
+      "kind": "guia",
+      "org": "Ministerio de Sanidad"
+    }
+  ],
+  "cards": [
+    {
+      "id": "ges-dir",
+      "area": "ges",
+      "refs": [
+        [
+          "dir",
+          "Delegación Territorial de Gipuzkoa · 09/12/2026"
+        ],
+        [
+          "dto",
+          "Art. 17"
+        ]
+      ],
+      "keys": "unidad inspección médica contacto dirección telefono email oficinas donostia irun tolosa eibar arrasate errenteria zumarraga bidasoa mondragon gipuzkoa",
+      "q": "¿Cómo contacto con la Inspección Médica de Gipuzkoa?",
+      "a": "La Delegación Territorial está en Sancho el Sabio, 35, Donostia. Su centralita es el 943 02 30 00. Hay siete oficinas de inspección en el territorio.",
+      "steps": [
+        "Abre el directorio y localiza la oficina y la organización sanitaria integrada (OSI).",
+        "Si dos oficinas comparten OSI, confirma cuál corresponde antes de derivar."
+      ],
+      "warn": "Reserva los buzones de contacto para consultas generales. Utiliza el circuito autorizado para expedientes.",
+      "eu": {
+        "q": "Nola jar naiteke harremanetan Gipuzkoako Ikuskaritza Medikoarekin?",
+        "a": "Lurralde Ordezkaritza Donostiako Antso Jakitunaren hiribideko 35ean dago. Telefonoa 943 02 30 00 da. Zazpi ikuskaritza-bulego daude lurraldean.",
+        "steps": [
+          "Aurkitu bulegoa eta erakunde sanitario integratua (ESI) direktorioan.",
+          "Bi bulegok ESI bera badute, egiaztatu zeini dagokion."
+        ],
+        "warn": "Erabili postontziak kontsulta orokorretarako eta baimendutako bidea espedienteetarako."
+      }
+    },
+    {
+      "id": "ges-sapu",
+      "area": "ges",
+      "refs": [
+        [
+          "sapu",
+          "Modalidades de comunicación · Gipuzkoa"
+        ],
+        [
+          "proc",
+          "Art. 16",
+          "#a16"
+        ]
+      ],
+      "keys": "queja reclamación paciente usuario sapu pazientearen arreta ORVE consulta buzón",
+      "q": "¿Dónde se registra una reclamación sanitaria en Gipuzkoa?",
+      "a": "Se puede presentar por registro electrónico general o por los canales presenciales y postales previstos. En ORVE, la Delegación de Gipuzkoa figura con el código A16005981.",
+      "steps": [
+        "Distingue reclamaciones y peticiones formales de sugerencias o consultas generales.",
+        "Verifica la acreditación de identidad y conserva el justificante. En la vía presencial, orienta al servicio de atención al paciente o a la Delegación."
+      ],
+      "warn": "Una queja general no sustituye un recurso o una impugnación con cauce y plazo propios.",
+      "eu": {
+        "q": "Non erregistratzen da osasun-erreklamazio bat Gipuzkoan?",
+        "a": "Erregistro elektroniko orokorrean, aurrez aurre edo postaz aurkez daiteke, ezarritako bideetatik. Gipuzkoako Ordezkaritzaren ORVE kodea A16005981 da.",
+        "steps": [
+          "Bereizi erreklamazio eta eskaera formalak iradokizun eta kontsulta orokorretatik.",
+          "Egiaztatu nortasuna eta gorde frogagiria. Aurrez aurre, jo pazientearentzako arreta-zerbitzura edo Ordezkaritzara."
+        ],
+        "warn": "Kexa orokorrak ez du bere bidea eta epea dituen errekurtsoa edo aurkaratzea ordezkatzen."
+      }
+    },
+    {
+      "id": "ges-plazo",
+      "area": "ges",
+      "refs": [
+        [
+          "proc",
+          "Art. 30.2–7",
+          "#a30"
+        ],
+        [
+          "cal",
+          "Días inhábiles · 2026"
+        ]
+      ],
+      "keys": "dias habiles naturales sabado festivo computo vencimiento notificacion calendario",
+      "q": "¿Cómo se cuentan los días hábiles de un trámite administrativo?",
+      "a": "En la regla general de la Ley 39/2015 se empieza el día siguiente a la notificación o publicación. Se excluyen sábados, domingos y festivos.",
+      "steps": [
+        "Comprueba si la norma especial fija días naturales, otro inicio o un régimen distinto.",
+        "Revisa los calendarios de residencia y sede del órgano. Si difieren, un día inhábil en cualquiera de ellos se considera inhábil. Si el último es inhábil se pasa al hábil siguiente."
+      ],
+      "warn": "Para registros electrónicos aplica el calendario específico del art. 31. No extrapoles esta regla a plazos clínicos o judiciales.",
+      "eu": {
+        "q": "Nola zenbatzen dira administrazio-izapide baten egun baliodunak?",
+        "a": "39/2015 Legearen arau orokorraren arabera, jakinarazi edo argitaratu eta biharamunean hasten da zenbaketa. Larunbatak, igandeak eta jaiegunak kanpo geratzen dira.",
+        "steps": [
+          "Egiaztatu ea arau bereziak egun naturalak, beste hasiera bat edo beste araubide bat ezartzen duen.",
+          "Begiratu bizilekuko eta organoaren egoitzako egutegiak. Batean baliogabea bada, bietan hala hartzen da. Azken eguna baliogabea bada, hurrengo baliodunera pasatzen da."
+        ],
+        "warn": "Erregistro elektronikoetan 31. artikuluko egutegia erabili. Ez aplikatu epe kliniko edo judizialei."
+      }
+    },
+    {
+      "id": "ges-reg",
+      "area": "ges",
+      "refs": [
+        [
+          "proc",
+          "Art. 31.2–3",
+          "#a31"
+        ],
+        [
+          "cal",
+          "Calendario de la sede"
+        ]
+      ],
+      "keys": "registro electrónico inhábil domingo fin de semana vitoria gasteiz sede",
+      "q": "¿Qué ocurre si se registra un escrito en domingo?",
+      "a": "El registro electrónico admite presentaciones todos los días. Para el plazo en días hábiles de la persona interesada, se imputa a la primera hora del siguiente día hábil, salvo regla expresa distinta.",
+      "steps": [
+        "Conserva el justificante con fecha y hora oficiales y comprueba la sede concreta.",
+        "En la sede del Gobierno Vasco consulta el calendario publicado, que para 2026 incluye los festivos de la comunidad y los de Vitoria-Gasteiz."
+      ],
+      "warn": "El inicio del plazo de la Administración se rige por el art. 31.2.c. Comprueba la comunicación de inicio efectivo.",
+      "eu": {
+        "q": "Zer gertatzen da idazki bat igandean erregistratuz gero?",
+        "a": "Erregistro elektronikoak edozein egunetan onartzen ditu idazkiak. Interesdunaren egun baliodunetako eperako hurrengo egun balioduneko lehen orduan aurkeztutzat joko da, kontrako arau espresurik ezean.",
+        "steps": [
+          "Gorde data eta ordu ofizialeko frogagiria eta egiaztatu egoitza.",
+          "Eusko Jaurlaritzaren egoitzako 2026ko egutegiak EAEko eta Gasteizko jaiegunak jasotzen ditu."
+        ],
+        "warn": "Administrazioaren epearen hasiera 31.2.c artikuluan dago. Egiaztatu benetako hasieraren komunikazioa."
+      }
+    },
+    {
+      "id": "ges-subsanar",
+      "area": "ges",
+      "refs": [
+        [
+          "proc",
+          "Arts. 68 y 21",
+          "#a68"
+        ],
+        [
+          "proc",
+          "Art. 30",
+          "#a30"
+        ]
+      ],
+      "keys": "subsanar falta documentos requerimiento diez días desistimiento",
+      "q": "¿Cómo se requiere la subsanación de una solicitud incompleta?",
+      "a": "La regla general da diez días para corregir el defecto o presentar los documentos preceptivos. Comprueba primero la normativa especial.",
+      "steps": [
+        "Identifica qué falta y qué norma lo exige. Indica plazo, canal y consecuencia de no subsanar.",
+        "Si procede tener por desistida a la persona, se requiere resolución expresa en los términos del art. 21."
+      ],
+      "warn": "Si existe obligación de relacionarse electrónicamente y se presenta en papel, revisa la fecha de presentación según el art. 68.4.",
+      "eu": {
+        "q": "Nola eskatu osatu gabeko eskaera bat zuzentzeko?",
+        "a": "Arau orokorrak hamar egun ematen ditu akatsa zuzentzeko edo nahitaezko agiriak aurkezteko. Egiaztatu lehenik araudi berezia.",
+        "steps": [
+          "Identifikatu zer falta den eta zein arauk eskatzen duen. Adierazi epea, bidea eta ez zuzentzearen ondorioa.",
+          "Eskaeran atzera egin duela jotzeko, ebazpen espresua behar da 21. artikuluaren arabera."
+        ],
+        "warn": "Elektronikoki aritzera behartuta dagoenak paperean aurkeztu badu, berrikusi data 68.4 artikuluaren arabera."
+      }
+    },
+    {
+      "id": "ges-historia",
+      "area": "ges",
+      "refs": [
+        [
+          "hc",
+          "Art. 16.4–7",
+          "#a16"
+        ]
+      ],
+      "keys": "confidencialidad datos personales inspección acceso historia clínica secreto profesional",
+      "q": "¿Puede Inspección acceder a una historia clínica?",
+      "a": "El personal sanitario acreditado puede acceder en el ejercicio de las funciones de inspección previstas por la ley, para comprobar calidad asistencial, derechos y obligaciones del centro.",
+      "steps": [
+        "Verifica la función concreta, la habilitación y el procedimiento de acceso y registro del servicio.",
+        "Limita el acceso a la finalidad de la actuación y mantén el deber de secreto."
+      ],
+      "warn": "Este consultor no admite historias, informes personales ni datos que permitan identificar a alguien.",
+      "eu": {
+        "q": "Sar daiteke Ikuskaritza historia klinikoan?",
+        "a": "Egiaztatutako osasun-langileak sar daitezke legeak aurreikusitako ikuskaritza-lanetan, arretaren kalitatea, eskubideak eta zentroaren betebeharrak egiaztatzeko.",
+        "steps": [
+          "Egiaztatu eginkizuna, gaikuntza eta zerbitzuaren sarbide- eta erregistro-prozedura.",
+          "Mugatu sarbidea jardunaren helburura eta gorde sekretua."
+        ],
+        "warn": "Ez sartu historia klinikorik, txosten pertsonalik edo identifikatzeko daturik kontsulta-tresna honetan."
+      }
+    },
+    {
+      "id": "ges-competencia",
+      "area": "rei",
+      "refs": [
+        [
+          "dto",
+          "Art. 17 · Ordenación y Contratación Sanitarias, 9–10"
+        ]
+      ],
+      "keys": "importe cuantía 25000 delegación territorial competencia reintegro reclamación previa",
+      "q": "¿Quién resuelve un reintegro de hasta 25.000 euros?",
+      "a": "La Delegación Territorial tramita las solicitudes por asistencia sanitaria y ortoprótesis y resuelve las que solicitan hasta 25.000 euros inclusive.",
+      "steps": [
+        "Comprueba la prestación y el importe solicitado. Para un importe superior, confirma el órgano resolutor en la estructura vigente.",
+        "Distingue la reclamación previa frente a esas resoluciones de la solicitud original."
+      ],
+      "warn": "Es un límite de competencia para resolver, no un máximo de financiación.",
+      "eu": {
+        "q": "Nork ebazten du 25.000 eurorainoko itzulketa?",
+        "a": "Lurralde Ordezkaritzak osasun-laguntzaren eta ortoprotesien eskaerak izapidetzen ditu eta 25.000 eurorainokoak ebazten ditu, kopuru hori barne.",
+        "steps": [
+          "Egiaztatu prestazioa eta eskatutako zenbatekoa. Handiagoa bada, egiaztatu organo eskuduna indarreko egituran.",
+          "Bereizi ebazpen horien aurkako aurretiazko erreklamazioa hasierako eskaeratik."
+        ],
+        "warn": "Ebazteko eskumenaren muga da, ez finantzaketaren gehienekoa."
+      }
+    },
+    {
+      "id": "ges-cirugia",
+      "area": "rei",
+      "refs": [
+        [
+          "qx",
+          "Arts. 2–5 y 8"
+        ],
+        [
+          "dto",
+          "Art. 17 · Ordenación, 11"
+        ]
+      ],
+      "keys": "listas de espera quirúrgica cirugía intervención no urgente operación garantía 180 90 30",
+      "q": "¿Cuál es la espera máxima para una operación programada?",
+      "a": "En el ámbito del Decreto 65/2006 son 30 días naturales en cirugía oncológica, 90 en cardiaca y 180 en el resto de procedimientos cubiertos.",
+      "steps": [
+        "Comprueba que se trata de una intervención incluida. Revisa las exclusiones del art. 3, entre ellas urgencias y cirugía menor.",
+        "Localiza la fecha de cumplimentación de la hoja de intervención firmada. Revisa las incidencias de la lista y posibles causas de pérdida de la garantía."
+      ],
+      "warn": "Superar el plazo no implica que se pueda contratar directamente una intervención privada y obtener el reintegro.",
+      "eu": {
+        "q": "Zein da programatutako ebakuntza baten gehieneko itxaronaldia?",
+        "a": "65/2006 Dekretuaren esparruan, kirurgia onkologikoan 30 egun natural dira, bihotzekoan 90 eta estalitako gainerako prozeduretan 180.",
+        "steps": [
+          "Egiaztatu ebakuntza sartuta dagoela. Berrikusi 3. artikuluko salbuespenak, tartean larrialdiak eta kirurgia txikia.",
+          "Bilatu sinatutako ebakuntza-orria noiz bete zen. Berrikusi zerrendako gorabeherak eta bermea galtzeko arrazoiak."
+        ],
+        "warn": "Epea gainditzeak ez du esan nahi zuzenean ebakuntza pribatu bat kontratatu eta dirua itzuliko denik."
+      }
+    },
+    {
+      "id": "ges-espera",
+      "area": "rei",
+      "refs": [
+        [
+          "qx",
+          "Arts. 6–8"
+        ]
+      ],
+      "keys": "lista espera quirúrgica superación garantía autorización otra clínica privada operación",
+      "q": "Si se supera la espera quirúrgica, ¿se paga una operación privada?",
+      "a": "La demora por sí sola no acredita el derecho al pago. Debe tramitarse la garantía y constar la autorización que proceda.",
+      "steps": [
+        "Revisa la solicitud dirigida a Salud, el informe de la Dirección Médica y las incidencias del plazo para resolver.",
+        "Verifica la resolución o, en su caso, que se cumplan los requisitos del silencio previsto en el art. 6. Comprueba los efectos económicos del art. 7."
+      ],
+      "warn": "Comprueba si hubo rechazo de una derivación sin causa justificada o preferencia por un profesional determinado.",
+      "eu": {
+        "q": "Itxaronaldia gainditzean ebakuntza pribatu bat ordaintzen al da?",
+        "a": "Atzerapenak bakarrik ez du ordainketarako eskubidea egiaztatzen. Bermea izapidetu behar da, eta dagokion baimena egon behar da.",
+        "steps": [
+          "Berrikusi Osasunari egindako eskaera, Zuzendaritza Medikoaren txostena eta ebazteko epearen gorabeherak.",
+          "Egiaztatu ebazpena edo, hala badagokio, 6. artikuluko isiltasunaren baldintzak betetzen direla. Berrikusi 7. artikuluko ondorio ekonomikoak."
+        ],
+        "warn": "Egiaztatu ea deribazioa arrazoirik gabe baztertu den edo profesional zehatz bat aukeratu den."
+      }
+    },
+    {
+      "id": "ges-cardio",
+      "area": "rei",
+      "refs": [
+        [
+          "dx",
+          "Arts. 2–4",
+          "#page=2"
+        ]
+      ],
+      "keys": "oncología primera consulta cardiología mamografía colonoscopia hemodinámica esfuerzo 30 días plazo",
+      "q": "¿Qué consultas y pruebas tienen garantía de 30 días en Euskadi?",
+      "a": "Primeras consultas de cardiología y oncología y determinadas pruebas diagnósticas relacionadas con esos procesos. Son 30 días naturales desde la prescripción del facultativo responsable de Osakidetza.",
+      "steps": [
+        "Comprueba residencia y cobertura. Las pruebas incluidas son las de esfuerzo, hemodinámica, mamografía y colonoscopia diagnósticas en ese ámbito.",
+        "Excluye urgencias, seguimientos y revisiones. Revisa cualquier suspensión y reanudación motivadas."
+      ],
+      "warn": "La garantía no alcanza automáticamente a cualquier colonoscopia o mamografía.",
+      "eu": {
+        "q": "Zer kontsulta eta probak dute 30 eguneko bermea Euskadin?",
+        "a": "Kardiologiako eta onkologiako lehen kontsultek eta prozesu horiei lotutako diagnostiko-proba jakin batzuek. 30 egun natural dira Osakidetzako arduradunak agintzen dituenetik.",
+        "steps": [
+          "Egiaztatu bizilekua eta estaldura. Eremu horretako esfortzu-probak, hemodinamika, mamografiak eta kolonoskopia diagnostikoak sartzen dira.",
+          "Baztertu larrialdiak, jarraipenak eta berrikuspenak. Berrikusi arrazoitutako etenak eta berrabiarazteak."
+        ],
+        "warn": "Bermeak ez ditu mamografia edo kolonoskopia guztiak automatikoki hartzen."
+      }
+    },
+    {
+      "id": "ges-cita",
+      "area": "rei",
+      "refs": [
+        [
+          "dx",
+          "Art. 5.3–5",
+          "#page=3"
+        ]
+      ],
+      "keys": "cita fuera de área concertado oncología cardiología intervención de inspección",
+      "q": "¿Cuándo interviene Inspección si no hay cita de cardiología u oncología?",
+      "a": "Si la organización responsable no logra la cita en las condiciones del Decreto 230/2012, traslada la solicitud a Inspección Médica territorial.",
+      "steps": [
+        "Comprueba el ámbito protegido. La cita debe gestionarse en un máximo de cinco días hábiles desde la prescripción para acudir dentro de los 30 días naturales.",
+        "Inspección gestiona otros centros concertados de Euskadi fuera del área de referencia. Si no logra la cita a tiempo, tramita autorización en un centro privado no concertado."
+      ],
+      "warn": "Distingue entre el plazo para asignar la cita y el de realización de la consulta o prueba.",
+      "eu": {
+        "q": "Noiz esku hartzen du Ikuskaritzak kardiologian edo onkologian hitzordurik ez badago?",
+        "a": "Erakunde arduradunak 230/2012 Dekretuko baldintzetan hitzordua lortzen ez badu, lurraldeko Ikuskaritza Medikoari helarazten dio eskaera.",
+        "steps": [
+          "Egiaztatu eremua. Agindua eman eta gehienez bost egun baliodunetan kudeatu behar da hitzordua, 30 egun naturalen barruan joateko.",
+          "Ikuskaritzak erreferentzia-eremutik kanpoko Euskadiko itunpeko beste zentroetan bilatzen du. Garaiz lortzen ez badu, itunik gabeko zentro pribatu baterako baimena izapidetzen du."
+        ],
+        "warn": "Bereizi hitzordua emateko epea eta kontsulta edo proba egitekoa."
+      }
+    },
+    {
+      "id": "it-optimo",
+      "area": "it",
+      "refs": [
+        [
+          "mt",
+          "Caps. 5–7 · Utilidades y listado CIE-10",
+          "#page=36"
+        ]
+      ],
+      "keys": "tiempo óptimo estándar manual diagnóstico baja CIE10 cie-10 duración óptima INSS enfermedad control profesión edad",
+      "q": "¿El tiempo óptimo de baja marca la fecha del alta?",
+      "a": "Es una referencia para planificar la revisión. El manual del INSS parte del tiempo estándar por diagnóstico y lo ajusta por edad, sexo, ocupación y comorbilidad.",
+      "steps": [
+        "Localiza el código en el capítulo 7 del manual y comprueba el procedimiento del capítulo 5 en el entorno profesional autorizado.",
+        "Contrasta la evolución funcional y las exigencias del puesto antes de orientar el control."
+      ],
+      "warn": "No apliques el promedio como límite legal o alta automática. No introduzcas aquí la historia del caso.",
+      "eu": {
+        "q": "Bajaren iraupen optimoak altaren data zehazten al du?",
+        "a": "Berrikuspena planifikatzeko erreferentzia da. GSINren eskuliburuak diagnostikoaren araberako denbora estandarra hartzen du oinarri, eta adinaren, sexuaren, lanbidearen eta komorbilitatearen arabera doitzen du.",
+        "steps": [
+          "Bilatu kodea 7. kapituluan eta egiaztatu 5. kapituluko prozedura baimendutako lan-ingurunean.",
+          "Kontrola bideratu aurretik, alderatu bilakaera funtzionala eta lanpostuaren eskakizunak."
+        ],
+        "warn": "Ez erabili batezbestekoa legezko muga edo alta automatiko gisa. Ez sartu kasuaren historia hemen."
+      }
+    },
+    {
+      "id": "cen-profesionales",
+      "area": "cen",
+      "refs": [
+        [
+          "reg",
+          "Registro Vasco de Profesionales del ámbito sanitario"
+        ]
+      ],
+      "keys": "registro profesionales personal titularidad cambios plantilla",
+      "q": "¿Quién mantiene actualizado el registro de profesionales del centro?",
+      "a": "La persona física o jurídica titular del centro o establecimiento debe incorporar y mantener actualizados los datos del personal sanitario en el registro vasco de profesionales.",
+      "steps": [
+        "Distingue la inscripción del centro de la de los profesionales que trabajan en él.",
+        "En primera autorización de funcionamiento o cambio de titularidad, comprueba cuándo se obtuvo la autorización y accede al trámite específico desde la página de Salud."
+      ],
+      "warn": "Utiliza el registro oficial. No escribas nombres ni datos de colegiación en el consultor.",
+      "eu": {
+        "q": "Nork eguneratzen du zentroko profesionalen erregistroa?",
+        "a": "Zentro edo establezimenduaren titular den pertsona fisiko edo juridikoak sartu eta eguneratu behar ditu osasun-langileen datuak profesionalen euskal erregistroan.",
+        "steps": [
+          "Bereizi zentroaren inskripzioa eta bertan diharduten profesionalena.",
+          "Lehen funtzionamendu-baimenean edo titulartasuna aldatzean, egiaztatu baimenaren data eta jo Osasunaren orriko izapide zehatzera."
+        ],
+        "warn": "Erabili erregistro ofiziala. Ez idatzi izenik edo elkargokide-daturik hemen."
+      }
+    }
+  ]
+}

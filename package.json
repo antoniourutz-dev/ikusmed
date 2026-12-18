@@ -1,0 +1,12 @@
+{
+  "name": "ikusmed",
+  "private": true,
+  "scripts": {
+    "build": "bash scripts/build.sh",
+    "validate": "node scripts/validate-artifact.mjs",
+    "test": "node verificar.cjs && node aceptacion.cjs && node pruebas-territorio.cjs && bash scripts/build.sh && node scripts/validate-artifact.mjs && node test-worker.mjs"
+  },
+  "engines": {
+    "node": "24.x"
+  }
+}

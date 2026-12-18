@@ -1,0 +1,795 @@
+{
+  "sources": [
+    {
+      "id": "seg1",
+      "org": "BOPV",
+      "title": "Decreto 149/2007 · Segunda opinión médica en Euskadi",
+      "url": "https://www.euskadi.eus/bopv2/datos/2007/10/0705437a.pdf",
+      "kind": "norma"
+    },
+    {
+      "id": "seg2",
+      "org": "Osakidetza",
+      "title": "Hospital Universitario Donostia · Atención al Paciente",
+      "url": "https://www.osakidetza.euskadi.eus/osi-donostialdea-hospital-universitario-informacion-util/webosk00-donoscon/es/",
+      "kind": "guia"
+    },
+    {
+      "id": "cen1",
+      "org": "BOPV",
+      "title": "Decreto 31/2006 · Autorización de centros, servicios y establecimientos sanitarios",
+      "url": "https://www.euskadi.eus/bopv2/datos/textosconsolidados/200601367_vigentea.pdf",
+      "kind": "norma"
+    },
+    {
+      "id": "cen2",
+      "org": "BOPV",
+      "title": "Decreto 319/2024 · Estructura del Departamento de Salud",
+      "url": "https://www.euskadi.eus/bopv2/datos/2024/11/2405122a.shtml",
+      "kind": "norma"
+    },
+    {
+      "id": "cen3",
+      "org": "Gobierno Vasco",
+      "title": "Autorización de consultas y centros sin internamiento · Trámites y contactos",
+      "url": "https://www.euskadi.eus/autorizacion/autorizacion-de-centros-servicios-y-establecimientos-sanitarios-consultas-medicas-consultas-de-otros-profesionales-sanitarios-centros-polivalentes-y-centros-especializados/web01-tramite/es/",
+      "kind": "tramite"
+    },
+    {
+      "id": "cen4",
+      "org": "Ministerio de Sanidad",
+      "title": "REGCESS · Consulta del registro general de centros y servicios sanitarios",
+      "url": "https://www.sanidad.gob.es/estadEstudios/sistInfSanit/centrosServicios/regcess/consulta/home.htm",
+      "kind": "guia"
+    },
+    {
+      "id": "cen5",
+      "org": "BOE",
+      "title": "Ley 8/1997 · Ordenación Sanitaria de Euskadi",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2012-415",
+      "kind": "norma"
+    },
+    {
+      "id": "cen6",
+      "org": "BOE",
+      "title": "Ley 41/2002 · Autonomía del paciente y documentación clínica",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2002-22188",
+      "kind": "norma"
+    },
+    {
+      "id": "cen7",
+      "org": "BOPV",
+      "title": "Decreto 38/2012 · Historia clínica y documentación sanitaria",
+      "url": "https://www.euskadi.eus/contenidos/informacion/auto_centros_presentacion/es_def/adjuntos/d_38_2012.pdf",
+      "kind": "norma"
+    },
+    {
+      "id": "cen8",
+      "org": "BOE",
+      "title": "Ley 39/2015 · Procedimiento Administrativo Común",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-10565",
+      "kind": "norma"
+    },
+    {
+      "id": "cen9",
+      "org": "BOPV",
+      "title": "Decreto 78/2016 · Seguridad de pacientes en centros y servicios de Euskadi",
+      "url": "https://www.euskadi.eus/bopv2/datos/2016/05/1602210a.pdf",
+      "kind": "norma"
+    },
+    {
+      "id": "cen10",
+      "org": "BOPV",
+      "title": "Orden de 27 de octubre de 2017 · Comités de seguridad del paciente",
+      "url": "https://www.euskadi.eus/bopv2/datos/2017/11/1705523a.pdf",
+      "kind": "norma"
+    }
+  ],
+  "cards": [
+    {
+      "id": "seg-supuestos",
+      "area": "seg",
+      "q": "¿En qué casos se garantiza una segunda opinión médica?",
+      "a": "En neoplasias malignas, enfermedades neurológicas degenerativas y cardiovasculares. También en otras enfermedades que pongan en riesgo la vida o comprometan gravemente su calidad.",
+      "steps": [
+        "Comprueba que la persona reside en Euskadi y tiene asistencia pública a cargo del sistema sanitario vasco.",
+        "Identifica el diagnóstico o la propuesta terapéutica que se quiere contrastar. En otros procesos, documenta el riesgo vital, de discapacidad, de dependencia grave o de perjuicio importante en la vida diaria o laboral."
+      ],
+      "warn": "La petición de cambiar de médico, por sí sola, tiene un procedimiento distinto.",
+      "eu": {
+        "q": "Noiz bermatzen da bigarren iritzi medikoa?",
+        "a": "Neoplasia gaiztoetan, endekapenezko gaixotasun neurologikoetan eta gaixotasun kardiobaskularretan. Baita bizia edo bizi-kalitatea arriskuan jartzen duten beste gaixotasun batzuetan ere.",
+        "steps": [
+          "Egiaztatu pertsona Euskadin bizi dela eta Euskadiko Osasun Sistemaren kontura osasun-laguntza publikoa jasotzeko eskubidea duela.",
+          "Zehaztu zer diagnostiko edo tratamendu-proposamen alderatu nahi den. Bestelako prozesuetan, dokumentatu bizia galtzeko, desgaitasuna izateko, mendekotasun larria izateko edo eguneroko bizitzan edo lanean kalte handia jasateko arriskua."
+        ],
+        "warn": "Medikuz aldatzeko soilik bada, eskaerak beste prozedura bat du."
+      },
+      "refs": [
+        [
+          "seg1",
+          "Arts. 1–3",
+          "#page=3"
+        ]
+      ],
+      "keys": "segunda opinión supuestos requisitos quién cáncer tumor neoplasia maligna neurológica degenerativa cardiovascular discapacidad dependencia cambio médico bigarren iritzia minbizia"
+    },
+    {
+      "id": "seg-solicitud",
+      "area": "seg",
+      "q": "¿Quién puede pedir la segunda opinión y dónde se tramita?",
+      "a": "Puede solicitarla la persona interesada, su representante legal o alguien expresamente autorizado. La tramita el centro que la atendió inicialmente.",
+      "steps": [
+        "Expón las circunstancias de la petición. Puede presentarse en cualquier unidad de Atención al Paciente de Osakidetza o del Departamento de Salud, o por vía electrónica habilitada.",
+        "El servicio de origen de Atención al Paciente informa a la Dirección Médica y pide informe al servicio asistencial responsable. Para orientación en el Hospital Universitario Donostia, llama al 943 00 70 72."
+      ],
+      "warn": "Si el paciente está imposibilitado y carece de representante y de persona autorizada, pueden pedirla sus familiares más allegados o, si faltan, quien acredite interés legítimo.",
+      "eu": {
+        "q": "Nork eska dezake bigarren iritzia eta non izapidetzen da?",
+        "a": "Interesdunak, legezko ordezkariak edo berariaz baimendutako norbaitek eska dezake. Lehendabizi artatu zuen zentroak izapidetzen du.",
+        "steps": [
+          "Azaldu eskaeraren arrazoiak. Osakidetzako edo Osasun Saileko pazienteen arretarako edozein unitatetan aurkez daiteke, baita horretarako gaitutako bide elektronikoz ere.",
+          "Jatorrizko zentroko pazienteen arretarako zerbitzuak Zuzendaritza Medikoari jakinarazten dio eta txostena eskatzen dio arreta eman duen zerbitzuari. Donostia Unibertsitate Ospitalean argibideak lortzeko, deitu 943 00 70 72 zenbakira."
+        ],
+        "warn": "Pazienteak ezin badu eskaera egin eta ordezkaririk edo baimendutako pertsonarik ez badu, seniderik hurbilenek egin dezakete edo, halakorik ezean, bidezko interesa egiaztatzen duenak."
+      },
+      "refs": [
+        [
+          "seg1",
+          "Art. 5",
+          "#page=4"
+        ],
+        [
+          "seg2",
+          "Atención al Paciente · SAPU"
+        ]
+      ],
+      "keys": "solicitud dónde presentar tramitación segunda opinión SAPU Donostia representante familiar paciente hospital teléfono eskaera nork senideak"
+    },
+    {
+      "id": "seg-plazo",
+      "area": "seg",
+      "q": "¿Qué plazo hay para concertar la cita de segunda opinión?",
+      "a": "Si existe derecho, Atención al Paciente dispone de 10 días hábiles desde la entrada de la solicitud en el registro correspondiente para concertar una cita preferente.",
+      "steps": [
+        "Comprueba la fecha de entrada y si se han asignado día, hora y servicio médico.",
+        "Si se considera improcedente, corresponde a la Dirección Médica emitir un informe razonado con criterios clínicos."
+      ],
+      "warn": "El plazo se refiere a concertar la cita. El artículo 6 no fija esos 10 días para emitir el segundo dictamen.",
+      "eu": {
+        "q": "Zer epe dago bigarren iritzirako hitzordua adosteko?",
+        "a": "Eskubidea badago, pazienteen arretarako zerbitzuak 10 egun baliodun ditu lehentasunezko hitzordua adosteko, eskabidea dagokion erregistroan sartzen denetik.",
+        "steps": [
+          "Egiaztatu sarrera-data eta eguna, ordua eta zerbitzu medikoa esleitu diren.",
+          "Eskaera bidezkotzat jotzen ez bada, Zuzendaritza Medikoak irizpide klinikoetan oinarritutako txosten arrazoitua egin behar du."
+        ],
+        "warn": "Epea hitzordua adosteko da. 6. artikuluak ez du ezartzen bigarren iritzia 10 egun horietan eman behar denik."
+      },
+      "refs": [
+        [
+          "seg1",
+          "Art. 6.1–2",
+          "#page=4"
+        ]
+      ],
+      "keys": "plazo cita segunda opinión días hábiles denegada denegar informe razonado dirección médica preferente SAPU epea hitzordua"
+    },
+    {
+      "id": "seg-silencio",
+      "area": "seg",
+      "q": "¿Qué hacer si no contestan a la solicitud de segunda opinión?",
+      "a": "Pasados los 10 días hábiles sin comunicación, la persona interesada o quien actúe por ella debe ponerlo en conocimiento del órgano competente del Departamento de Salud.",
+      "steps": [
+        "Comprueba la entrada de esta nueva comunicación. El órgano debe resolver en un máximo de cinco días desde que la recibe.",
+        "En Gipuzkoa, dirige el asunto administrativo al área de Ordenación y Contratación Sanitarias de la Delegación Territorial. Si se estima, se asignan centro y servicio especializado."
+      ],
+      "warn": "Los cinco días se cuentan desde la nueva comunicación. No presupongas una aceptación automática.",
+      "eu": {
+        "q": "Zer egin bigarren iritziaren eskaerak erantzunik ez badu?",
+        "a": "10 egun baliodun igaro eta jakinarazpenik jaso ez bada, interesdunak edo haren izenean diharduenak Osasun Saileko organo eskudunari jakinarazi behar dio.",
+        "steps": [
+          "Egiaztatu jakinarazpen berriaren sarrera. Organoak gehienez bost egun ditu ebazteko, hura jasotzen duenetik.",
+          "Gipuzkoan, bideratu administrazio-gaia Lurralde Ordezkaritzako Osasun Antolamendu eta Kontratazio Arlora. Eskaera onartuz gero, zentroa eta zerbitzu espezializatua esleitzen dira."
+        ],
+        "warn": "Bost egunak jakinarazpen berritik zenbatzen dira. Ez jo eskaera automatikoki onartutzat."
+      },
+      "refs": [
+        [
+          "seg1",
+          "Art. 6.1 y 6.3",
+          "#page=4"
+        ],
+        [
+          "cen2",
+          "Art. 17.5.p"
+        ]
+      ],
+      "keys": "segunda opinión sin respuesta silencio retraso plazos vencido delegación territorial cinco días comunicación erantzunik eza"
+    },
+    {
+      "id": "seg-centro",
+      "area": "seg",
+      "q": "¿Puede elegirse otro hospital para la segunda opinión?",
+      "a": "La regla general es otro centro público de Osakidetza, preferentemente el más cercano al domicilio entre los de Euskadi que cuenten con la especialidad.",
+      "steps": [
+        "Identifica el centro de diagnóstico y la especialidad necesaria.",
+        "Si la técnica diagnóstica o terapéutica exige recurrir a un centro concertado o al sistema público de otra comunidad, comprueba la autorización previa del Departamento de Salud."
+      ],
+      "warn": "La preferencia geográfica no garantiza la elección de cualquier centro privado.",
+      "eu": {
+        "q": "Beste ospitale bat hauta daiteke bigarren iritzia jasotzeko?",
+        "a": "Oro har, Osakidetzako beste zentro publiko bat dagokio. Euskadin espezialitatea dutenen artean, etxetik gertuen dagoenak du lehentasuna.",
+        "steps": [
+          "Identifikatu diagnostikoa egin zuen zentroa eta behar den espezialitatea.",
+          "Diagnostiko- edo tratamendu-teknikak itunpeko zentro batera edo beste erkidego bateko sistema publikora jotzea eskatzen badu, egiaztatu Osasun Sailaren aldez aurreko baimena."
+        ],
+        "warn": "Hurbiltasun-irizpideak ez du bermatzen edozein zentro pribatu aukeratzeko eskubidea."
+      },
+      "refs": [
+        [
+          "seg1",
+          "Art. 4.1–3",
+          "#page=3"
+        ]
+      ],
+      "keys": "segunda opinión elegir centro hospital comunidad autónoma fuera Euskadi concertado derivación autorización previa kanpoan ospitalea"
+    },
+    {
+      "id": "seg-pruebas",
+      "area": "seg",
+      "q": "¿Hay que repetir las pruebas para emitir la segunda opinión?",
+      "a": "Se parte de las pruebas e informes del servicio de origen. Se pueden añadir las exploraciones complementarias necesarias para obtener un diagnóstico.",
+      "steps": [
+        "Revisa qué pruebas existen y qué duda diagnóstica permanece.",
+        "Prioriza que el centro que emite la segunda opinión prescriba y realice las pruebas adicionales. Verifica la integración de resultados en la historia clínica institucional."
+      ],
+      "warn": "Osakidetza debe evitar duplicidades innecesarias. No introduzcas documentos clínicos en este consultor.",
+      "eu": {
+        "q": "Probak errepikatu behar dira bigarren iritzia emateko?",
+        "a": "Jatorrizko zerbitzuaren probak eta txostenak hartzen dira oinarri. Diagnostikoa egiteko behar diren proba osagarriak egin daitezke.",
+        "steps": [
+          "Berrikusi zer proba egin diren eta diagnostikoari buruzko zer zalantza geratu den.",
+          "Ahal dela, bigarren iritzia ematen duen zentroak agindu eta egin ditzala proba osagarriak. Egiaztatu emaitzak erakundeko historia klinikoan sartu direla."
+        ],
+        "warn": "Osakidetzak alferrikako errepikapenak saihestu behar ditu. Ez sartu agiri klinikorik hemen."
+      },
+      "refs": [
+        [
+          "seg1",
+          "Art. 4.4–5",
+          "#page=3"
+        ]
+      ],
+      "keys": "segunda opinión pruebas complementarias repetición informes origen historia clínica probak errepikatu"
+    },
+    {
+      "id": "seg-resultado",
+      "area": "seg",
+      "q": "¿Dónde continúa la asistencia tras recibir la segunda opinión?",
+      "a": "Si se confirma el diagnóstico inicial, la atención sigue en el centro de origen. Si discrepan los diagnósticos, puede optarse por continuar en el centro que emitió la segunda opinión.",
+      "steps": [
+        "Comprueba si existe confirmación diagnóstica o discrepancia.",
+        "Cuando hay opción, deja constancia de la elección en el circuito asistencial y revisa la situación en lista de espera."
+      ],
+      "warn": "Un mismo proceso no permite permanecer simultáneamente en dos listas de espera quirúrgica.",
+      "eu": {
+        "q": "Non jarraituko du arretak bigarren iritzia jaso ondoren?",
+        "a": "Hasierako diagnostikoa berresten bada, jatorrizko zentroan jarraituko du arretak. Diagnostikoak bat ez badatoz, bigarren iritzia eman duen zentroan jarraitzea aukera daiteke.",
+        "steps": [
+          "Egiaztatu diagnostikoa berretsi den ala desadostasuna dagoen.",
+          "Aukera dagoenean, jaso erabakia arreta-zirkuituan eta egiaztatu itxaron-zerrendako egoera."
+        ],
+        "warn": "Prozesu beragatik ezin da aldi berean ebakuntza kirurgikorako bi itxaron-zerrendatan egon."
+      },
+      "refs": [
+        [
+          "seg1",
+          "Art. 7",
+          "#page=5"
+        ]
+      ],
+      "keys": "segunda opinión discrepancia discrepante seguimiento diagnóstico distinto continuar tratamiento elección atención origen jarraipena diagnostiko desberdina"
+    },
+    {
+      "id": "seg-espera",
+      "area": "seg",
+      "q": "¿La segunda opinión afecta al plazo de garantía quirúrgica?",
+      "a": "Sí. Mientras se espera el resultado, se suspende temporalmente el plazo máximo de intervención programada no urgente. Optar por recibir la atención en el segundo centro conlleva la pérdida de la garantía regulada.",
+      "steps": [
+        "Distingue la fecha de solicitud de la de emisión de la segunda opinión.",
+        "Comprueba si se ha manifestado la elección del segundo centro antes de aplicar la pérdida de garantía."
+      ],
+      "warn": "La mera solicitud suspende el cómputo mientras se espera. No equivale a elegir el otro centro.",
+      "eu": {
+        "q": "Bigarren iritziak eragina du ebakuntzaren berme-epean?",
+        "a": "Bai. Emaitzaren zain egon bitartean eten egiten da programatutako eta presakoa ez den ebakuntza egiteko gehieneko epea. Arreta bigarren zentroan jasotzea aukeratuz gero, araututako bermea galtzen da.",
+        "steps": [
+          "Bereizi eskaeraren data eta bigarren iritzia eman zen eguna.",
+          "Bermea galdutzat jo aurretik, egiaztatu bigarren zentroa hautatu dela adierazi den."
+        ],
+        "warn": "Eskaerak epearen zenbaketa eteten du emaitzaren zain egon bitartean. Horrek ez du esan nahi beste zentroa hautatu denik."
+      },
+      "refs": [
+        [
+          "seg1",
+          "Art. 7.2 y disposición adicional primera",
+          "#page=5"
+        ]
+      ],
+      "keys": "segunda opinión lista de espera quirúrgica suspensión pérdida garantía operación 65/2006 ebakuntza itxaron-zerrenda bermea"
+    },
+    {
+      "id": "cen-apertura",
+      "area": "cen",
+      "q": "¿Qué autorizaciones hacen falta para abrir una consulta sanitaria?",
+      "a": "Para una consulta sujeta al Decreto 31/2006 hacen falta la autorización de instalación y la de funcionamiento. Debe obtenerse esta última antes de iniciar la actividad.",
+      "steps": [
+        "Revisa titularidad y representación, memoria de actividad, plano con accesos y superficies, requisitos específicos y tasa.",
+        "Si no hay obra nueva ni cambios en estructura o distribución del inmueble, cabe solicitar conjuntamente instalación y funcionamiento, aportando la documentación de ambas."
+      ],
+      "warn": "Las autorizaciones sanitarias no sustituyen las demás licencias que resulten exigibles.",
+      "eu": {
+        "q": "Zer baimen behar dira osasun-kontsulta bat irekitzeko?",
+        "a": "31/2006 Dekretuaren mendeko kontsulta batek instalatzeko eta jarduteko baimenak behar ditu. Jarduera hasi baino lehen lortu behar da bigarrena.",
+        "steps": [
+          "Egiaztatu titulartasuna eta ordezkaritza, jardueraren memoria, sarbideak eta azalerak dituen planoa, berariazko baldintzak eta tasa.",
+          "Obra berririk ez badago eta higiezinaren egitura edo banaketa aldatzen ez bada, bi baimenak batera eska daitezke, bietarako agiriak aurkeztuta."
+        ],
+        "warn": "Osasun-baimenek ez dituzte ordezkatzen beharrezkoak diren gainerako lizentziak."
+      },
+      "refs": [
+        [
+          "cen1",
+          "Arts. 4, 8–9, 15 y 19.3",
+          "#page=5"
+        ],
+        [
+          "cen3",
+          "Instalación y funcionamiento"
+        ]
+      ],
+      "keys": "abrir apertura centro sanitario consulta clínica obra nueva planos tasa autorización instalación funcionamiento licencias zentroa ireki baimena"
+    },
+    {
+      "id": "cen-visita",
+      "area": "cen",
+      "q": "¿Cuándo es necesaria la visita de inspección de un centro?",
+      "a": "Antes de autorizar el funcionamiento de un centro nuevo se comprueba por visita si cumple la normativa y se ajusta a la instalación autorizada. También hay inspección tras cambios estructurales, de distribución, de radioterapia o medicina nuclear.",
+      "steps": [
+        "Para un mero cambio de titular u oferta asistencial, comprueba si la norma específica o el plan de control exigen inspección.",
+        "En renovaciones, comprueba igualmente si esas disposiciones exigen la verificación del artículo 17."
+      ],
+      "warn": "En los servicios externos del artículo 2.1, párrafo segundo, el artículo 4.1 admite la entrevista presencial con el responsable asistencial en los supuestos previstos.",
+      "eu": {
+        "q": "Noiz behar da ikuskapen-bisita zentro batean?",
+        "a": "Zentro berriari jarduteko baimena eman aurretik, bisita egiten da araudia eta instalatzeko baimena betetzen dituen egiaztatzeko. Ikuskapena egin behar da egitura, banaketa, erradioterapia edo medikuntza nuklearra aldatzean ere.",
+        "steps": [
+          "Titularra edo asistentzia-eskaintza besterik aldatzen ez bada, egiaztatu arau bereziak edo kontrol-planak ikuskapena eskatzen duen.",
+          "Berritzeetan ere egiaztatu xedapen horiek 17. artikuluko egiaztapena eskatzen duten."
+        ],
+        "warn": "2.1 artikuluko bigarren paragrafoko kanpoko zerbitzuetan, 4.1 artikuluak arduradun asistentzialari aurrez aurreko elkarrizketa egitea onartzen du aurreikusitako kasuetan."
+      },
+      "refs": [
+        [
+          "cen1",
+          "Arts. 17.1–3 y 18.3",
+          "#page=10"
+        ],
+        [
+          "cen1",
+          "Art. 4.1",
+          "#page=5"
+        ],
+        [
+          "cen3",
+          "Autorización de funcionamiento"
+        ]
+      ],
+      "keys": "visita previa inspección centro autorización nueva apertura cambio titularidad oferta radioterapia medicina nuclear renovación bisita ikuskapena"
+    },
+    {
+      "id": "cen-acta",
+      "area": "cen",
+      "q": "¿Qué ocurre si el acta de comprobación de funcionamiento es desfavorable?",
+      "a": "Se da al titular un mes para corregir las deficiencias. Durante la subsanación se suspende el plazo para resolver y notificar la autorización de funcionamiento.",
+      "steps": [
+        "Separa en el acta los hechos comprobados de la valoración e identifica los requisitos incumplidos.",
+        "Verifica la corrección. Si se subsana, procede autorizar y entregar el distintivo. Si persisten los defectos, procede denegar la autorización."
+      ],
+      "warn": "Este mes es específico de la comprobación de funcionamiento. El valor probatorio del artículo 77.5 exige sus requisitos legales y admite prueba en contrario.",
+      "eu": {
+        "q": "Zer gertatzen da jarduteko egiaztapen-akta kontrakoa bada?",
+        "a": "Titularrak hilabete du akatsak zuzentzeko. Zuzenketa egin bitartean eten egiten da jarduteko baimenari buruzko ebazpena eman eta jakinarazteko epea.",
+        "steps": [
+          "Bereizi aktan egiaztatutako gertakariak eta balorazioa, eta zehaztu zein baldintza ez diren bete.",
+          "Egiaztatu zuzenketak. Akatsak zuzenduz gero, baimena eta bereizgarria ematea dagokio administrazioari. Akatsek jarraitzen badute, baimena ukatzea dagokio."
+        ],
+        "warn": "Hilabeteko epe hori jarduteko egiaztapenari dagokio. 77.5 artikuluko froga-balioa izateko legezko baldintzak bete behar dira eta kontrako froga aurkez daiteke."
+      },
+      "refs": [
+        [
+          "cen1",
+          "Art. 17.4–7",
+          "#page=10"
+        ],
+        [
+          "cen8",
+          "Art. 77.5",
+          "#a77"
+        ]
+      ],
+      "keys": "acta desfavorable subsanación plazo inspección deficiencias comprobación denegación funcionamiento pruebas un mes falta akatsa zuzentzea"
+    },
+    {
+      "id": "cen-renovacion",
+      "area": "cen",
+      "q": "¿Cuándo se renueva la autorización de funcionamiento de un centro?",
+      "a": "La vigencia general es de cinco años, salvo plazo inferior en la normativa específica. El titular debe solicitar la renovación tres meses antes del vencimiento.",
+      "steps": [
+        "Confirma la fecha de fin de vigencia y la normativa aplicable al tipo de centro.",
+        "Revisa plantilla actualizada, acreditación y dedicación de las nuevas incorporaciones, declaración sobre las condiciones, memoria de cambios no sustanciales pendientes de comunicar y tasa."
+      ],
+      "warn": "Comprueba si existen cambios sustanciales que requieran su propia autorización. No los tramites como una simple renovación.",
+      "eu": {
+        "q": "Noiz berritzen da zentroaren jarduteko baimena?",
+        "a": "Oro har, bost urteko indarraldia du, arau bereziak epe laburragoa ezarri ezean. Titularrak iraungi baino hiru hilabete lehenago eskatu behar du berritzea.",
+        "steps": [
+          "Egiaztatu indarraldiaren amaiera-data eta zentro motari dagokion araudia.",
+          "Berrikusi langileen zerrenda eguneratua, langile berrien egiaztagiriak eta dedikazioa, baldintzei buruzko adierazpena, jakinarazi gabeko funtsezkoak ez diren aldaketen memoria eta tasa."
+        ],
+        "warn": "Egiaztatu berezko baimena eskatzen duten funtsezko aldaketarik dagoen. Ez izapidetu berritze soil gisa."
+      },
+      "refs": [
+        [
+          "cen1",
+          "Art. 18",
+          "#page=10"
+        ],
+        [
+          "cen3",
+          "Renovación de la autorización de funcionamiento"
+        ]
+      ],
+      "keys": "centro plazo validez renovar funcionamiento caduca vigencia cinco años tres meses plantilla tasa renovación berritu indarraldia"
+    },
+    {
+      "id": "cen-cambios",
+      "area": "cen",
+      "q": "¿Qué cambios del centro requieren autorización previa?",
+      "a": "Los cambios de titular, oferta asistencial, estructura o distribución del inmueble y de unidades de radioterapia o medicina nuclear son modificaciones sustanciales.",
+      "steps": [
+        "Contrasta el proyecto con la autorización actual. Revisa la documentación específica de los artículos 12 a 14 según el cambio.",
+        "Comprueba el funcionamiento autorizado antes de iniciar la actividad modificada. Para cambios de oferta o titular, ambas autorizaciones pueden solicitarse juntas."
+      ],
+      "warn": "Una nueva especialidad puede cambiar la oferta aunque no haya obras. Distingue el simple cambio de profesionales.",
+      "eu": {
+        "q": "Zentroko zer aldaketak behar dute aurretiazko baimena?",
+        "a": "Titularra, asistentzia-eskaintza, higiezinaren egitura edo banaketa eta erradioterapia edo medikuntza nuklearreko unitateak aldatzea funtsezko aldaketak dira.",
+        "steps": [
+          "Alderatu proiektua egungo baimenarekin. Berrikusi aldaketari dagozkion 12. artikulutik 14.era bitarteko agiriak.",
+          "Jarduera aldatua hasi aurretik, egiaztatu jarduteko baimena. Eskaintza edo titularra aldatzean, bi baimenak batera eska daitezke."
+        ],
+        "warn": "Espezialitate berri batek eskaintza alda dezake, nahiz eta obrarik ez egin. Bereizi profesionalen aldaketa hutsetik."
+      },
+      "refs": [
+        [
+          "cen1",
+          "Arts. 11–15",
+          "#page=7"
+        ],
+        [
+          "cen1",
+          "Art. 19.4–5",
+          "#page=11"
+        ],
+        [
+          "cen3",
+          "Modificación sustancial · 0103105"
+        ]
+      ],
+      "keys": "modificación sustancial cambio titularidad oferta asistencial ampliar especialidad obras distribución radioterapia medicina nuclear centro titularra aldaketa"
+    },
+    {
+      "id": "cen-comunicacion",
+      "area": "cen",
+      "q": "¿Cómo se comunica un cambio de personal o un cese temporal?",
+      "a": "El cambio de personal sanitario o de dedicación y el cese temporal, total o parcial, se comunican a la Delegación Territorial en el plazo máximo de un mes desde que se producen.",
+      "steps": [
+        "Incluye también en esta vía el cambio de responsable asistencial o técnico exigido y la modificación de la unidad de radiodiagnóstico.",
+        "Adjunta la documentación correspondiente del artículo 16.1.b–e o, para el cese temporal, una memoria justificativa."
+      ],
+      "warn": "Si además hay una reforma de la distribución o un cambio en la oferta, revisa la autorización de modificación sustancial.",
+      "eu": {
+        "q": "Nola jakinarazten da langileen aldaketa edo aldi baterako etena?",
+        "a": "Osasun-langileen edo dedikazioaren aldaketa eta jardueraren aldi baterako etena, osoa nahiz partziala, gehienez hilabeteko epean jakinarazten zaizkio Lurralde Ordezkaritzari, gertatzen direnetik.",
+        "steps": [
+          "Bide horretatik jakinarazten dira, halaber, nahitaezko arduradun asistentzial edo teknikoaren aldaketa eta erradiodiagnostikoko unitatearen aldaketa.",
+          "Erantsi 16.1.b–e artikuluko agiri egokiak edo, aldi baterako etenaldia bada, justifikazio-memoria."
+        ],
+        "warn": "Banaketa berritzen bada edo eskaintza ere aldatzen bada, aztertu funtsezko aldaketarako baimena."
+      },
+      "refs": [
+        [
+          "cen1",
+          "Art. 22",
+          "#page=12"
+        ],
+        [
+          "cen1",
+          "Art. 16.1.b–e",
+          "#page=9"
+        ],
+        [
+          "cen3",
+          "Modificación no sustancial · 0103106"
+        ]
+      ],
+      "keys": "modificación no sustancial director técnico personal baja médico responsable asistencial plantilla horario dedicación radiodiagnóstico cese temporal suspensión comunicación langileak"
+    },
+    {
+      "id": "cen-cierre",
+      "area": "cen",
+      "q": "¿Con qué antelación se comunica el cierre definitivo de una clínica?",
+      "a": "El titular debe comunicar el cierre definitivo a la Delegación Territorial con al menos tres meses de antelación.",
+      "steps": [
+        "Comprueba fecha prevista y, cuando proceda, acreditación de la representación.",
+        "Revisa la memoria sobre cómo se conservará la documentación clínica generada durante la actividad."
+      ],
+      "warn": "Por razones de protección de la salud de la población, el órgano competente puede acordar excepcionalmente el funcionamiento temporal antes del cierre previsto.",
+      "eu": {
+        "q": "Zenbat lehenago jakinarazi behar da klinika behin betiko ixtea?",
+        "a": "Titularrak gutxienez hiru hilabete lehenago jakinarazi behar dio Lurralde Ordezkaritzari zentroa behin betiko itxiko dela.",
+        "steps": [
+          "Egiaztatu aurreikusitako data eta, hala badagokio, ordezkaritza egiaztatzeko agiriak.",
+          "Berrikusi jardueran sortutako dokumentazio klinikoa gordetzeko prozedura azaltzen duen memoria."
+        ],
+        "warn": "Herritarren osasuna babesteko, organo eskudunak salbuespenez erabaki dezake zentroak aldi batez jardutea, aurreikusitako itxiera-eguna baino lehen."
+      },
+      "refs": [
+        [
+          "cen1",
+          "Art. 23",
+          "#page=12"
+        ],
+        [
+          "cen3",
+          "Comunicación de cierre · 0103108"
+        ]
+      ],
+      "keys": "cierre definitivo clínica centro cese actividad custodia historias clínicas archivo documentación tres meses ixtea amaiera"
+    },
+    {
+      "id": "cen-registro",
+      "area": "cen",
+      "q": "¿Cómo compruebo si un centro de Gipuzkoa está autorizado?",
+      "a": "Consulta el REGCESS y contrasta el resultado con la resolución vigente y su oferta asistencial. La Administración inscribe de oficio los centros autorizados.",
+      "steps": [
+        "Localiza el centro y revisa dirección y servicios. Una sola autorización de funcionamiento puede reunir varios servicios.",
+        "Si hay discrepancias en una consulta sanitaria de Gipuzkoa, contrasta el expediente con Ordenación de la Delegación Territorial en el 943 022 740."
+      ],
+      "warn": "Una búsqueda sin coincidencias no acredita por sí sola que el centro carezca de autorización.",
+      "eu": {
+        "q": "Nola jakin Gipuzkoako zentro batek baimena duen?",
+        "a": "Kontsultatu REGCESS erregistroa eta alderatu emaitza indarreko ebazpenarekin eta asistentzia-eskaintzarekin. Administrazioak ofizioz inskribatzen ditu zentro baimenduak.",
+        "steps": [
+          "Bilatu zentroa eta egiaztatu helbidea eta zerbitzuak. Jarduteko baimen bakar batean hainbat zerbitzu sar daitezke.",
+          "Gipuzkoako osasun-kontsulta batean datuak bat ez badatoz, egiaztatu espedientea Lurralde Ordezkaritzako Antolamendu Arloarekin 943 022 740 zenbakian."
+        ],
+        "warn": "Bilaketak emaitzarik ez emateak ez du berez frogatzen zentroak baimenik ez duenik."
+      },
+      "refs": [
+        [
+          "cen1",
+          "Arts. 5 y 15.3–4",
+          "#page=5"
+        ],
+        [
+          "cen4",
+          "Consulta de centros"
+        ],
+        [
+          "cen3",
+          "Contacto · Gipuzkoa"
+        ]
+      ],
+      "keys": "registro centros sanitarios REGCESS consultar centro autorizado buscar Gipuzkoa teléfono ordenación Donostia oferta asistencial servicios erregistroa zentro baimenduak"
+    },
+    {
+      "id": "cen-evaluacion",
+      "area": "cen",
+      "q": "¿Qué revisar al evaluar un centro sanitario en Gipuzkoa?",
+      "a": "El área de Ordenación y Contratación Sanitarias de la Delegación Territorial inspecciona, controla y evalúa los centros. Compara la actividad observada con la oferta autorizada y los requisitos técnicos aplicables.",
+      "steps": [
+        "Contrasta plantilla, títulos, habilitación, colegiación cuando proceda, dedicación e identificación visible del personal.",
+        "Revisa equipos, licencias específicas, rotulación externa y distintivo visible en recepción. Documenta cada diferencia frente al requisito aplicable."
+      ],
+      "warn": "La competencia para resolver autorizaciones depende del tipo de centro. Comprueba las atribuciones específicas antes de remitir la propuesta.",
+      "eu": {
+        "q": "Zer berrikusi Gipuzkoako osasun-zentro bat ebaluatzean?",
+        "a": "Lurralde Ordezkaritzako Osasun Antolamendu eta Kontratazio Arloak zentroak ikuskatzen, kontrolatzen eta ebaluatzen ditu. Alderatu ikusitako jarduera baimendutako eskaintzarekin eta betekizun teknikoekin.",
+        "steps": [
+          "Egiaztatu langileak, tituluak, gaikuntza, hala badagokio elkargokidetza, dedikazioa eta langileen identifikazio ikusgarria.",
+          "Berrikusi ekipamendua, berariazko lizentziak, kanpoko errotulazioa eta harrera-guneko bereizgarri ikusgarria. Lotu alde bakoitza dagokion betekizunarekin."
+        ],
+        "warn": "Baimenak ebazteko eskumena zentro motaren araberakoa da. Proposamena igorri aurretik egiaztatu berariazko eskumenak."
+      },
+      "refs": [
+        [
+          "cen2",
+          "Art. 17.5.l–n"
+        ],
+        [
+          "cen1",
+          "Arts. 6–7",
+          "#page=5"
+        ],
+        [
+          "cen1",
+          "Art. 16",
+          "#page=9"
+        ]
+      ],
+      "keys": "evaluación centros inspección control seguimiento revisión visita equipamiento licencia títulos colegiación distintivo rotulación autorización Gipuzkoa ebaluazioa"
+    },
+    {
+      "id": "cen-historia",
+      "area": "cen",
+      "q": "¿Puede Inspección acceder a una historia clínica sin consentimiento?",
+      "a": "Sí, para el personal sanitario acreditado que actúe dentro de sus funciones de inspección o evaluación. En Euskadi, este acceso exige solicitarlo al responsable del centro o servicio y dejar constancia.",
+      "steps": [
+        "Justifica la finalidad concreta, como comprobar la calidad de la asistencia, los derechos del paciente o las obligaciones del centro.",
+        "Limita la revisión a lo necesario. Usa el circuito institucional, documenta la solicitud y las entregas y guarda el secreto profesional."
+      ],
+      "warn": "La habilitación es funcional. Este consultor no está autorizado para acceder a historias ni recibir datos de pacientes.",
+      "eu": {
+        "q": "Ikuskaritzak baimenik gabe kontsulta dezake historia klinikoa?",
+        "a": "Bai, egiaztatutako osasun-langileek ikuskapen- edo ebaluazio-eginkizunak betetzen dituztenean. Euskadin, zentroko edo zerbitzuko arduradunari eskatu behar zaio sarbidea eta eskabidea jasota utzi.",
+        "steps": [
+          "Justifikatu xede zehatza, hala nola arretaren kalitatea, pazientearen eskubideak edo zentroaren betebeharrak egiaztatzea.",
+          "Behar dena bakarrik aztertu. Erabili erakundearen bidea, jaso eskaera eta emandako agiriak, eta gorde sekretu profesionala."
+        ],
+        "warn": "Gaikuntza eginkizunari lotuta dago. Aholkulari honek ez du historiak eskuratzeko edo pazienteen datuak jasotzeko baimenik."
+      },
+      "refs": [
+        [
+          "cen7",
+          "Art. 15.1, 3 y 4",
+          "#page=13"
+        ],
+        [
+          "cen6",
+          "Art. 16.5–7",
+          "#a16"
+        ]
+      ],
+      "keys": "inspección acceso historia clínica consentimiento paciente confidencialidad protección datos documentación calidad derechos permiso autorización historia klinikoa baimena"
+    },
+    {
+      "id": "cen-aviso",
+      "area": "cen",
+      "q": "¿Se puede inspeccionar un centro sanitario sin aviso previo?",
+      "a": "Sí. La Ley 8/1997 permite al personal inspector debidamente acreditado entrar sin notificación previa en las dependencias del centro sujeto a la ley y efectuar las comprobaciones necesarias.",
+      "steps": [
+        "Verifica acreditación, competencia y objeto de la visita. Las inspecciones para resolver autorizaciones o registros sanitarios corresponden exclusivamente al Departamento competente en salud.",
+        "Identifica las dependencias y las pruebas necesarias para comprobar el cumplimiento normativo."
+      ],
+      "warn": "Si el espacio coincide con un domicilio protegido, revisa antes las garantías aplicables. Esta ficha solo aborda las dependencias ordinarias de un centro.",
+      "eu": {
+        "q": "Ikuska al daiteke osasun-zentro bat aurrez abisatu gabe?",
+        "a": "Bai. 8/1997 Legeak aukera ematen die behar bezala egiaztatutako ikuskatzaileei legearen mendeko zentroko geletan aurrez jakinarazi gabe sartzeko eta beharrezko egiaztapenak egiteko.",
+        "steps": [
+          "Egiaztatu egiaztagiriak, eskumena eta bisitaren helburua. Osasun-baimenak edo -erregistroak ebazteko ikuskapenak osasun-arloko sail eskudunari soilik dagozkio.",
+          "Zehaztu araudia betetzen dela egiaztatzeko zein gela eta proba behar diren."
+        ],
+        "warn": "Eremua etxebizitza babestua ere bada, berrikusi aldez aurretik dagozkion bermeak. Fitxa hau zentroko ohiko gelei soilik dagokie."
+      },
+      "refs": [
+        [
+          "cen5",
+          "Art. 33",
+          "#a33"
+        ],
+        [
+          "cen1",
+          "Art. 6",
+          "#page=5"
+        ]
+      ],
+      "keys": "visita inspección sin previo aviso notificación entrar centro acceso pruebas inspección acreditación ayuntamiento preaviso abisurik gabe"
+    },
+    {
+      "id": "cen-riesgo",
+      "area": "cen",
+      "q": "¿Qué hacer ante un riesgo grave e inminente en una inspección?",
+      "a": "Si existe un riesgo grave e inminente para la salud o una sospecha razonable, traslada de inmediato los hechos al órgano competente para que valore medidas cautelares proporcionadas.",
+      "steps": [
+        "Describe el peligro, las evidencias y la urgencia. Identifica medidas posibles, como inmovilizar un producto o suspender provisionalmente una actividad.",
+        "Justifica la alternativa eficaz menos lesiva, su duración y la revisión. Toda prórroga requiere resolución motivada y debe limitarse al tiempo que exija el riesgo."
+      ],
+      "warn": "La constatación en acta no equivale por sí misma a una orden de clausura. Distingue la medida cautelar de la revocación de una autorización.",
+      "eu": {
+        "q": "Zer egin ikuskapenean berehalako arrisku larria antzemanez gero?",
+        "a": "Osasunerako berehalako arrisku larria edo horren arrazoizko susmoa badago, helarazi gertakariak berehala organo eskudunari, neurrizko kautela-neurriak azter ditzan.",
+        "steps": [
+          "Azaldu arriskua, ebidentziak eta premia. Zehaztu zer neurri har daitezkeen, esaterako produktu bat ibilgetzea edo jarduera bat behin-behinean etetea.",
+          "Justifikatu kalte txikiena eragiten duen aukera eraginkorra, iraupena eta berrikuspena. Luzapenak ebazpen arrazoitua behar du, eta arriskuak eskatzen duen denborara mugatu behar da."
+        ],
+        "warn": "Gertakariak aktan jasotzea ez da berez ixteko agindua. Bereizi kautela-neurria eta baimena errebokatzea."
+      },
+      "refs": [
+        [
+          "cen5",
+          "Art. 34",
+          "#a34"
+        ],
+        [
+          "cen1",
+          "Arts. 26–28",
+          "#page=13"
+        ]
+      ],
+      "keys": "riesgo grave inminente urgente medidas cautelares suspensión provisional cierre clausura inmovilización seguridad revocación arrisku larria kautela neurriak"
+    },
+    {
+      "id": "cen-seguridad",
+      "area": "cen",
+      "q": "¿Cómo se evalúa el plan de seguridad del paciente?",
+      "a": "En los centros y servicios sujetos al Decreto 31/2006, comprueba que la dirección aprobó el plan, que el personal lo conoce y que se notificaron el plan y sus actualizaciones a la dirección competente de Salud.",
+      "steps": [
+        "Revisa referente de seguridad, organización, acciones anuales, formación, comunicación interna y externa y evaluación de resultados.",
+        "Contrasta los protocolos con la actividad real, por ejemplo, identificación, medicación, prevención de infecciones y seguridad quirúrgica."
+      ],
+      "warn": "El sistema de notificación de incidentes sin daño tiene un ámbito propio. Comprueba el artículo 2.2 para organizaciones asistenciales de Osakidetza y centros privados con internamiento o cirugía mayor ambulatoria.",
+      "eu": {
+        "q": "Nola ebaluatzen da pazientearen segurtasun-plana?",
+        "a": "31/2006 Dekretuaren mendeko zentro eta zerbitzuetan, egiaztatu zuzendaritzak plana onartu duela, langileek ezagutzen dutela eta plana nahiz eguneratzeak Osasun Saileko zuzendaritza eskudunari jakinarazi zaizkiola.",
+        "steps": [
+          "Berrikusi segurtasun-erreferentea, antolaketa, urteko ekintzak, prestakuntza, barneko eta kanpoko komunikazioa eta emaitzen ebaluazioa.",
+          "Alderatu protokoloak benetako jarduerarekin, adibidez, identifikazioari, medikazioari, infekzioen prebentzioari eta segurtasun kirurgikoari dagozkionak."
+        ],
+        "warn": "Kalterik gabeko gorabeherak jakinarazteko sistemak berezko aplikazio-eremua du. Ikusi 2.2 artikulua Osakidetzako laguntza-erakundeetarako eta ospitaleratzea edo kirurgia handi anbulatorioa duten zentro pribatuetarako."
+      },
+      "refs": [
+        [
+          "cen9",
+          "Arts. 2, 4 y 6",
+          "#page=4"
+        ]
+      ],
+      "keys": "evaluar plan seguridad paciente centro calidad protocolos riesgos infecciones identificación medicamentos incidente sin daño formación seguridad clínica pazientearen segurtasuna"
+    },
+    {
+      "id": "cen-comite",
+      "area": "cen",
+      "q": "¿Una consulta pequeña necesita comité de seguridad propio?",
+      "a": "Puede acogerse a una modalidad compartida si acredita los supuestos de la Orden de 27 de octubre de 2017. Tener menos de seis personas trabajadoras es una circunstancia a valorar, no una exención automática.",
+      "steps": [
+        "Comprueba las circunstancias del artículo 3 y el criterio de agrupación del artículo 4. Revisa si corresponde un comité entre centros del mismo titular, uno mancomunado o la adhesión a un comité colegial.",
+        "Verifica que se comunicó electrónicamente la constitución mediante declaración responsable, con modalidad, justificación, composición y los cambios posteriores."
+      ],
+      "warn": "Compartir el comité no elimina las funciones de seguimiento y evaluación del programa anual de seguridad.",
+      "eu": {
+        "q": "Kontsulta txiki batek bere segurtasun-batzordea behar du?",
+        "a": "Batzorde partekatua erabil dezake 2017ko urriaren 27ko Aginduaren baldintzak betetzen dituela egiaztatzen badu. Sei langile baino gutxiago izatea baloratu beharreko inguruabarra da, ez salbuespen automatikoa.",
+        "steps": [
+          "Egiaztatu 3. artikuluko inguruabarrak eta 4. artikuluko taldekatzeko irizpidea. Aztertu titular beraren zentro arteko batzordea, batzorde mankomunatua edo elkargo baten batzordeari atxikitzea dagokion.",
+          "Egiaztatu eraketa bide elektronikoz eta erantzukizunpeko adierazpen bidez jakinarazi dela, modalitatea, justifikazioa eta osaera zehaztuta. Egiaztatu ondorengo aldaketen berri ere eman dela."
+        ],
+        "warn": "Batzordea partekatzeak ez ditu kentzen urteko segurtasun-programaren jarraipena eta ebaluazioa egiteko eginkizunak."
+      },
+      "refs": [
+        [
+          "cen10",
+          "Arts. 2–6",
+          "#page=2"
+        ],
+        [
+          "cen9",
+          "Art. 5",
+          "#page=6"
+        ]
+      ],
+      "keys": "comité seguridad paciente pequeño centro plantilla seis trabajadores mancomunado colegial declaración responsable consulta pequeña batzordea"
+    }
+  ]
+}

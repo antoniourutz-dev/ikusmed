@@ -1,0 +1,1267 @@
+{
+  "sources": [
+    {
+      "id": "ayu1",
+      "org": "BOPV",
+      "title": "Orden de 29 de abril de 2026 · Ayudas de adherencia (BOPV 91, 2068)",
+      "url": "https://www.euskadi.eus/contenidos/informacion/copia_ayudas_adherencia_2026/es_def/adjuntos/ORDEN-de-29-de-abril-de-2026.pdf",
+      "kind": "norma"
+    },
+    {
+      "id": "ayu2",
+      "org": "Gobierno Vasco",
+      "title": "Ayudas al copago · Preguntas frecuentes y contactos de 2026",
+      "url": "https://www.euskadi.eus/informacion/ayudas-para-la-adherencia-al-tratamiento-copago/web01-a2inform/es/",
+      "kind": "guia"
+    },
+    {
+      "id": "ayu3",
+      "org": "Gobierno Vasco",
+      "title": "Copago 2026 · Tramitación simplificada",
+      "url": "https://www.euskadi.eus/servicios/0336326/web01-tramite/es/",
+      "kind": "tramite"
+    },
+    {
+      "id": "ayu4",
+      "org": "Gobierno Vasco",
+      "title": "Copago 2026 · Tramitación ordinaria",
+      "url": "https://www.euskadi.eus/servicios/0336325/web01-tramite/es/",
+      "kind": "tramite"
+    },
+    {
+      "id": "ayu5",
+      "org": "BOPV",
+      "title": "Decreto 50/2016 · Tarjeta de estacionamiento para personas con discapacidad",
+      "url": "https://www.euskadi.eus/bopv2/datos/2016/04/1601512a.pdf",
+      "kind": "norma"
+    },
+    {
+      "id": "ayu6",
+      "org": "Gobierno Vasco",
+      "title": "Voluntades anticipadas · Formalización, registro y cita",
+      "url": "https://www.euskadi.eus/informacion/voluntades-anticipadas-va/web01-a2inform/es/",
+      "kind": "tramite"
+    },
+    {
+      "id": "rei1",
+      "org": "Gobierno Vasco",
+      "title": "Inspección médica · Prestaciones y delegaciones territoriales",
+      "url": "https://www.euskadi.eus/informacion/inspeccion-medica/web01-a2inform/es/",
+      "kind": "guia"
+    },
+    {
+      "id": "rei2",
+      "org": "Gobierno Vasco",
+      "title": "Autorizaciones de asistencia sanitaria · 0608501",
+      "url": "https://www.euskadi.eus/web01-tramite/es/contenidos/autorizacion/autoriza_asistencia_cent_sanit/es_def/index.shtml",
+      "kind": "tramite"
+    },
+    {
+      "id": "rei3",
+      "org": "Gobierno Vasco",
+      "title": "Reintegro de gastos de prestaciones sanitarias y ortoprótesis · 060860",
+      "url": "https://www.euskadi.eus/web01-tramite/es/contenidos/ayuda_subvencion/financiacion_gastos_sanitarios/es_def/index.shtml",
+      "kind": "tramite"
+    },
+    {
+      "id": "rei4",
+      "org": "Gobierno Vasco",
+      "title": "Solicitud de prestación sanitaria · Impreso bilingüe",
+      "url": "https://www.euskadi.eus/contenidos/informacion/dac_inspeccion_medica/es_def/adjuntos/solicitud-prestacion.pdf",
+      "kind": "tramite"
+    },
+    {
+      "id": "rei5",
+      "org": "Gobierno Vasco",
+      "title": "Directriz general 1/2026 · Manutención, hospedaje y transporte no sanitario",
+      "url": "https://www.euskadi.eus/contenidos/informacion/dac_inspeccion_medica/es_def/adjuntos/Directriz-1-2026.pdf",
+      "kind": "guia"
+    },
+    {
+      "id": "rei6",
+      "org": "BOE",
+      "title": "RD 1030/2006 · Cartera común del SNS",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-16212",
+      "kind": "norma"
+    },
+    {
+      "id": "rei7",
+      "org": "BOE",
+      "title": "RD 81/2014 · Asistencia sanitaria transfronteriza",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-1331",
+      "kind": "norma"
+    },
+    {
+      "id": "rei8",
+      "org": "Ministerio de Sanidad",
+      "title": "Asistencia transfronteriza · Personas aseguradas en España",
+      "url": "https://www.sanidad.gob.es/servCiudadanos/internacional/asistenciaTransfronterizaUE/ciudadanoEspanol/home.htm",
+      "kind": "guia"
+    },
+    {
+      "id": "rei9",
+      "org": "Comisión Europea",
+      "title": "Tarjeta sanitaria europea · Cobertura y excepciones",
+      "url": "https://employment-social-affairs.ec.europa.eu/policies-and-activities/moving-working-europe/eu-social-security-coordination/european-health-insurance-card_es",
+      "kind": "guia"
+    },
+    {
+      "id": "rei10",
+      "org": "Comisión Europea",
+      "title": "Manual para pacientes · Atención programada en el extranjero",
+      "url": "https://health.ec.europa.eu/system/files/2023-03/2019_ncptoolbox_manualpatients_es_0.pdf",
+      "kind": "guia"
+    },
+    {
+      "id": "va-model",
+      "title": "Modelo de DVA · DOCX",
+      "org": "Gobierno Vasco",
+      "kind": "guia",
+      "url": "https://www.euskadi.eus/contenidos/informacion/dac_registro_voluntades/es_def/adjuntos/20260605-DVA-CAS.docx"
+    },
+    {
+      "id": "va-online",
+      "title": "Tramitación electrónica del DVA",
+      "org": "Gobierno Vasco",
+      "kind": "tramite",
+      "url": "https://www.euskadi.eus/registro/r_voluntades_anticipadas/web01-a2inform/es/"
+    },
+    {
+      "id": "va-first",
+      "title": "Primera inscripción · PDF",
+      "org": "Gobierno Vasco",
+      "kind": "tramite",
+      "url": "https://www.euskadi.eus/contenidos/informacion/dac_registro_voluntades/es_def/adjuntos/Solicitud-primera-inscripcion-DVA.pdf"
+    },
+    {
+      "id": "va-edit",
+      "title": "Modificación, sustitución o revocación · PDF",
+      "org": "Gobierno Vasco",
+      "kind": "tramite",
+      "url": "https://www.euskadi.eus/contenidos/informacion/dac_registro_voluntades/es_def/adjuntos/Solicitud-modificacion-sustitucion-revocacion-DVA.pdf"
+    },
+    {
+      "id": "va-update",
+      "title": "Cambio de datos · PDF",
+      "org": "Gobierno Vasco",
+      "kind": "tramite",
+      "url": "https://www.euskadi.eus/contenidos/informacion/dac_registro_voluntades/es_def/adjuntos/Solicitud-modificacion-de-datos.pdf"
+    },
+    {
+      "id": "va-copy",
+      "title": "Solicitud de copia · PDF",
+      "org": "Gobierno Vasco",
+      "kind": "tramite",
+      "url": "https://www.euskadi.eus/contenidos/informacion/dac_registro_voluntades/es_def/adjuntos/Solicitud-copia-DVA.pdf"
+    },
+    {
+      "id": "va-citizen",
+      "title": "Consulta ciudadana del DVA",
+      "org": "Gobierno Vasco",
+      "kind": "tramite",
+      "url": "https://www.euskadi.eus/aa98aRegistroVoluntadesWar/consultaCiudadano?locale=es"
+    },
+    {
+      "id": "va-manual",
+      "title": "Manual de ciudadanía · PDF",
+      "org": "Gobierno Vasco",
+      "kind": "guia",
+      "url": "https://www.euskadi.eus/contenidos/informacion/dac_registro_voluntades/es_def/adjuntos/manual-usuario-AA98A-es.pdf"
+    },
+    {
+      "id": "va-cita",
+      "title": "Cita previa del Registro",
+      "org": "Gobierno Vasco",
+      "kind": "tramite",
+      "url": "https://www.euskadi.eus/web01-a2inform/es/aa98aRegistroVoluntadesWar/solicitudcita/registroCita?locale=es"
+    },
+    {
+      "id": "va-prof",
+      "title": "Consulta profesional del DVA",
+      "org": "Gobierno Vasco",
+      "kind": "tramite",
+      "url": "https://www.euskadi.eus/aa98aRegistroVoluntadesWar/solicitud/consultaRegistro?locale=es"
+    },
+    {
+      "id": "va-med",
+      "title": "Manual profesional · PDF",
+      "org": "Gobierno Vasco",
+      "kind": "guia",
+      "url": "https://www.euskadi.eus/contenidos/informacion/voluntades_anticipadas/es_def/adjuntos/CAS-AA98A-Manual-Usuario-Medico.pdf"
+    },
+    {
+      "id": "va-decreto",
+      "title": "Decreto 9/2024 · Registro Vasco de Voluntades Anticipadas",
+      "org": "Gobierno Vasco",
+      "kind": "norma",
+      "url": "https://www.euskadi.eus/web01-bopv/es/bopv2/datos/2024/02/2400803a.pdf"
+    },
+    {
+      "id": "va-habil",
+      "title": "Habilitación de profesionales",
+      "org": "Gobierno Vasco",
+      "kind": "tramite",
+      "url": "https://www.euskadi.eus/web01-sedeform/es/x43kToolkitWar/form/fdp?language=es&procedureId=1241001&tipoPresentacion=1"
+    },
+    {
+      "id": "va-reflex",
+      "title": "Piensa, reflexiona · DVA",
+      "url": "https://www.euskadi.eus/contenidos/informacion/dac_registro_voluntades/es_def/adjuntos/Piensa-reflexiona-ES.pdf",
+      "org": "Gobierno Vasco",
+      "kind": "guia"
+    },
+    {
+      "id": "va-rnip",
+      "title": "Registro Nacional de Instrucciones Previas",
+      "url": "https://rnip.sanidad.gob.es/RnipAccesoWeb/entradaAction.do",
+      "org": "Ministerio de Sanidad",
+      "kind": "tramite"
+    },
+    {
+      "id": "va-carpeta",
+      "title": "Carpeta de Salud",
+      "url": "https://www.osakidetza.euskadi.eus/carpeta-de-salud/webosk00-sercon/es/",
+      "org": "Osakidetza",
+      "kind": "tramite"
+    }
+  ],
+  "cards": [
+    {
+      "id": "ayu-adherencia",
+      "area": "ayu",
+      "q": "¿Sigue abierta la ayuda al copago de 2026?",
+      "a": "El plazo terminó el 10 de diciembre de 2026. Cubría gastos del 1 de diciembre de 2025 al 30 de noviembre de 2026. Se exigía solicitud para esta convocatoria.",
+      "steps": [
+        "Verifica la presentación desde el 19 de mayo de 2026. La vía simplificada admitía una solicitud hasta el 10 de diciembre.",
+        "En la ordinaria se admitían hasta dos, con fechas límite del 10 de junio y del 10 de diciembre."
+      ],
+      "warn": "Un gasto de diciembre de 2026 queda fuera. Revisa la próxima orden antes de atribuirle cobertura.",
+      "eu": {
+        "q": "2026ko koordainketarako laguntza eskatzeko epea zabalik dago?",
+        "a": "Epea 2026ko abenduaren 10ean amaitu zen. 2025eko abenduaren 1etik 2026ko azaroaren 30era bitarteko gastuak hartzen zituen. Deialdi honetarako eskaera egin behar zen.",
+        "steps": [
+          "Egiaztatu eskaera 2026ko maiatzaren 19tik aurrera aurkeztu zela. Bide erraztuan eskaera bakarra onartzen zen, abenduaren 10era arte.",
+          "Bide arruntean, gehienez bi eskaera onartzen ziren. Epeak ekainaren 10ean eta abenduaren 10ean amaitu ziren."
+        ],
+        "warn": "2026ko abenduko gastuak kanpoan daude. Hurrengo agindua aztertu estaldurarik duten esan aurretik."
+      },
+      "refs": [
+        [
+          "ayu1",
+          "Bases 1, 5 y 11",
+          "#page=4"
+        ],
+        [
+          "ayu2",
+          "Plazos y efectos de la solicitud"
+        ]
+      ],
+      "keys": "adherencia copago farmacia convocatoria subvención plazo solicitud 2026 diciembre 2025 gastos fecha fin cierre dirulaguntza epea"
+    },
+    {
+      "id": "ayu-colectivos",
+      "area": "ayu",
+      "q": "¿A qué colectivos se dirige la ayuda de adherencia de 2026?",
+      "a": "Con TIS garantizada por el sistema vasco, se incluyen pensionistas de la Seguridad Social y personas en desempleo legal con renta inferior a 18.000 €, perceptores de RGI complementaria de ingresos de trabajo y sus beneficiarios con TIS vasca.",
+      "steps": [
+        "Revisa también el supuesto de personas extranjeras sin registro ni autorización de residencia con reconocimiento vasco del derecho sanitario y la vía especial de mutualistas.",
+        "Comprueba las prohibiciones del art. 13 de la Ley 20/2023 y que estén al corriente con Hacienda, Seguridad Social y reintegro de subvenciones hasta la liquidación."
+      ],
+      "warn": "El umbral de renta por sí solo no acredita pertenencia a un colectivo. La base 2.1.c especifica una modalidad concreta de RGI.",
+      "eu": {
+        "q": "Zein talderentzat da 2026ko tratamenduari jarraitzeko laguntza?",
+        "a": "Euskal osasun-sistemak bermatutako OTIa izanez gero, talde hauentzat da laguntza: 18.000 €-tik beherako errenta duten Gizarte Segurantzako pentsiodunak eta legezko langabezian daudenak, laneko diru-sarreren osagarri gisa DSBEa jasotzen dutenak eta aurrekoen onuradunak, EAEko OTIarekin.",
+        "steps": [
+          "Aztertu, halaber, egoiliar gisa erregistratuta edo baimenduta egon gabe EAEn osasun-eskubidea aitortuta duten atzerritarren kasua eta mutualisten bide berezia.",
+          "Egiaztatu 20/2023 Legearen 13. artikuluko debekuak eta Ogasunarekiko, Gizarte Segurantzarekiko eta dirulaguntzak itzultzeko betebeharrak egunean daudela likidaziora arte."
+        ],
+        "warn": "Errenta soilak ez du taldeko kide izatea egiaztatzen. 2.1.c oinarriak DSBEaren modalitate jakin bat aipatzen du."
+      },
+      "refs": [
+        [
+          "ayu1",
+          "Base 2",
+          "#page=4"
+        ]
+      ],
+      "keys": "beneficiarios copago desempleo parado pensionista RGI extranjeros TIS adherencia 2026 onuradunak DSBE langabezia"
+    },
+    {
+      "id": "ayu-renta",
+      "area": "ayu",
+      "q": "¿Cómo se comprueba el límite de renta del copago de 2026?",
+      "a": "Donde se exige, la renta debe ser inferior a 18.000 €. Toma las bases liquidables general y del ahorro del IRPF liquidado en 2024 para gastos de diciembre de 2025 y en 2025 para los de 2026.",
+      "steps": [
+        "En tributación conjunta atribuye el total de ambas bases a cada contribuyente.",
+        "Sin declaración, los códigos de aportación TSI 002.01 o TSI 003 acreditan el umbral en los términos de la base 3.3."
+      ],
+      "warn": "18.000 € exactos no están por debajo del límite. Para mutualistas comprueba también la base 12.",
+      "eu": {
+        "q": "Nola egiaztatzen da 2026ko koordainketaren errenta-muga?",
+        "a": "Baldintza hori duten kasuetan, errentak 18.000 €-tik beherakoa izan behar du. Hartu PFEZaren likidazio-oinarri orokorra eta aurrezkiarena. 2025eko abenduko gastuetarako, 2024an likidatutako aitorpena erabili, eta 2026ko gastuetarako, 2025ean likidatutakoa.",
+        "steps": [
+          "Baterako aitorpenean bi oinarrien batura osoa egotzi zergadun bakoitzari.",
+          "Aitorpenik egin ezean, TSI 002.01 edo TSI 003 ekarpen-kodeek muga betetzen dela egiaztatzen dute, 3.3 oinarriaren arabera."
+        ],
+        "warn": "18.000 € zehazki ez dago mugaren azpitik. Mutualisten kasuan, aztertu 12. oinarria ere."
+      },
+      "refs": [
+        [
+          "ayu1",
+          "Base 3",
+          "#page=5"
+        ]
+      ],
+      "keys": "ingresos IRPF umbral 18000 declaración conjunta no declarante copago TSI 002.01 TSI 003 PFEZ errenta"
+    },
+    {
+      "id": "ayu-compatibilidad",
+      "area": "ayu",
+      "q": "¿Qué gastos cubre la ayuda de 2026 y es compatible con otras?",
+      "a": "Cubre aportaciones por fármacos, efectos y accesorios con financiación pública y prescripción del sistema vasco. Admite otras ayudas siempre que el total no exceda el coste.",
+      "steps": [
+        "Verifica la fecha de pago dentro del periodo subvencionable. Para productos dietéticos financiados, revisa específicamente la base 5.2, referida a 2026.",
+        "Identifica otros ingresos por el mismo concepto y reduce la ayuda en el exceso. Comprueba la declaración responsable."
+      ],
+      "warn": "Una compra en farmacia, por sí sola, no demuestra que el producto esté financiado.",
+      "eu": {
+        "q": "Zer gastu hartzen ditu 2026ko laguntzak? Bateragarria al da besteekin?",
+        "a": "Finantzaketa publikoa duten eta euskal osasun-sistemak agindutako sendagai, efektu eta osagarriengatik egindako ekarpenak hartzen ditu. Beste laguntza batzuk onartzen dira, guztira kostua gainditzen ez badute.",
+        "steps": [
+          "Egiaztatu ordainketa diruz lagun daitekeen aldian egin dela. Finantzatutako produktu dietetikoetarako, ikusi 2026ari buruzko 5.2 oinarria.",
+          "Identifikatu kontzeptu beragatik jasotako gainerako sarrerak eta kendu soberakina laguntzari. Egiaztatu erantzukizunpeko adierazpena."
+        ],
+        "warn": "Farmazian erosteak bakarrik ez du egiaztatzen produktua finantzatuta dagoenik."
+      },
+      "refs": [
+        [
+          "ayu1",
+          "Bases 5 y 6",
+          "#page=6"
+        ]
+      ],
+      "keys": "ayudas compatibles copago financiación productos dietéticos efectos accesorios subvenciones gasto 2026 bateragarritasuna"
+    },
+    {
+      "id": "ayu-simplificada",
+      "area": "ayu",
+      "q": "¿Qué exige la vía simplificada del copago de 2026?",
+      "a": "Corresponde a los colectivos de la base 2.1 cuando el órgano gestor puede comprobar el derecho y el gasto en el sistema vasco.",
+      "steps": [
+        "Comprueba el anexo I y la titularidad bancaria, salvo que se reutilice la cuenta ya acreditada en una ayuda anterior.",
+        "Revisa la representación si procede y los certificados de Hacienda y Seguridad Social si hay oposición a la consulta directa."
+      ],
+      "warn": "Si también hubo gasto en otra comunidad dentro del SNS, revisa por separado la vía ordinaria.",
+      "eu": {
+        "q": "Zer eskatzen du 2026ko koordainketaren bide erraztuak?",
+        "a": "2.1 oinarriko taldeei dagokie, organo kudeatzaileak eskubidea eta euskal sistemako gastua egiazta ditzakeenean.",
+        "steps": [
+          "Egiaztatu I. eranskina eta banku-kontuaren titulartasuna, aurreko laguntza batean egiaztatutako kontu bera erabiltzen denean izan ezik.",
+          "Aztertu ordezkaritza, hala badagokio, eta Ogasunaren eta Gizarte Segurantzaren ziurtagiriak, zuzeneko kontsultaren aurka eginez gero."
+        ],
+        "warn": "Beste autonomia-erkidego batean ere gasturik egin bada Osasun Sistema Nazionalaren barruan, aztertu bide arrunta bereiz."
+      },
+      "refs": [
+        [
+          "ayu1",
+          "Base 8",
+          "#page=7"
+        ],
+        [
+          "ayu3",
+          "Solicitud y documentación"
+        ]
+      ],
+      "keys": "vía simplificada copago 2026 documentación cuenta bancaria simplificado formulario anexo I 0336326 bide erraztua"
+    },
+    {
+      "id": "ayu-ordinaria",
+      "area": "ayu",
+      "q": "¿Qué justificar en el copago de 2026 por compras fuera de Euskadi?",
+      "a": "Para gastos en el SNS fuera del sistema vasco corresponde la vía ordinaria. La receta o la hoja de tratamiento acreditan la prescripción. El gasto requiere justificante aparte.",
+      "steps": [
+        "Revisa solicitud, receta pública u hoja de tratamiento y justificantes con productos y aportaciones o factura original de farmacia.",
+        "Verifica la cuenta si no se acreditó antes, la representación y, si hay oposición a la consulta, los certificados exigidos."
+      ],
+      "warn": "Un cargo bancario sin detalle de los productos no basta. Distingue este supuesto de una compra en el extranjero.",
+      "eu": {
+        "q": "Nola justifikatu Euskaditik kanpoko erosketak 2026ko koordainketan?",
+        "a": "Euskal sistematik kanpo baina Osasun Sistema Nazionalaren barruan egindako gastuei bide arrunta dagokie. Errezetak edo tratamendu-orriak preskripzioa frogatzen du. Gastua bereiz egiaztatu behar da.",
+        "steps": [
+          "Aztertu eskaera, errezeta publikoa edo tratamendu-orria, eta produktuak eta ekarpenak zehazten dituzten ordainagiriak edo farmaziaren jatorrizko faktura.",
+          "Egiaztatu kontua lehenago egiaztatu ez bada, ordezkaritza eta, kontsultaren aurka eginez gero, eskatutako ziurtagiriak."
+        ],
+        "warn": "Produktuen xehetasunik gabeko banku-kargua ez da nahikoa. Bereizi atzerrian egindako erosketetatik."
+      },
+      "refs": [
+        [
+          "ayu1",
+          "Bases 9 y 11",
+          "#page=8"
+        ],
+        [
+          "ayu4",
+          "Solicitud y documentación"
+        ]
+      ],
+      "keys": "vía ordinaria copago tickets facturas farmacia otra comunidad fuera Euskadi 2026 receta 0336325 gastuak fakturak"
+    },
+    {
+      "id": "ayu-mutuas",
+      "area": "ayu",
+      "q": "¿Cómo se tramita el copago de mutualistas en 2026?",
+      "a": "Por vía ordinaria, anexo II. Comprueba la condición de pensionista de clases pasivas de MUFACE, MUGEJU o ISFAS, renta inferior a 18.000 €, garantía del SNS y padrón en Euskadi. Revisa también a sus beneficiarios empadronados.",
+      "steps": [
+        "Contrasta la afiliación y condición de pensionista o beneficiario con los documentos oficiales. Revisa prescripción, justificantes y cuenta bancaria según la base 12.2.",
+        "Si hay oposición a consultar ingresos, verifica el IRPF liquidado en 2024 y 2025. Si el municipio carece de interoperabilidad, pide certificado de padrón."
+      ],
+      "warn": "La afiliación a una mutualidad no acredita por sí sola el resto de condiciones.",
+      "eu": {
+        "q": "Nola izapidetzen da mutualisten koordainketa 2026an?",
+        "a": "Bide arruntetik, II. eranskina erabiliz. Egiaztatu MUFACE, MUGEJU edo ISFASeko klase pasiboetako pentsioduna dela, 18.000 €-tik beherako errenta duela, Osasun Sistema Nazionala duela bermatzaile eta EAEn erroldatuta dagoela. Aztertu erroldatutako onuradunak ere.",
+        "steps": [
+          "Erkatu afiliazioa eta pentsiodun edo onuradun izaera agiri ofizialekin. Aztertu preskripzioa, ordainagiriak eta kontua 12.2 oinarriaren arabera.",
+          "Errentak kontsultatzearen aurka eginez gero, egiaztatu 2024an eta 2025ean likidatutako PFEZa. Udalak elkarreragingarritasunik ez badu, eskatu errolda-ziurtagiria."
+        ],
+        "warn": "Mutualitate bateko kide izateak ez ditu gainerako baldintzak berez egiaztatzen."
+      },
+      "refs": [
+        [
+          "ayu1",
+          "Bases 2.2 y 12",
+          "#page=10"
+        ],
+        [
+          "ayu4",
+          "Tramitación ordinaria"
+        ]
+      ],
+      "keys": "MUFACE MUGEJU ISFAS pensionistas clases pasivas mutualistas ayuda adherencia copago empadronamiento 2026 mutualistak"
+    },
+    {
+      "id": "ayu-plazos",
+      "area": "ayu",
+      "q": "¿Qué plazos rigen tras solicitar la ayuda al copago de 2026?",
+      "a": "La subsanación tiene un plazo de 10 días hábiles. La orden fija un máximo de seis meses para resolver y notificar, con silencio desestimatorio.",
+      "steps": [
+        "Comprueba la publicación en el tablón electrónico. Para solicitudes posteriores al 10 de junio se prevé una resolución única en el cuarto trimestre.",
+        "Contra la resolución cabe alzada en un mes desde el día siguiente a su publicación. El pago se prevé en dos meses desde la publicación de la concesión."
+      ],
+      "warn": "Distingue el recurso contra la resolución de una incidencia en el pago. Para consultas generales en Gipuzkoa, imedicagipuzkoa@euskadi.eus.",
+      "eu": {
+        "q": "Zer epe daude 2026ko koordainketa eskatu ondoren?",
+        "a": "Akatsak zuzentzeko 10 egun baliodun daude. Aginduak sei hilabete ematen ditu gehienez ebazteko eta jakinarazteko. Isiltasunak ezespena dakar.",
+        "steps": [
+          "Egiaztatu iragarki-taula elektronikoa. Ekainaren 10aren ondorengo eskaeretarako ebazpen bakarra aurreikusten da laugarren hiruhilekoan.",
+          "Gora jotzeko errekurtsoa aurkezteko hilabete dago, argitaratu eta biharamunetik. Ordainketa emakida argitaratu eta bi hilabeteko epean egitea aurreikusten da."
+        ],
+        "warn": "Bereizi ebazpenaren aurkako errekurtsoa eta ordainketako gorabeherak. Gipuzkoako kontsulta orokorretarako, imedicagipuzkoa@euskadi.eus."
+      },
+      "refs": [
+        [
+          "ayu1",
+          "Bases 13, 16 y 18",
+          "#page=11"
+        ],
+        [
+          "ayu2",
+          "Contacto de Gipuzkoa"
+        ]
+      ],
+      "keys": "subsanación recurso alzada pago abono resolución copago plazo 2026 zuzenketa ordainketa"
+    },
+    {
+      "id": "ayu-tarjeta",
+      "area": "ayu",
+      "q": "¿Quién valida la tarjeta provisional de aparcamiento?",
+      "a": "La Inspección del domicilio valida el certificado médico de Osakidetza. La persona interesada o su representante solicita la tarjeta al ayuntamiento competente mediante el anexo IV.",
+      "steps": [
+        "Verifica movilidad reducida, incluso sin dictamen oficial, por enfermedad de extrema gravedad que acorte sustancialmente la esperanza de vida.",
+        "Justifica por qué la vía ordinaria no llegaría a tiempo. Comprueba el certificado y los anexos municipales."
+      ],
+      "warn": "Tiene carácter excepcional. Dura hasta un año y admite prórroga por otro si persisten las condiciones.",
+      "eu": {
+        "q": "Nork baliozkotzen du behin-behineko aparkatze-txartela?",
+        "a": "Bizilekuari dagokion Ikuskaritzak Osakidetzako mediku-ziurtagiria baliozkotzen du. Interesdunak edo haren ordezkariak udal eskudunari eskatzen dio txartela IV. eranskinaren bidez.",
+        "steps": [
+          "Egiaztatu bizi-itxaropena nabarmen laburtzen duen gaixotasun oso larri batek mugikortasuna murriztu duela, irizpen ofizialik gabe ere.",
+          "Justifikatu zergatik ez litzatekeen bide arrunta garaiz iritsiko. Egiaztatu ziurtagiria eta udal-eranskinak."
+        ],
+        "warn": "Salbuespenezkoa da. Urtebeterako da gehienez, eta baldintzek bere horretan badiraute, beste urtebetez luza daiteke."
+      },
+      "refs": [
+        [
+          "ayu5",
+          "D. A. 1.ª y anexo IV",
+          "#page=8"
+        ],
+        [
+          "rei1",
+          "Tarjeta provisional de aparcamiento"
+        ]
+      ],
+      "keys": "tarjeta aparcamiento provisional estacionamiento movilidad reducida discapacidad certificado ayuntamiento anexo IV aparkatzeko txartela"
+    },
+    {
+      "id": "ayu-voluntades",
+      "area": "ayu",
+      "q": "¿Dónde se formalizan las voluntades anticipadas en Gipuzkoa?",
+      "a": "Una opción es otorgarlas ante la persona encargada del Registro, que gestiona también la inscripción sin testigos. La Delegación de Gipuzkoa da cita en el 943 02 30 06, Sancho el Sabio 35, Donostia.",
+      "steps": [
+        "Distingue primera inscripción, modificación, sustitución y revocación. Usa el formulario correspondiente del Registro.",
+        "Otras vías son ante notario o ante tres testigos que cumplan los requisitos. Comprueba la documentación para inscribir el documento."
+      ],
+      "warn": "La formalización y la inscripción son actos distintos. Sin inscripción, habrá que dar a conocer el documento para hacerlo efectivo.",
+      "eu": {
+        "q": "Non formaliza daitezke aurretiazko borondateak Gipuzkoan?",
+        "a": "Erregistroko arduradunaren aurrean egin daitezke. Arduradunak inskripzioa ere kudeatzen du, lekukorik gabe. Gipuzkoako Ordezkaritzan hitzordua hartzeko, 943 02 30 06, Antso Jakituna 35, Donostia.",
+        "steps": [
+          "Bereizi lehen inskripzioa, aldaketa, ordezkapena eta errebokazioa. Erabili Erregistroko inprimaki egokia.",
+          "Notario aurrean edo baldintzak betetzen dituzten hiru lekukoren aurrean ere egin daiteke. Egiaztatu dokumentua inskribatzeko agiriak."
+        ],
+        "warn": "Formalizazioa eta inskripzioa ekintza desberdinak dira. Inskribatu ezean, dokumentua ezagutarazi beharko da eragina izan dezan."
+      },
+      "refs": [
+        [
+          "ayu6",
+          "Inscripción y cita previa"
+        ],
+        [
+          "rei1",
+          "Voluntades anticipadas"
+        ],
+        [
+          "va-cita",
+          "Cita previa"
+        ],
+        [
+          "va-model",
+          "Modelo orientativo"
+        ],
+        [
+          "va-decreto",
+          "Registro Vasco"
+        ],
+        [
+          "va-reflex",
+          "Guía para preparar el documento"
+        ]
+      ],
+      "keys": "DVA instrucciones previas testamento vital registro cita donostia voluntades anticipadas aurretiazko borondateak",
+      "edition": 3
+    },
+    {
+      "id": "rei-autorizacion",
+      "area": "rei",
+      "q": "¿Orden de asistencia, autorización previa o reintegro?",
+      "a": "Antes de la atención, solicita orden de asistencia para derivación a un centro público de Euskadi o del SNS en otra comunidad. Para un centro privado, valora la autorización previa excepcional. Si ya hubo asistencia o gasto, revisa la vía de reintegro.",
+      "steps": [
+        "Identifica centro, servicio, motivo y propuesta facultativa. Adjunta solicitud firmada y documentación clínica pertinente por el canal oficial.",
+        "Verifica el alcance de lo autorizado, incluido el acompañante cuando proceda. Para dudas de prestaciones en Gipuzkoa, 943 02 30 27."
+      ],
+      "warn": "Presentar la solicitud no equivale a disponer de autorización.",
+      "eu": {
+        "q": "Laguntza-agindua, aurretiazko baimena ala gastuak itzultzea?",
+        "a": "Arreta jaso aurretik, eskatu laguntza-agindua Euskadiko edo beste erkidego bateko Osasun Sistema Nazionaleko zentro publikora bideratzeko. Zentro pribaturako, aztertu salbuespenezko aurretiazko baimena. Arreta jaso edo gastua egin bada, aztertu itzulketa.",
+        "steps": [
+          "Zehaztu zentroa, zerbitzua, arrazoia eta medikuaren proposamena. Erantsi sinatutako eskaera eta dagozkion agiri klinikoak kanal ofizialetik.",
+          "Egiaztatu baimenaren irismena, laguntzailea barne hala badagokio. Gipuzkoako prestazioei buruzko zalantzetarako, 943 02 30 27."
+        ],
+        "warn": "Eskaera aurkezteak ez dakar baimena lortzea."
+      },
+      "refs": [
+        [
+          "rei2",
+          "Descripción y plazo"
+        ],
+        [
+          "rei1",
+          "Prestaciones sanitarias"
+        ],
+        [
+          "rei4",
+          "Centro de destino y motivos",
+          "#page=2"
+        ]
+      ],
+      "keys": "orden asistencia derivación pública privada autorización previa centro privado Osakidetza traslado Gipuzkoa 0608501 aurretiazko baimena"
+    },
+    {
+      "id": "rei-concertado",
+      "area": "rei",
+      "q": "¿Hay que visar el volante para un centro concertado?",
+      "a": "Algunos servicios concertados requieren autorización previa de Inspección. La información pública consultada no identifica un listado exhaustivo por centro y técnica.",
+      "steps": [
+        "Identifica el servicio solicitado y comprueba el alcance del concierto aplicable.",
+        "Confirma con la unidad territorial si exige visado antes de la asistencia y documenta la comprobación."
+      ],
+      "warn": "El volante por sí solo no confirma la autorización ni la cobertura de cualquier técnica.",
+      "eu": {
+        "q": "Itunpeko zentrorako bolanteak bisatua behar al du?",
+        "a": "Itunpeko zerbitzu batzuek Ikuskaritzaren aurretiazko baimena behar dute. Kontsultatutako informazio publikoak ez du zentroen eta tekniken zerrenda osorik ematen.",
+        "steps": [
+          "Identifikatu eskatutako zerbitzua eta egiaztatu dagokion itunaren irismena.",
+          "Argitu lurralde-unitatearekin arretaren aurretik bisatua behar den eta jaso egiaztapenaren emaitza."
+        ],
+        "warn": "Bolanteak berez ez du baimena edo edozein teknikaren estaldura baieztatzen."
+      },
+      "refs": [
+        [
+          "rei1",
+          "Visado de volantes para centros y servicios concertados"
+        ]
+      ],
+      "keys": "centros concertados volante derivación autorización visado itunpeko bolantea"
+    },
+    {
+      "id": "rei-urgencia",
+      "area": "rei",
+      "q": "¿Cuándo se reintegra una urgencia vital atendida en la privada?",
+      "a": "La excepción del SNS exige atención urgente, inmediata y vital, imposibilidad de usar a tiempo los recursos del sistema y ausencia de uso abusivo o desviado.",
+      "steps": [
+        "Reconstruye la cronología con los informes de asistencia y contrasta la disponibilidad real de medios del SNS en ese momento.",
+        "Verifica qué actuaciones correspondían a la urgencia y revisa facturas originales y justificantes de pago en el expediente oficial."
+      ],
+      "warn": "La etiqueta «urgencias» en la factura no demuestra por sí sola el riesgo vital.",
+      "eu": {
+        "q": "Noiz itzultzen da zentro pribatuan artatutako bizi-larrialdiaren gastua?",
+        "a": "Osasun Sistema Nazionalaren salbuespenak berehalako eta bizi-arriskuko premiazko arreta, sistemako baliabideak garaiz erabiltzeko ezintasuna eta gehiegizko edo bidegabeko erabilerarik eza eskatzen ditu.",
+        "steps": [
+          "Berreraiki kronologia arreta-txostenekin eta alderatu une hartan sisteman benetan zeuden baliabideekin.",
+          "Egiaztatu larrialdiari zegozkion jarduketak eta aztertu jatorrizko fakturak eta ordainagiriak espediente ofizialean."
+        ],
+        "warn": "Fakturako «larrialdiak» etiketak berez ez du bizi-arriskua frogatzen."
+      },
+      "refs": [
+        [
+          "rei6",
+          "Art. 4.3",
+          "#a4"
+        ],
+        [
+          "rei3",
+          "Reintegro de gastos por prestaciones sanitarias"
+        ],
+        [
+          "rei4",
+          "Documentación",
+          "#page=2"
+        ]
+      ],
+      "keys": "urgencia vital asistencia privada reembolso gastos hospital privado urgencias reintegro riesgo medios públicos larrialdia"
+    },
+    {
+      "id": "rei-documentos",
+      "area": "rei",
+      "q": "¿Qué plazo y documentos revisar para un reintegro en Euskadi?",
+      "a": "La ficha vasca 060860 publica dos referencias, cinco años desde el gasto o la prestación y un año desde la autorización previa o el visado. Identifica el supuesto concreto antes de fijar el vencimiento.",
+      "steps": [
+        "Distingue prestaciones sanitarias de ortoprótesis. Verifica solicitud firmada, razón, importe, facturas, pagos, informes y prescripciones según corresponda.",
+        "Si piden originales, se pueden aportar por el centro de salud o por correo a la Delegación. Confirma la vía en caso de duda."
+      ],
+      "warn": "No extrapoles esos plazos a la asistencia transfronteriza ni a las convocatorias anuales.",
+      "eu": {
+        "q": "Zer epe eta agiri aztertu Euskadiko gastu-itzulketan?",
+        "a": "EAEko 060860 fitxak bi erreferentzia ematen ditu: bost urte gastutik edo prestaziotik eta urtebete aurretiazko baimenetik edo bisatutik. Zehaztu kasua epemuga ezarri aurretik.",
+        "steps": [
+          "Bereizi osasun-prestazioak eta ortoprotesiak. Egiaztatu sinatutako eskaera, arrazoia, zenbatekoa, fakturak, ordainagiriak, txostenak eta preskripzioak, dagokionaren arabera.",
+          "Jatorrizkoak eskatuz gero, osasun-zentroaren bidez edo Ordezkaritzara postaz bidal daitezke. Zalantzarik izanez gero, baieztatu bidea."
+        ],
+        "warn": "Ez aplikatu epe horiek mugaz gaindiko arretari edo urteko deialdiei."
+      },
+      "refs": [
+        [
+          "rei3",
+          "Objeto y plazo de solicitudes"
+        ],
+        [
+          "rei4",
+          "Documentación que aporta",
+          "#page=2"
+        ],
+        [
+          "rei1",
+          "Presentación de originales"
+        ]
+      ],
+      "keys": "reintegro documentación factura recibo gastos farmacia transporte sanitario 060860 plazo cinco años un año epea itzulketa"
+    },
+    {
+      "id": "rei-desplazamiento",
+      "area": "rei",
+      "q": "¿Qué gastos de estancia cubre una derivación fuera de Euskadi?",
+      "a": "La Directriz 1/2026 establece para el paciente una base máxima diaria de 40 € de alojamiento y 20 € de manutención. Aplica la tabla por indicador de farmacia y el tope conjunto con acompañante de 950 € por cada 15 días de pernocta, también sujeto al incremento.",
+      "steps": [
+        "Verifica TIS garantizada por el sistema vasco, falta de acceso adecuado en Euskadi, indicación de Osakidetza o centro concertado y autorización territorial previa. La derivación a petición propia queda excluida.",
+        "Comprueba solicitud, asistencia o alta hospitalaria, titularidad bancaria y justificantes de gasto. En alquiler exige contrato y pago acreditado."
+      ],
+      "warn": "Son límites, no dietas fijas. Para mutualistas, la directriz pide declaración de renta del ejercicio de la asistencia para aplicar el incremento.",
+      "eu": {
+        "q": "Zer egonaldi-gastu estaltzen ditu Euskaditik kanpoko bideratzeak?",
+        "a": "1/2026 Gidalerroak pazientearentzat eguneko 40 €-ko oinarrizko muga ezartzen du ostaturako eta 20 €-koa mantenurako. Aplikatu farmazia-adierazlearen taula eta laguntzailearekin batera 15 gau bakoitzeko 950 €-ko muga, hori ere dagokion igoerarekin.",
+        "steps": [
+          "Egiaztatu euskal sistemak bermatutako OTIa, Euskadin sarbide egokirik ez izatea, Osakidetzaren edo itunpeko zentroaren indikazioa eta lurralde-ordezkaritzaren aurretiazko baimena. Norberak eskatutako bideratzea kanpo geratzen da.",
+          "Egiaztatu eskaera, arreta edo ospitaleko alta, banku-titulartasuna eta gastuen frogagiriak. Alokairuan kontratua eta ordainagiria eskatu."
+        ],
+        "warn": "Mugak dira, ez dieta finkoak. Mutualistei, igoera aplikatzeko, arretaren urteko errenta-aitorpena eskatzen zaie."
+      },
+      "refs": [
+        [
+          "rei5",
+          "Instrucciones 1.ª a 4.ª, 6.ª y 10.ª",
+          "#page=2"
+        ],
+        [
+          "rei3",
+          "Ayudas por desplazamiento"
+        ]
+      ],
+      "keys": "desplazamiento viaje gastos dietas alojamiento manutención hospedaje pernocta alquiler topes ayuda fuera Euskadi derivación 2026 TSI ostatu mantenu bidaia"
+    },
+    {
+      "id": "rei-acompanante",
+      "area": "rei",
+      "q": "¿Cuándo se cubren los gastos del acompañante fuera de Euskadi?",
+      "a": "Exige autorización territorial previa del acompañamiento. Revisa si el paciente es menor de 18 años, tiene discapacidad con medidas de apoyo jurídico, ingresa con pernocta o depende de otra persona para actividades básicas con Barthel de 0 a 55.",
+      "steps": [
+        "Con ingreso, los máximos base del acompañante son 40 € de alojamiento y 20 € de manutención al día. Sin ingreso, solo 20 € diarios de manutención para estos conceptos.",
+        "Aplica el incremento del paciente y el límite conjunto de estancia del apartado 6. Con ingreso, el desplazamiento del acompañante cubre una ida y una vuelta por ingreso."
+      ],
+      "warn": "La dependencia funcional puede ser temporal. Verifica la escala utilizada y la fecha de valoración.",
+      "eu": {
+        "q": "Noiz estaltzen dira laguntzailearen gastuak Euskaditik kanpo?",
+        "a": "Laguntzeko aurretiazko baimena behar da lurralde-ordezkaritzatik. Egiaztatu pazientea 18 urtetik beherakoa den, desgaitasuna eta laguntza juridikoko neurriak dituen, gaua ospitalean ematen duen edo oinarrizko jardueretarako mendekotasuna duen, Barthel indizean 0 eta 55 puntu artean.",
+        "steps": [
+          "Ospitaleratuz gero, laguntzailearen eguneko oinarrizko mugak 40 € dira ostaturako eta 20 € mantenurako. Ospitaleratu gabe, kontzeptu horietarako 20 € soilik egunean, mantenurako.",
+          "Aplikatu pazientearen igoera eta 6. ataleko egonaldi-muga bateratua. Ospitaleratze bakoitzeko laguntzailearen joan-etorri bakarra estaltzen da."
+        ],
+        "warn": "Mendekotasun funtzionala aldi baterakoa izan daiteke. Egiaztatu erabilitako eskala eta balorazio-data."
+      },
+      "refs": [
+        [
+          "rei5",
+          "Instrucciones 5.ª, 6.ª y 7.ª",
+          "#page=4"
+        ]
+      ],
+      "keys": "acompañante gastos familiar derivación acompañamiento Barthel menor hospitalización discapacidad ayuda transporte dieta laguntzaile adingabe"
+    },
+    {
+      "id": "rei-coche",
+      "area": "rei",
+      "q": "¿Se paga por kilómetro el coche propio en una derivación ordinaria?",
+      "a": "En una derivación autorizada fuera de Euskadi, si se usa vehículo propio o faltan billetes, se aplica la tarifa vigente del autobús de línea para ese trayecto.",
+      "steps": [
+        "Para transporte público ordinario contrasta el billete de tren o autobús. Si excepcionalmente es necesario el avión, la referencia es clase turista en vuelo regular.",
+        "Excluye trayectos de enlace entre domicilio y estación o aeropuerto y entre destino y centro sanitario, también a la vuelta."
+      ],
+      "warn": "La tarifa de 0,30 €/km del apartado 8 responde a un supuesto distinto de desplazamiento temporal.",
+      "eu": {
+        "q": "Bideratze arruntetan kilometroka ordaintzen al da autoa erabiltzea?",
+        "a": "Euskaditik kanpora baimendutako bideratzean, norberaren autoa erabiliz gero edo txartelik ez badago, ibilbideko lineako autobusaren indarreko tarifa aplikatzen da.",
+        "steps": [
+          "Garraio publiko arruntean, egiaztatu tren- edo autobus-txartela. Salbuespenez hegazkina behar bada, hegaldi erregularreko turista klasea da erreferentzia.",
+          "Kanpoan utzi etxetik geltokira edo aireportura eta helmugako geltokitik osasun-zentrora bitarteko loturak, itzuleran ere bai."
+        ],
+        "warn": "8. ataleko 0,30 €/km-ko tarifa aldi baterako lekualdatze berezi baterako da."
+      },
+      "refs": [
+        [
+          "rei5",
+          "Instrucciones 3.ª y 7.ª",
+          "#page=5"
+        ]
+      ],
+      "keys": "kilometraje transporte no sanitario autobús tren billetes peajes vehículo propio avión viaje desplazamiento gastos taxi kilometroak autoa"
+    },
+    {
+      "id": "rei-dialisis",
+      "area": "rei",
+      "q": "¿Quién cubre el transporte a diálisis durante una estancia en otra comunidad?",
+      "a": "La comunidad de destino facilita el transporte sanitario para tratamientos periódicos según sus criterios y por necesidad médica. Si no puede ofrecer transporte colectivo, cabe valorar un reintegro al regreso.",
+      "steps": [
+        "Exige que la comunidad de destino documente la imposibilidad de incluir al paciente en el transporte colectivo.",
+        "Comprueba los trayectos necesarios desde el domicilio temporal al centro. En este supuesto de vehículo propio o taxi, la Directriz 1/2026 prevé 0,30 €/km y un máximo de 950 € al mes."
+      ],
+      "warn": "Distingue una estancia temporal de una derivación asistencial ordenada desde Euskadi.",
+      "eu": {
+        "q": "Nork estaltzen du dialisirako garraioa beste erkidego batean egonda?",
+        "a": "Helmugako erkidegoak ematen du aldizkako tratamenduetarako osasun-garraioa, bere irizpideen eta premia medikoaren arabera. Taldeko garraiorik eskaini ezin badu, itzuleran gastuak itzultzea azter daiteke.",
+        "steps": [
+          "Eskatu helmugako erkidegoak agiri bidez egiaztatzea pazientea taldeko garraioan sartu ezin izan duela.",
+          "Egiaztatu aldi baterako etxetik zentrora beharrezko ibilbideak. Kasu horretan, autoa edo taxia erabiliz gero, 1/2026 Gidalerroak 0,30 €/km eta gehienez 950 € hilean ezartzen ditu."
+        ],
+        "warn": "Bereizi aldi baterako egonaldia eta Euskaditik agindutako bideratzea."
+      },
+      "refs": [
+        [
+          "rei6",
+          "Anexo VIII, 4.2",
+          "#A4-6"
+        ],
+        [
+          "rei5",
+          "Instrucción 8.ª",
+          "#page=6"
+        ]
+      ],
+      "keys": "diálisis hemodiálisis rehabilitación vacaciones otra comunidad autónoma estancia temporal taxi coche kilómetros transporte colectivo 0,30 dialisi oporrak"
+    },
+    {
+      "id": "rei-transporte",
+      "area": "rei",
+      "q": "¿Cuándo procede el transporte sanitario y quién lo solicita?",
+      "a": "Lo solicita el facultativo responsable de la asistencia si el estado clínico impide usar medios ordinarios para recibir atención del SNS en centros propios o concertados. La vuelta requiere que persista la necesidad.",
+      "steps": [
+        "Comprueba justificación clínica, medio idóneo y necesidad de acompañante. En tratamientos prolongados revisa la reevaluación periódica.",
+        "Si otra comunidad prestó atención urgente durante una estancia temporal, el traslado sanitario de regreso por necesidad médica corresponde a la comunidad de origen."
+      ],
+      "warn": "La distancia o la falta de coche, por sí solas, no cumplen el criterio clínico.",
+      "eu": {
+        "q": "Noiz dagokio osasun-garraioa eta nork eskatzen du?",
+        "a": "Arretaren ardura duen medikuak eskatzen du, egoera klinikoak eragozten badu Osasun Sistema Nazionaleko zentro propio edo itunpekoetara garraio arruntez joatea. Itzuleran beharrak iraun behar du.",
+        "steps": [
+          "Egiaztatu justifikazio klinikoa, garraiobide egokia eta laguntzailearen beharra. Tratamendu luzeetan, berrikusi aldizkako balorazioa.",
+          "Aldi baterako egonaldian beste erkidego batek larrialdiko arreta eman badu, behar medikoagatik itzultzeko osasun-garraioa jatorrizko erkidegoari dagokio."
+        ],
+        "warn": "Distantziak edo autorik ez izateak berez ez du irizpide klinikoa betetzen."
+      },
+      "refs": [
+        [
+          "rei6",
+          "Anexo VIII, apartados 1, 3.3 y 4",
+          "#anviii"
+        ]
+      ],
+      "keys": "transporte sanitario ambulancia no urgente programado asistencia rehabilitación regreso a domicilio otra comunidad autónoma anbulantzia osasun garraioa"
+    },
+    {
+      "id": "rei-europa",
+      "area": "rei",
+      "q": "¿Sirve la tarjeta sanitaria europea para ir a tratarse a Francia?",
+      "a": "La TSE facilita la atención pública médicamente necesaria durante una estancia temporal. Si el motivo del viaje es recibir tratamiento, debe estudiarse la vía de atención programada.",
+      "steps": [
+        "En la vía de coordinación europea, comprueba la autorización S2 antes del viaje. Revisa el art. 20 del Reglamento 883/2004.",
+        "Valora también la vía de la Directiva 2011/24/UE, que puede requerir autorización y supone adelantar el pago. Explica las consecuencias de cada opción."
+      ],
+      "warn": "La TSE aplica las condiciones económicas del país de estancia. Puede existir copago.",
+      "eu": {
+        "q": "Frantziara tratamendua jasotzera joateko balio du Europako osasun-txartelak?",
+        "a": "Europako osasun-txartelak aldi baterako egonaldian behar den arreta mediko publikoa errazten du. Bidaiaren helburua tratamendua bada, programatutako arretaren bidea aztertu behar da.",
+        "steps": [
+          "Europako koordinazio-bidean, egiaztatu S2 baimena bidaiatu aurretik. Aztertu 883/2004 Erregelamenduaren 20. artikulua.",
+          "Aztertu 2011/24/EB Zuzentarauaren bidea ere. Baimena behar dezake eta ordainketa aurreratu behar da. Azaldu aukera bakoitzaren ondorioak."
+        ],
+        "warn": "Txartelarekin egonaldiko herrialdearen baldintza ekonomikoak aplikatzen dira. Koordainketa egon daiteke."
+      },
+      "refs": [
+        [
+          "rei9",
+          "Cobertura de la TSE"
+        ],
+        [
+          "rei10",
+          "Apdo. 5.1",
+          "#page=20"
+        ],
+        [
+          "rei8",
+          "Reglamentos y Directiva"
+        ],
+        [
+          "rei7",
+          "Art. 16.2",
+          "#a16"
+        ]
+      ],
+      "keys": "extranjero Europa Francia viaje TSE S2 E112 tratamiento programado tarjeta sanitaria europea UE vacaciones asistencia transfronteriza atzerria Frantzia Europako osasun txartela"
+    },
+    {
+      "id": "rei-frontera",
+      "area": "rei",
+      "q": "¿Una resonancia en Francia sin ingreso requiere autorización previa?",
+      "a": "Sí, para el reembolso por el RD 81/2014. El anexo II incluye la resonancia sin exigir ingreso. También exige autorización si la asistencia implica al menos una noche de hospitalización en otro Estado de la UE o del EEE.",
+      "steps": [
+        "Revisa toda la lista vigente, incluidas otras técnicas de imagen, radioterapia, reproducción asistida y estudios genéticos. Confirma la vía de cobertura y la autoridad competente.",
+        "El plazo máximo para notificar la decisión sobre la autorización es de 45 días desde la recepción por la autoridad competente. Debe valorarse la urgencia individual."
+      ],
+      "warn": "La autorización de una técnica no implica el reembolso íntegro de su coste. Verifica las condiciones antes del viaje.",
+      "eu": {
+        "q": "Frantzian ospitaleratu gabe erresonantzia egiteko baimena behar da?",
+        "a": "Bai, 81/2014 Errege Dekretuaren araberako itzulketarako. II. eranskinak erresonantzia jasotzen du, ospitaleratzerik gabe ere. EBko edo EEEko beste estatu bateko ospitalean gutxienez gau bat emanez gero ere baimena behar da.",
+        "steps": [
+          "Aztertu indarreko zerrenda osoa, irudi bidezko beste teknika batzuk, erradioterapia, lagundutako ugalketa eta azterketa genetikoak barne. Zehaztu estaldura-bidea eta agintari eskuduna.",
+          "Baimenari buruzko erabakia jakinarazteko gehienezko epea 45 egunekoa da agintari eskudunak eskaera jasotzen duenetik. Banakako premia baloratu behar da."
+        ],
+        "warn": "Teknika bat baimentzeak ez dakar kostu osoa itzultzea. Egiaztatu baldintzak bidaiatu aurretik."
+      },
+      "refs": [
+        [
+          "rei7",
+          "Anexo II, versión de 15/03/2026",
+          "#anii"
+        ],
+        [
+          "rei7",
+          "Arts. 15 a 17",
+          "#a15"
+        ]
+      ],
+      "keys": "asistencia transfronteriza Francia UE EEE autorización previa resonancia magnética TAC reproducción asistida extranjero pernocta Europa 45 días mugaz gaindiko aurretiazko baimena"
+    },
+    {
+      "id": "rei-reembolso-ue",
+      "area": "rei",
+      "q": "¿Cómo se pide el reembolso por asistencia transfronteriza en la UE?",
+      "a": "Por la vía del RD 81/2014, presenta la solicitud ante el organismo designado en un máximo de tres meses desde el pago. El plazo para notificar la resolución es de tres meses desde que la autoridad competente recibe la solicitud.",
+      "steps": [
+        "Contrasta cartera, condiciones de acceso, Estado responsable y autorización cuando proceda. Verifica las facturas originales con pago acreditado y desglose, junto con prescripción o informe clínico conforme al anexo I.",
+        "Aplica el límite de la tarifa pública correspondiente sin exceder el coste real. Excluye gastos conexos."
+      ],
+      "warn": "Antes de aplicar este procedimiento descarta que corresponda la vía de los reglamentos europeos de coordinación.",
+      "eu": {
+        "q": "Nola eskatzen da EBko mugaz gaindiko arretaren gastua itzultzea?",
+        "a": "81/2014 Errege Dekretuaren bidetik, aurkeztu eskaera izendatutako erakundeari gehienez hiru hilabeteko epean, ordainketatik aurrera. Ebazpena jakinarazteko epea hiru hilabetekoa da agintari eskudunak eskaera jasotzen duenetik.",
+        "steps": [
+          "Egiaztatu zerbitzu-zorroa, sarbide-baldintzak, estatu arduraduna eta, hala badagokio, baimena. Aztertu ordaindu direla egiaztatzen duten jatorrizko faktura xehatuak eta preskripzioa edo txosten klinikoa, I. eranskinaren arabera.",
+          "Aplikatu dagokion tarifa publikoaren muga, benetako kostua gainditu gabe. Utzi gastu osagarriak kanpo."
+        ],
+        "warn": "Prozedura hau erabili aurretik, egiaztatu Europako koordinazio-erregelamenduen bidea dagokion ala ez."
+      },
+      "refs": [
+        [
+          "rei7",
+          "Art. 14 y anexo I",
+          "#a14"
+        ],
+        [
+          "rei7",
+          "Arts. 10 y 11",
+          "#a10"
+        ],
+        [
+          "rei8",
+          "Información sobre reembolso"
+        ]
+      ],
+      "keys": "asistencia sanitaria transfronteriza reembolso factura extranjera plazo pago gastos Francia UE tarifa 3 meses atzerria itzulketa"
+    },
+    {
+      "id": "dva-testigos",
+      "area": "ayu",
+      "keys": "DVA voluntades anticipadas testigos familiar parentesco hermano pareja notario testamento vital lekuko senide",
+      "edition": 3,
+      "refs": [
+        [
+          "ayu6",
+          "Otorgamiento y grados de parentesco"
+        ],
+        [
+          "va-model",
+          "Declaración de testigos"
+        ],
+        [
+          "va-decreto",
+          "Formalización"
+        ]
+      ],
+      "eu": {
+        "q": "Senide bat izan daiteke aurretiazko borondateen lekuko?",
+        "a": "Hiru lekukoek adin nagusikoak izan behar dute eta jarduteko gaitasun osoa izan. Ezin dute bigarren mailara arteko ahaidetasunik, ezkontza edo bikote loturarik, ezta ondare harremanik ere izan emailearekin.",
+        "steps": [
+          "Egiaztatu lotura bakoitza. Anai-arrebak, seme-alabak, aitona-amonak eta koinatuak kanpo geratzen dira. Lehengusuak onar daitezke gainerako baldintzak betez gero.",
+          "Emaileak orri guztiak sinatu behar ditu hiru lekukoen aurrean. Ereduan lekukoen adierazpena dago."
+        ],
+        "warn": "Ordezkaria ezin da aldi berean lekuko izan. Notarioaren edo Erregistroko arduradunaren aurrean ez da lekukorik behar."
+      },
+      "q": "¿Puede un familiar ser testigo del DVA?",
+      "a": "Los tres testigos deben ser adultos con plena capacidad de obrar. Se excluyen el parentesco hasta segundo grado, el matrimonio, las relaciones de pareja de hecho o unión libre y los vínculos patrimoniales con quien otorga.",
+      "steps": [
+        "Comprueba cada vínculo. Hermanos, hijos, abuelos y cuñados quedan excluidos. Un primo puede participar si cumple las demás condiciones.",
+        "Los tres deben estar presentes con la persona otorgante, que firma todas las hojas. El modelo incluye la declaración de los testigos."
+      ],
+      "warn": "El representante no puede actuar a la vez como testigo. Ante notario o ante la persona encargada del Registro no hacen falta testigos."
+    },
+    {
+      "id": "dva-representante",
+      "area": "ayu",
+      "keys": "representantes incompatible aceptar designar DVA voluntades anticipadas instrucciones previas ordezkari",
+      "edition": 3,
+      "refs": [
+        [
+          "ayu6",
+          "Contenido y límites del DVA"
+        ],
+        [
+          "va-model",
+          "Nombramiento y aceptación"
+        ]
+      ],
+      "eu": {
+        "q": "Nor izenda daiteke ordezkari aurretiazko borondateetan?",
+        "a": "Agiria askatasunez egiten duen helduak heldu bat edo gehiago izenda ditzake bere lehentasunak interpretatzen laguntzeko, berak ezin dituenean adierazi.",
+        "steps": [
+          "Jaso onarpena. Lekukoak, notarioak eta Erregistroko arduradunak ezin dute ordezkari izan.",
+          "Baztertu jarraibideak aplikatuko dituzten profesionalak eta arreta finantzatzen duten erakundeetako langileak ere."
+        ],
+        "warn": "Egiaztatu egoera aurreikusita dagoela eta jarraibideak legearekin eta jardunbide kliniko egokiarekin bat datozela."
+      },
+      "q": "¿A quién se puede designar representante en el DVA?",
+      "a": "La persona adulta que otorga el documento libremente puede designar a una o varias personas adultas para ayudar al equipo a interpretar sus preferencias cuando no pueda expresarlas.",
+      "steps": [
+        "Documenta la aceptación. Separa esta función de la de testigo, notario y responsable del Registro.",
+        "Descarta también al personal que aplicará las instrucciones y al de las instituciones que financien su atención."
+      ],
+      "warn": "Revisa que la situación esté prevista y que las instrucciones respeten la ley y la buena práctica clínica."
+    },
+    {
+      "id": "dva-inscripcion",
+      "area": "ayu",
+      "keys": "alta DVA registro inscripción documentos papel notaría DNI electrónica certificados voluntades anticipadas inskripzioa",
+      "edition": 3,
+      "refs": [
+        [
+          "ayu6",
+          "Inscripción del DVA"
+        ],
+        [
+          "va-first",
+          "Primera inscripción"
+        ],
+        [
+          "va-online",
+          "Tramitación electrónica"
+        ]
+      ],
+      "eu": {
+        "q": "Zer aurkeztu behar da aurretiazko borondateak inskribatzeko?",
+        "a": "Erregistroko arduradunaren aurrean eginez gero, hark kudeatzen du inskripzioa. Lekukoen edo notarioaren aurrean eginez gero, aukeratu bidea eta prestatu eskaera eta agiria.",
+        "steps": [
+          "Bide elektronikoan erantsi eskaneatutako agiria eta parte hartu duten lekuko eta ordezkarien NANak. Egiaztatu identifikazio baldintzak egoitzan.",
+          "Paperean, gehitu gutun-azal itxi batean sinatutako jatorrizkoa eta parte-hartzaileen NAN kopiak. Notarioaren kasuan, kopia kautoa eta emailearen NANaren kopia."
+        ],
+        "warn": "Erabili onartutako erregistro bat edo posta ziurtatua. Euskal Erregistroa, Donostia kalea 1, 01010 Vitoria-Gasteiz. Ez erantsi agiririk IkusMed aplikazioan."
+      },
+      "q": "¿Qué hay que presentar para inscribir las voluntades anticipadas?",
+      "a": "Si se otorgan ante la persona encargada del Registro, esta gestiona la inscripción. Si se otorgaron ante testigos o notario, prepara la solicitud y el documento según el canal elegido.",
+      "steps": [
+        "Por vía electrónica, adjunta el DVA escaneado y los DNI de testigos y representantes que intervengan. Comprueba en la sede los requisitos de identificación.",
+        "En papel, acompaña la solicitud de un sobre cerrado con el original firmado y las copias de DNI de los participantes. Para el notarial, copia auténtica y copia del DNI del otorgante."
+      ],
+      "warn": "Usa un registro admitido o correo certificado al Registro Vasco, c/ Donostia-San Sebastián 1, 01010 Vitoria-Gasteiz. No adjuntes documentos en IkusMed."
+    },
+    {
+      "id": "dva-cambios",
+      "area": "ayu",
+      "keys": "DVA cambiar revocar anular sustituir modificar teléfono domicilio voluntades anticipadas ezeztatu aldatu ordezkatu",
+      "edition": 3,
+      "refs": [
+        [
+          "ayu6",
+          "Cambios del documento y datos de contacto"
+        ],
+        [
+          "va-edit",
+          "Contenido o revocación"
+        ],
+        [
+          "va-update",
+          "Datos personales"
+        ],
+        [
+          "va-online",
+          "Sede electrónica"
+        ]
+      ],
+      "eu": {
+        "q": "Nola aldatu, ordeztu edo ezeztatu aurretiazko borondateen agiria?",
+        "a": "Aldaketak gainerako jarraibideei eusten die. Ordezpenak agiri berria ezartzen du eta ezeztapenak aurrekoa ondoriorik gabe uzten du.",
+        "steps": [
+          "Borondatea aldatzeko, erabili agiria egiteko bideak eta prestatu lehen inskripzioko dokumentazioa. Paperean, erabili aldaketa edo ezeztapen inprimakia eta dagokion agiria.",
+          "Helbidea edo telefonoa soilik aldatzeko, aurkeztu datuen inprimakia eta emailearen NANaren kopia."
+        ],
+        "warn": "Egiaztatu egoitzako aukerak edo hartu hitzordua. Kontaktu aldaketak ez ditu osasun jarraibideak aldatzen."
+      },
+      "q": "¿Cómo se modifica, sustituye o revoca un DVA?",
+      "a": "Una modificación conserva las demás instrucciones. La sustitución reemplaza el documento y la revocación lo deja sin efecto.",
+      "steps": [
+        "Para cambiar la voluntad, usa las vías de otorgamiento y prepara la documentación de primera inscripción. En papel emplea el formulario de cambio o revocación y el documento que proceda.",
+        "Si solo cambia el domicilio o el teléfono, usa el impreso de datos con copia del DNI de quien otorgó el DVA."
+      ],
+      "warn": "Confirma la operación disponible en la sede o pide cita. Un cambio de contacto no modifica las instrucciones sanitarias."
+    },
+    {
+      "id": "dva-copia",
+      "area": "ayu",
+      "keys": "DVA copia consultar acceso representante voluntades anticipadas kontsulta kopia",
+      "edition": 3,
+      "refs": [
+        [
+          "ayu6",
+          "Consulta y copia"
+        ],
+        [
+          "va-copy",
+          "Formulario de copia"
+        ],
+        [
+          "va-citizen",
+          "Acceso identificado"
+        ],
+        [
+          "va-manual",
+          "Manual"
+        ],
+        [
+          "va-rnip",
+          "Registro nacional"
+        ],
+        [
+          "va-carpeta",
+          "Si se ha incorporado manualmente"
+        ]
+      ],
+      "eu": {
+        "q": "Nork eska dezake inskribatutako agiriaren kopia edo kontsulta?",
+        "a": "Emaileak eta haren ordezkariek kopia eska diezaiokete Euskal Erregistroari edo Interneten kontsultatu, identifikatu ondoren.",
+        "steps": [
+          "Kopia eskatzeko, bete inprimakia eta erantsi eskatzailearen NANaren fotokopia.",
+          "Lineako kontsultarako, sartu herritarren atarian eta identifikatu."
+        ],
+        "warn": "Ahaidetasunak berez ez du ordezkaritza egiaztatzen. Ez bidali dokumenturik informazio orokorreko postontzira."
+      },
+      "q": "¿Quién puede pedir copia o consultar su DVA inscrito?",
+      "a": "El otorgante y sus representantes pueden solicitar copia al Registro Vasco o consultar el documento en línea con identificación.",
+      "steps": [
+        "Para la copia, completa la solicitud específica y aporta fotocopia del DNI de quien la pide.",
+        "Para la consulta en línea, accede al portal ciudadano con la identificación que solicite."
+      ],
+      "warn": "El vínculo familiar por sí solo no acredita representación. No envíes documentos al correo de información general."
+    },
+    {
+      "id": "dva-prof",
+      "area": "ayu",
+      "keys": "profesional sanitario DVA RNIP historia clínica instrucciones previas acceso médico habilitación voluntades anticipadas profesionalak",
+      "edition": 3,
+      "refs": [
+        [
+          "ayu6",
+          "Apartado profesional"
+        ],
+        [
+          "va-prof",
+          "Acceso profesional"
+        ],
+        [
+          "va-med",
+          "Manual de consulta"
+        ],
+        [
+          "va-decreto",
+          "Habilitación"
+        ],
+        [
+          "va-habil",
+          "Solicitud de habilitación"
+        ]
+      ],
+      "eu": {
+        "q": "Noiz kontsultatu behar ditu arreta taldeak aurretiazko borondateak?",
+        "a": "Pertsonak erabaki edo nahia adierazi ezin duenean, profesional arduradunak aurretiazko jarraibideak egiaztatu behar ditu erabaki garrantzitsuak hartu aurretik. Identifikazioa eta konfidentzialtasuna behar dira.",
+        "steps": [
+          "Erabili Euskal Erregistroko sarbide profesionala. Agiria aurkitzen ez badu, zerbitzuak Estatuko erregistroan bilatzen du. Baloratu ezagutzen diren beste jarraibideak ere.",
+          "Egiaztatu aplikagarritasuna eta galdetu ordezkariari zalantzak argitzeko. Jaso historia klinikoan erabakia eta arrazoiak."
+        ],
+        "warn": "Agiriak formalizatzeko gaikuntza beste izapide bat da. Ikuskatzailea izateak berez ez du datu klinikoak ikusteko baimenik ematen."
+      },
+      "q": "¿Cuándo consulta el equipo asistencial las voluntades anticipadas?",
+      "a": "Cuando la persona no puede decidir o expresar su voluntad, el profesional responsable comprueba si existen instrucciones previas antes de tomar decisiones relevantes. El acceso asistencial exige identificación y confidencialidad.",
+      "steps": [
+        "Consulta el Registro Vasco desde el acceso profesional. Si no encuentra el documento, el servicio busca en el registro nacional. Valora también otras instrucciones conocidas.",
+        "Comprueba su aplicabilidad y consulta al representante si hay dudas de interpretación. Registra la decisión y sus motivos en la historia clínica."
+      ],
+      "warn": "La habilitación para formalizar documentos es otro trámite. Ser inspector no otorga por sí solo acceso a la información clínica."
+    },
+    {
+      "id": "ort-linf",
+      "area": "ort",
+      "keys": "EPL linfedema presoterapia manga guante media quemaduras queloides tejido plano prendas autoajustables linfedema",
+      "edition": 3,
+      "refs": [
+        [
+          "linf",
+          "Tabla y observaciones",
+          "#page=1"
+        ],
+        [
+          "linf",
+          "Condiciones y exclusiones",
+          "#page=2"
+        ],
+        [
+          "snd44",
+          "Actualización de la cartera"
+        ]
+      ],
+      "eu": {
+        "q": "Zer egiaztatu behar da linfedemarako presoterapia jantzietan?",
+        "a": "Bilatu EPL kodea eta aldaera. Euskadiko fitxak linfedemak, erredurak eta keloideak hartzen ditu. Produktuaren arabera Errehabilitazioak, Kirurgia Plastiko eta Konpontzaileak edo Kirurgia Baskularrak agintzen du.",
+        "steps": [
+          "Begiratu 2. orriko oharrak. 17ak Baskularra aipatzen du, 18ak Erredura Handien Unitatea edo Kirurgia Plastikoa eta 19ak Errehabilitazioaren txosten espezifikoa eskatzen du.",
+          "Neurrira eginez gero, egiaztatu aurretiko bisatua eta ehuna. Ehun laua agintzen denean fitxak % 15eko igoera aurreikusten du ehun zirkularrarekiko."
+        ],
+        "warn": "Ez aplikatu igoera aurrefabrikatutako jantziei. Egiaztatu epeak eta zutabeak PDFan, bereziki egokitzapen orokorrarekin bat ez badatoz."
+      },
+      "q": "¿Qué se comprueba en una prenda de presoterapia para linfedema?",
+      "a": "Identifica el código EPL y la variante. La hoja vasca aborda linfedemas, quemaduras y queloides y distingue la prescripción por Rehabilitación, Cirugía Plástica y Reparadora o Cirugía Vascular según el producto.",
+      "steps": [
+        "Cruza las notas de la fila con la página 2. La 17 remite a Vascular, la 18 a Grandes Quemados o Cirugía Plástica y la 19 exige informe específico de Rehabilitación.",
+        "En prendas a medida comprueba visado previo y tipo de tejido. La hoja prevé un incremento del 15 % sobre la referencia de tejido circular para el plano prescrito."
+      ],
+      "warn": "No apliques el incremento a una prenda prefabricada. Contrasta plazos y columnas del PDF, especialmente si hay diferencias con la adaptación general."
+    },
+    {
+      "id": "ort-miembros",
+      "area": "ort",
+      "keys": "miembro superior inferior prótesis brazos piernas amputación suplementos recambios actividad mioeléctrica gorputz adar protesiak",
+      "edition": 3,
+      "refs": [
+        [
+          "mi",
+          "Miembro inferior · observaciones",
+          "#page=9"
+        ],
+        [
+          "ms",
+          "Miembro superior · observaciones",
+          "#page=12"
+        ],
+        [
+          "snd44",
+          "Catálogo común"
+        ],
+        [
+          "ort1",
+          "Anexo VI",
+          "#anvi"
+        ]
+      ],
+      "eu": {
+        "q": "Nola aztertu goiko edo beheko gorputz-adarreko protesia?",
+        "a": "Euskadiko fitxen arabera, Errehabilitazioak agindu behar du. Zehaztu anputazio maila, jarduera hala badagokio, eta protesi osoa, gehigarria edo ordezkoa den.",
+        "steps": [
+          "Egiaztatu aurretiko bisatua neurrira egindakoetan. 13. oharrak gehigarriak onartzen ditu. 14.ak protokolo espezifikoa eskatzen du eta protesi osoan sartutako baliokidearen IMF kentzea.",
+          "Ez batu ordezkoak protesi osoari. Egiaztatu adinaren araberako epea eta justifikazio klinikoa duen preskripzio berria. Hazkundean aurrerapena azter daiteke."
+        ],
+        "warn": "Kirolerako osagaiak kanpo geratzen dira. Ez ondorioztatu zenbatekorik hainbat aukerak partekatzen duten gelaxkatik."
+      },
+      "q": "¿Cómo revisar una prótesis de miembro superior o inferior?",
+      "a": "Las hojas vascas reservan la prescripción a Rehabilitación. Identifica el nivel de amputación, la actividad cuando proceda y si se solicita una prótesis completa, suplemento o recambio.",
+      "steps": [
+        "Comprueba el visado antes de dispensar los productos a medida. La nota 13 admite suplementos. La 14 exige protocolo específico y descontar el IMF del equivalente incluido en la prótesis completa.",
+        "No sumes recambios a la prótesis completa. Comprueba el plazo por edad y la nueva prescripción con justificación clínica. En crecimiento puede valorarse un anticipo."
+      ],
+      "warn": "Las hojas excluyen elementos de uso deportivo. No deduzcas un importe de una celda compartida entre varias configuraciones."
+    }
+  ]
+}

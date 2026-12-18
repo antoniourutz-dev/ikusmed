@@ -1,0 +1,253 @@
+'use strict'
+const $=q=>document.querySelector(q), $$=q=>Array.from(document.querySelectorAll(q))
+const esc=s=>String(s??'').replace(/[<>"'&]/g,c=>({'<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;','&':'&amp;'}[c]))
+const storage={get(k,d){try{return JSON.parse(localStorage.getItem('ikusmed-'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('ikusmed-'+k,JSON.stringify(v))}catch{toast(tr('Solo se conservará en esta sesión.','Saio honetan bakarrik gordeko da.'))}}}
+let eu=storage.get('eu',false), saved=storage.get('saved',[]), flags=storage.get('flags',{}), recents=[], checked={}, src={}, cards=[], byId={}, products=[], stores=[], index=[], sources=[], page='home',term='',area='',kind='',active='',limit=20, filter='',ttimer
+const tr=(a,b)=>eu?b:a, txt=c=>eu?c.eu:c
+const areas={it:['Incapacidad temporal','Aldi baterako ezintasuna'],far:['Medicamentos y visados','Botikak eta bisatuak'],ort:['Ortoprótesis','Ortoprotesiak'],ayu:['Ayudas y prestaciones','Laguntzak eta prestazioak'],rei:['Autorizaciones y reintegros','Baimenak eta itzulketak'],seg:['Segunda opinión','Bigarren iritzia'],cen:['Centros sanitarios','Osasun-zentroak'],pro:['Productos sanitarios','Osasun-produktuak'],ges:['Gestión administrativa','Administrazio-kudeaketa']}
+const labels={dva:['Voluntades anticipadas','Aurretiazko borondateak'],services:['Servicios de Inspección','Ikuskaritza zerbitzuak'],live:["Datos oficiales","Datu ofizialak"],aid:['Comprobador de copago','Koordainketaren egiaztapena'],home:['Inicio','Hasiera'],saved:['Guardadas','Gordeak'],sources:['Fuentes oficiales','Iturri ofizialak'],tools:['Herramientas','Tresnak'],review:['Revisiones','Berrikuspenak'],all:['Todas las consultas','Kontsulta guztiak'],results:['Resultados','Emaitzak'],calc:['Calculadoras','Kalkulagailuak'],guide:['Consulta guiada','Kontsulta gidatua'],lists:['Listas de comprobación','Egiaztapen-zerrendak'],dir:['Directorio telefónico','Telefono direktorioa'],catalog:['Catálogos','Katalogoak'],help:['Ayuda y privacidad','Laguntza eta pribatutasuna'],info:['Sobre IkusMed','IkusMed-i buruz'],guia:['Guía','Gida'],tramite:['Trámite','Izapidea'],norma:['Normativa','Araudia']}
+const label=k=>tr(...(areas[k]||labels[k]||[k,k]))
+const toolsList={calc:['Plazos de IT, trámites y ortoprótesis','ABE, izapide eta ortoprotesien epeak'],lists:['Documentación por trámite','Izapide bakoitzeko agiriak'],guide:['Resuelve tu duda paso a paso','Argitu zalantzak urratsez urrats'],dir:['Oficinas y ortopedias conveniadas','Bulegoak eta itunpeko ortopediak'],catalog:['Visados, dietéticos y ortoprótesis','Bisatuak, dietetikoak eta ortoprotesiak']}
+const hot=['it-mutua','far-visado','ort-renovar','seg-supuestos','rei-urgencia']
+const offices=[
+ ['Donostia / San Sebastián','Donostialdea','Gros · Nafarroa 14, 8.ª · 20013','943 00 64 33','imdonostia'],
+ ['Errenteria','Donostialdea','Larzabal · Larzabal auzoa z/g · 20100','943 00 78 05','imerrenteria'],
+ ['Irun','Bidasoa','Gipuzkoa z/g · 20300','943 00 67 14','imirun'],
+ ['Tolosa','Tolosaldea','San Esteban auzoa z/g · 20400','943 02 40 00 / 943 02 40 02','imtolosa'],
+ ['Zumarraga','Goierri-Urola Garaia','Estazio auzoa z/g · 20700','943 03 52 25','imzumarraga'],
+ ['Eibar','Debabarrena','Toribio Etxeberria 29 · 20600','943 03 25 10','imeibar'],
+ ['Arrasate / Mondragón','Debagoiena','Nafarroa 12 · 20500','943 03 52 52','imarrasate'],
+ ['Donostia / San Sebastián','Delegación Territorial · Lurralde Ordezkaritza','Sancho el Sabio 35 · 20010','943 02 30 00','']
+]
+function toast(s){let e=$('.toast');if($('#modal').open)$('#modal').append(e);else document.body.append(e);e.textContent=s;e.classList.add('show');clearTimeout(ttimer);ttimer=setTimeout(()=>e.classList.remove('show'),2750)}
+const btn=(a,t,cl='',attrs='')=>`<button type="button" class="${cl}" data-a="${a}" ${attrs}>${t}</button>`
+const ib=(a,i,t,size=20,on=false)=>btn(a,icon(i,size,on),'ib'+(on?' on':''),'title="'+esc(t)+'" aria-label="'+esc(t)+'"')
+const badge=(i,size=22)=>`<span class="badge ${i}">${icon(i,size)}</span>`
+const info=(s,w=false)=>`<div class="notice ${w?'warn':''}">${icon('info',19)}<div>${s}</div></div>`
+const heading=(t,action='')=>`<div class="section"><h2>${t}</h2>${action}</div>`
+const link=(href,t,cl='')=>`<a href="${esc(href)}" class="${cl}" target="_blank" rel="noopener noreferrer">${t}</a>`
+const ext=(id,hash='')=>src[id].url.split('#')[0]+hash
+const shortSource=k=>({boe:'BOE',bopv:'BOPV',nom:'Nomenclátor',norm:tr('Normativa vasca','Euskal araudia'),'far-cima':'CIMA','far-bif':'BIFIMED','far-gv':tr('Visados de Euskadi','Euskadiko bisatuak'),cen4:'REGCESS',ort6:tr('Ortoprótesis SNS','OSNren ortoprotesiak'),dir:label('dir'),reg:label('cen'),ayu2:tr('Copago','Koordainketa'),cal:tr('Calendario oficial','Egutegi ofiziala')})[k]
+const portalBar=()=>'<div class="actions">'+['boe','bopv','norm','far-cima','far-bif','nom','cen4'].map(k=>sourceBtn(k,shortSource(k))).join('')+'</div>'
+const pastEdition=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Madrid'}).format(new Date())>'2026-12-31'
+const freshness=c=>pastEdition()&&['far','ort','pro','ayu'].includes(c.area)?info(tr('Edición de diciembre de 2026. Confirma los requisitos, importes y plazos en la edición actual antes de aplicar esta información.','2026ko abenduko edizioa. Erabili aurretik, egiaztatu indarreko baldintzak, zenbatekoak eta epeak.'),true):''
+const sourceBtn=(id,title='',hash='')=>link(ext(id,hash),icon('book',17)+esc(title||src[id].title),'mini')
+const input=(id,placeholder,value='',attrs='')=>`<label class="filter">${icon('search')}<input id="${id}" type="search" maxlength="220" autocomplete="off" spellcheck="false" aria-label="${esc(placeholder)}" placeholder="${esc(placeholder)}" value="${esc(value)}" ${attrs}></label>`
+function select(id,options,current='',title=''){return `<label class="select">${title?`<span>${title}</span>`:''}<select id="${id}" aria-label="${esc(title||options[0][1])}">${options.map(([k,t])=>`<option value="${esc(k)}" ${k===current?'selected':''}>${esc(t)}</option>`).join('')}</select></label>`}
+const areaSelect=()=>select('area',[['',tr('Todas las áreas','Arlo guztiak')],...Object.keys(areas).map(k=>[k,label(k)])],area)
+const nav=k=>btn('go:'+k,icon(k,19)+'<span>'+label(k)+'</span>'+(k==='saved'&&saved.length?'<b>'+saved.length+'</b>':k==='review'&&Object.keys(flags).length?'<b>'+Object.keys(flags).length+'</b>':''),'nav '+(page===k?'active':''),page===k?'aria-current="page"':'')
+function frame(){
+ document.documentElement.lang=eu?'eu':'es'
+ $('#side').innerHTML=`<div class="brand">${btn('go:home','<img src="marca.svg" alt="" width="34"><b>Ikus<span>Med</span></b>')}${ib('menu','x',tr('Cerrar','Itxi'))}</div>
+ <nav>${['home','services','catalog','dir','saved','sources','live'].map(nav).join('')}<h3>${tr('Áreas de consulta','Kontsulta-arloak')}</h3>${[...Object.keys(areas).slice(0,3),'dva',...Object.keys(areas).slice(3)].map(nav).join('')}
+ <div class="line"></div>${['tools','review'].map(nav).join('')}</nav>
+ <div class="pilot">${btn('go:help',icon('shield',21)+'<span>'+tr('Entorno piloto','Proba-ingurunea')+'<small>'+tr('Sin datos personales','Datu pertsonalik gabe')+'</small></span>')}</div>`
+ $('header').innerHTML=`<div class="bread">${ib('menu',innerWidth<960?'menu':'panel',tr('Mostrar u ocultar menú','Erakutsi edo ezkutatu menua'))}<b>${link(ext(eu?'insEU':'dir'),tr('Inspección médica','Ikuskaritza medikoa')+' ↗','headerlink')}</b><em>/</em><span>${label(page)}</span></div>
+ <div class="opts">${btn('go:dir',icon('tel',17)+tr('Directorio','Direktorioa'),'place')}<div class="switch">${['ES','EU'].map((l,i)=>btn('lang:'+l,l,eu===!!i?'selected':'','aria-pressed="'+(eu===!!i)+'"')).join('')}</div>${ib('go:help','help',label('help'),22)}</div>`
+}
+const protect=()=>btn('go:help',icon('shield',17)+tr('No introduzcas datos personales ni clínicos identificables.','Ez sartu datu pertsonalik edo identifikatzeko datu klinikorik.'),'protect')
+const searchBar=()=>`<form id="search">${icon('search',24)}<input type="search" id="query" aria-label="${tr('Buscar consulta','Bilatu kontsulta')}" value="${esc(term)}" autocomplete="off" maxlength="300" spellcheck="false" placeholder="${innerWidth<560?tr('Consulta…','Kontsulta…'):innerWidth<1130?tr('Pregunta, término o código…','Galdera, terminoa edo kodea…'):tr('Escribe una pregunta, un término o un código…','Idatzi galdera, terminoa edo kodea…')}"><button class="primary">${tr('Buscar','Bilatu')}</button></form>`
+const bookmark=id=>ib('save:'+id,'saved',saved.includes(id)?tr('Quitar de guardadas','Kendu gordetakoetatik'):tr('Guardar ficha','Gorde fitxa'),20,saved.includes(id))
+const row=(c,answer=false)=>`<div class="row">${btn('open:'+c.id,badge(c.area)+'<span class="rowtxt"><strong>'+esc(txt(c).q)+'</strong><span>'+label(c.area)+'</span>'+(answer?'<small>'+esc(txt(c).a)+'</small>':'')+'</span>','rowbtn')}${bookmark(c.id)}</div>`
+const rows=(list,answer=false)=>'<div class="box list">'+list.map(c=>row(c,answer)).join('')+'</div>'
+const noResult=()=>`<div class="box empty">${badge('search',26)}<h2>${tr('No consta en las fichas disponibles','Ez dago fitxetan jasota')}</h2><p>${tr('Prueba con otros términos o comprueba la fuente oficial. Si persiste la duda, consulta con la unidad competente.','Saiatu beste hitz batzuekin edo begiratu iturri ofiziala. Zalantzak jarraitzen badu, galdetu dagokion unitateari.')}</p><div class="actions">${['guide','sources','dir'].map(k=>btn('go:'+k,label(k),'mini')).join('')}</div></div>`
+const block=()=>info(tr('Retira identificadores, fechas personales y datos de contacto. Formula la consulta con los datos generales del trámite.','Kendu identifikatzaileak, data pertsonalak eta harremanetarako datuak. Erabili izapidearen datu orokorrak.'),true)
+function toolsPanel(){return '<div class="toolstack">'+Object.entries(toolsList).map(([k,v])=>btn('go:'+k,badge(k,25)+'<span><strong>'+label(k)+'</strong><small>'+tr(...v)+'</small></span>','toolcard box')).join('')+'</div>'}
+function home(){
+ return `<section class="hero"><h1>${tr('¿Qué necesitas consultar?','Zer kontsultatu nahi duzu?')}</h1>
+ <p>${tr('Busca en la normativa, las fichas y los procedimientos de inspección.','Bilatu ikuskaritzako arau, fitxa eta prozeduretan.')}</p>
+ ${searchBar()}${protect()}</section>
+ ${strip()}${quickPaths()}<div id="instant"></div><div class="cols" id="homebody"><section>${heading(tr('Consultas frecuentes','Ohiko kontsultak'),btn('go:all',tr('Ver todas','Ikusi guztiak'),'textbtn'))}${rows(hot.map(k=>byId[k]))}
+ ${recents.length?heading(tr('Vistas en esta sesión','Saio honetan ikusitakoak'),btn('clear',tr('Limpiar','Garbitu'),'textbtn'))+rows(recents.slice(0,4).map(k=>byId[k])):''}</section>
+ <section>${heading(label('tools'))}${toolsPanel()}</section></div>`
+}
+const more=(n)=>n>limit?btn('more',tr('Mostrar más','Erakutsi gehiago')+' ('+(n-limit)+')','mini more'):''
+function sourceItem(s,section='',hash=''){
+ return link(ext(s.id,hash),`<span class="kind ${s.kind}">${label(s.kind)}</span><span><b>${esc(s.title)}</b><small>${esc(s.org)}${section?' · '+esc(section):''}</small></span>`,'source')
+}
+function library(){
+ const keys=norm(filter).split(' ').filter(Boolean),list=sources.filter(s=>(!kind||s.kind===kind)&&(!area||s.areas.includes(area))&&keys.every(w=>s.search.includes(w)))
+ return sensitive(filter)?block():heading(list.length+' '+tr(list.length===1?'fuente':'fuentes','iturri'))+(list.length?`<div class="box">${list.slice(0,limit).map(s=>sourceItem(s)).join('')}</div>`+more(list.length):noResult())
+}
+function catalogHits(q,a=''){
+ const words=terms(q).filter(w=>w.length>2&&!['necesita','medicamento','visado','codigo','financiado','principio','activo','producto','receta','precio','dieta','importe','sanitario','aportacion','aportazio','busco','maximo','para','vida','media','ortoprotesis','cuesta','cumple'].includes(w))
+ const token=norm(q).replaceAll(' ','')
+ let ix=[],px=[],town=[]
+ if(words.length||token.length>3){
+ const significant=words.filter(w=>w.length>=5||/^\d{3}/.test(w))
+ if(!a||['far','pro'].includes(a))ix=index.filter(v=>(!a||v.source.startsWith(a))&&(words.length&&words.every(w=>v.search.includes(w))||significant.some(w=>v.search.split(' ').includes(w)&&!['agua','envase','sabor','leche','natural','polvo','bolsa'].includes(w))))
+ if(!a||a==='ort')px=products.filter(v=>ortMatch(v,norm(q).replace(/^codigo (antiguo )?/,''),words))
+ if(!a||['ges','ort'].includes(a))town=offices.filter(o=>words.some(w=>norm(o[0]+' '+o[1]).split(' ').includes(w)&&!['san','delegacion','territorial'].includes(w)))
+ }
+ return {ix,px,town}
+}
+function ixLink(x){return indexedRow(x)}
+function direct(c){
+ let [k,part,hash]=c.refs[0]
+ return freshness(c)+'<section class="direct box">'+statusTag(c)+
+ '<div class="section"><span>'+badge(c.area,18)+esc(label(c.area))+'</span>'+bookmark(c.id)+'</div>'+
+ btn('open:'+c.id,esc(txt(c).q),'question')+'<p>'+esc(txt(c).a)+'</p>'+
+ '<p class="meta">'+esc(txt(c).warn)+'</p><div class="actions">'+btn('open:'+c.id,tr('Ver pasos y avisos','Ikusi urratsak eta oharrak'),'primary')+sourceBtn(k,src[k].org+' · '+part,hash)+'</div></section>'
+}
+function results(){
+ if(publicTel(term))return phoneResults(term)
+ if(sensitive(term))return block()
+ if(!flow&&term.trim()){flow=classify(term);if(flow?.topic!=='privacy'&&(isPhoneQuery(term)||vaQuery(term)))flow=null}
+ if(flow)return flowView()
+ if(outside(term))return noResult()
+ if(missingYear(term))return info(tr('No consta una convocatoria para ese año en esta base. Solo se ha incorporado la de 2026, ya cerrada. Revisa las publicaciones de Salud antes de aplicar sus condiciones.','Ez dago urte horretako deialdirik bilduma honetan. 2026koa bakarrik dago eta itxita dago. Begiratu Osasunaren argitalpenak baldintzak aplikatu aurretik.'),true)+sourceBtn('norm')+cardsBar(['ayu-adherencia'])
+ const list=rank(cards.filter(c=>!area||c.area===area),term),{ix,px,town}=catalogHits(term,area)
+ const docs=term&&terms(term).length?sources.filter(s=>(!area||s.areas.includes(area))&&terms(term).every(w=>s.search.includes(w))).slice(0,5):[]
+ let h=lawLinks(term)+((!area||area==='far')?drugLinks(term)+relatedActive(term):'')
+ const dial=isPhoneQuery(term)&&matchContacts(term).length
+ if(dial)h=phoneResults(term)+h
+ if(vaQuery(term))h+='<div class="actions extras">'+jump('dva','file')+sourceBtn('va-cita',tr('Pedir cita previa','Hartu hitzordua'))+sourceBtn('va-model',tr('Modelo DVA','Agiri eredua'))+'</div>'
+ if(/ortoprotes|catalogo ort|linfedema|presoterapia|protesis.*miembro|ortoprotesien/.test(norm(term))&&!dial)h+='<div class="actions extras">'+toOrth()+quickCard('ort-ec')+'</div>'
+ if(!dial&&/ortopedia|conveniad|itunpeko|establecimiento/.test(norm(term))){
+ const m=stores.filter(x=>terms(term).some(t=>t.length>=4&&norm(x.town).split(' ').includes(t)))
+ if(m.length)h+=heading(tr('Ortopedias conveniadas','Itunpeko ortopediak')+' · '+m.length,btn('storetown:'+m[0].town,tr('Ver directorio','Ikusi direktorioa'),'textbtn'))+m.slice(0,3).map(storeRow).join('')
+ }else if(!dial&&town.length)h+=heading(label('dir'))+town.map(office).join('')
+ if((!h||vaQuery(term)&&!dial)&&list.length&&term.trim()&&(specific(norm(term))===list[0].id||norm(term)===norm(txt(list[0]).q)||(!specific(norm(term))&&terms(term).length>=2&&list[0].search[0].filter(w=>terms(term).includes(w)).length>=Math.max(2,Math.ceil(terms(term).length*.65))))){
+ h+=direct(list.shift())
+ }
+ if(px.length)h+=heading(tr('Catálogo ortoprotésico · Euskadi y SNS','Ortoprotesien katalogoa · Euskadi eta OSN'),btn('showpx',tr('Abrir catálogo','Ireki katalogoa'),'textbtn'))+'<div class="box">'+px.slice(0,3).map(prodrow).join('')+'</div>'
+ if(ix.length)h+=heading(tr('Listados de Euskadi','Euskadiko zerrendak')+' · '+ix.length,btn('showix',tr('Ver catálogo','Ikusi katalogoa'),'textbtn'))+'<div class="box">'+ix.slice(0,4).map(ixLink).join('')+'</div>'+info(tr('Una coincidencia en el índice no acredita la financiación. Comprueba presentación, indicación y edición en la fuente.','Aurkibidean agertzeak ez du finantzaketa egiaztatzen. Egiaztatu aurkezpena, indikazioa eta edizioa iturrian.'))
+ if(list.length)h+=heading(list.length+' '+(h?tr(list.length===1?'ficha relacionada':'fichas relacionadas','fitxa lotuta'):tr(list.length===1?'ficha':'fichas','fitxa')),btn('go:guide',icon('guide',17)+label('guide'),'textbtn'))+rows(list.slice(0,limit))+more(list.length)
+ if(docs.length)h+=heading(label('sources'))+'<div class="box">'+docs.map(s=>sourceItem(s)).join('')+'</div>'
+ if(!h&&(/visado|medicamento|farmac|bisatu|botika/.test(norm(term))||/^\d{6}$/.test(term.trim())))return noResult()+'<div class="actions extras">'+sourceBtn('far-cima','CIMA')+sourceBtn('far-bif','BIFIMED')+sourceBtn('far-gv')+'</div>'
+ return h||noResult()
+}
+function pageIntro(){
+ if(page==='home')return home()
+ let top='<div class="title"><h1>'+label(page)+'</h1>'+(areas[page]?btn('start:'+page,icon('guide',18)+label('guide'),'mini'):'')+'</div>'
+ if(page==='services')return top+servicePage()
+ if(page==='dva')return top+vaPage()
+ if(page==='saved')return top+(saved.length?rows(saved.map(k=>byId[k])):`<div class="box empty">${badge('saved')}<h2>${tr('Ten tus fichas a mano','Izan fitxak eskura')}</h2><p>${tr('Usa el marcador de una ficha para guardarla en este navegador.','Erabili fitxaren laster-marka nabigatzaile honetan gordetzeko.')}</p>${btn('go:all',label('all'),'primary')}</div>`)
+ if(page==='sources')return top+portalBar()+info(tr('Selección de fuentes públicas consultadas el 17 y 18/12/2026. Abre la versión oficial antes de aplicar un criterio. Los listados mensuales pueden cambiar.','2026/12/17an eta 18an kontsultatutako iturri publikoen hautaketa. Ireki bertsio ofiziala irizpidea aplikatu aurretik. Hilabeteko zerrendak alda daitezke.'))+'<div class="controls">'+input('filter',tr('Buscar por título, norma o entidad','Bilatu izenburua, araua edo erakundea'),filter)+areaSelect()+select('kind',[['',tr('Todos los tipos','Mota guztiak')],...['norma','tramite','guia'].map(k=>[k,label(k)])],kind)+'</div><div id="out">'+library()+'</div>'
+ if(areas[page]||['all','results'].includes(page)){
+ let extras={it:['calc','it6','mt'],far:['live','catalog','far-cima','far-bif','far-gv','nom'],pro:['pro-index','pro-an1','pro-an2'],ort:['ort-index','dir','ort5'],ayu:['dva','aid','ayu2'],cen:['cen3','cen4','reg'],seg:['seg1','seg2'],rei:['rei2','rei3','rei4'],ges:['dir','calc','sapu']}[page]
+ return top+'<div class="controls">'+searchBar()+(areas[page]?'':areaSelect())+'</div>'+protect()+(extras?'<div class="actions extras">'+extras.map(k=>k==='ort-index'?toOrth():['pro-index','catalog'].includes(k)?btn('cat:'+(k==='catalog'?'far':'pro'),label('catalog'),'mini'):src[k]?sourceBtn(k,({'far-cima':'CIMA','far-bif':'BIFIMED',cen3:tr('Tramitación','Izapideak'),cen4:'REGCESS',seg1:tr('Decreto 149/2007','149/2007 Dekretua')})[k]):btn('go:'+k,icon(k,17)+(k==='aid'?tr('Comprobar ayuda','Egiaztatu laguntza'):label(k)),'mini')).join('')+'</div>':'')+(page==='ort'?shelf():'')+'<div id="out">'+results()+'</div>'
+ }
+ return top+contextBar()+toolView()
+}
+function render(){
+ frame()
+ $('#main').innerHTML=pageIntro()+`<footer><span>${icon('calendar',16)}${tr('Consulta de fuentes · 17–18 dic 2026','Iturrien kontsulta · 2026 abe 17–18')}</span>${btn('go:help',tr('Piloto pendiente de validación profesional','Proba profesionalek balioztatu gabe'),'textbtn')}</footer>`
+}
+function go(next,options={}){
+ closeDialog();document.body.classList.remove('menu')
+ if(!options.keep){flow=null;currentCase='';calcMemo={};confirmList=''}
+ page=next;area=areas[next]?next:options.area||'';term=options.term||'';filter=options.filter||'';kind='';limit=20
+ resetTool(options);kind=options.kind||'';productFamily=options.family||'';limit=options.limit||20;restoreCatalog(options)
+ const h='#'+page+(options.tab?'/'+options.tab:'')+(page==='catalog'&&(options.entry||kind)?'/'+(options.entry||kind):'')+(page==='calc'&&options.product?'/'+options.product.replace(' ',''):'')
+ if(location.hash!==h)history.pushState(null,'',h)
+ render();scrollTo(0,0)
+}
+function route(){
+ const [k,v,code]=location.hash.slice(1).split('/')
+ if(k==='f'&&Object.hasOwn(byId,v)){if(!$('#side').children.length)render();openCard(v,false);return}
+ let next=Object.hasOwn(areas,k)||['home','services','dva','saved','sources','tools','review','all','results','calc','guide','lists','dir','catalog','help','aid','live'].includes(k)?k:'home'
+ closeDialog();flow=null;currentCase='';confirmList='';calcMemo={};page=next;area=areas[next]?next:'';term='';filter='';kind='';limit=20;resetTool({tab:v,product:next==='calc'&&v==='ort'&&products.find(p=>p.codePart===norm(code))?.code});restoreCatalog({entry:next==='catalog'?code:''});render()
+}
+function closeDialog(){if($('#modal .toast'))document.body.append($('.toast'));if($('#modal').open)$('#modal').close();active=''}
+function closeCard(){closeDialog();if(location.hash.startsWith('#f/'))history.replaceState(null,'','#'+page);if(page==='home'&&!term)$('#homebody').outerHTML=home().split('<div id="instant"></div>')[1]}
+function openCard(id,push=true){
+ if(!byId[id])return
+ if(push){if(location.hash.startsWith('#f/'))history.replaceState(null,'','#f/'+id);else history.pushState(null,'','#f/'+id)}
+ active=id;recents=[id,...recents.filter(k=>k!==id)].slice(0,6)
+ const c=byId[id],v=txt(c),b=$('#modal'),a=c.area
+ const related=cards.filter(k=>k.area===a&&k.id!==id).sort((a,b)=>common(b,c)-common(a,c)).slice(0,3)
+ if($('#modal .toast'))document.body.append($('.toast'));b.innerHTML=`<div class="dialogbar"><span>${badge(a,18)}${label(a)}</span><div class="actions">${bookmark(id)}${ib('close','x',tr('Cerrar','Itxi'),23)}</div></div>
+ <article>${statusTag(c)}${freshness(c)}<h1 id="cardTitle">${esc(v.q)}</h1><p class="answer">${esc(v.a)}</p>
+ <h2>${tr('Qué hacer','Zer egin')}</h2><ol>${v.steps.map(s=>'<li>'+esc(s)+'</li>').join('')}</ol>
+ ${info(esc(v.warn),true)}
+ <details open><summary>${tr('Fundamento y fuentes','Oinarria eta iturriak')} · ${c.refs.length}</summary>
+ <div class="box">${c.refs.map(([i,part,h])=>sourceItem(src[i],part,h)).join('')}</div></details>
+ ${governance(c)}${remoteFor(c)}<p class="meta">${tr('Fuentes consultadas el '+reviewed(c)+'. Verifica la vigencia antes de actuar. Pendiente de validación por Inspección.','Iturrien kontsulta · '+reviewed(c)+'. Egiaztatu indarraldia jardun aurretik. Ikuskaritzak balioztatu gabe.')}</p>
+ <div class="actions noprint">${workflowActions(c)}${a==='far'?btn('go:live',label('live'),'mini'):''}${['far','pro','ort'].includes(a)?btn('cat:'+a,icon('book',17)+label('catalog'),'mini'):''}${isVA(c)?jump('dva','file'):a==='ayu'&&id!=='ayu-tarjeta'?btn('go:aid',tr('Comprobar copago','Egiaztatu koordainketa'),'mini'):''}${id==='ges-dir'?btn('go:dir',label('dir'),'mini'):''}
+ ${btn('copy',icon('copy',17)+tr('Copiar','Kopiatu'),'mini')}${btn('print',icon('print',17)+tr('Imprimir','Inprimatu'),'mini')}</div>
+ <div class="noprint">${btn('flag',icon('flag',17)+(flags[id]?tr('Marcada para revisar','Berrikusteko markatua'):tr('Señalar error o información incompleta','Adierazi akatsa edo hutsunea')),'textbtn report')}<div id="reasons"></div>
+ ${heading(tr('Consultas relacionadas','Lotutako kontsultak'))}${related.map(k=>btn('open:'+k.id,esc(txt(k).q),'related')).join('')}</div></article>`
+ b.setAttribute('aria-labelledby','cardTitle')
+ if(!b.open)b.showModal();b.scrollTop=0;b.querySelector('[data-a="close"]').focus({preventScroll:true})
+}
+function common(a,b){return a.search[0].filter(w=>b.search[0].includes(w)).length*3+a.search[1].filter(w=>b.search[1].includes(w)).length}
+function copyText(s){
+ const done=()=>toast(tr('Copiado con las referencias','Erreferentziekin kopiatuta'))
+ function fallback(){const a=document.createElement('textarea');a.value=s;($('#modal').open?$('#modal article'):$('#main')).prepend(a);a.select();if(document.execCommand('copy')){a.remove();done()}else toast(tr('Selecciona el texto y copia manualmente.','Hautatu eta kopiatu testua eskuz.'))}
+ if(navigator.clipboard)navigator.clipboard.writeText(s).then(done,fallback);else fallback()
+}
+function cardText(c){let v=txt(c);return [v.q,stateText(c),...govRows(c).map(p=>p.join(" · ")),v.a,...v.steps.map((s,i)=>i+1+'. '+s),v.warn,...c.refs.map(([k,t,h])=>src[k].title+' · '+t+' '+ext(k,h)),tr('IkusMed · Piloto sin validar','IkusMed · Balioztatu gabeko proba')+' · '+reviewed(c)].join('\n\n')}
+const reasons=[['Revisar la respuesta','Berrikusi erantzuna'],['Fuente desactualizada','Iturri zaharkitua'],['Falta información','Informazioa falta da'],['Revisar traducción','Berrikusi itzulpena']]
+function dispatch(a,b){
+ if(['path','choose','edit','resumecase','casecalc','caselist','resumecheck','newcheck','watch','article','batch','affected','drug','byactive','selectactive','packs'].includes(a))return flowAction(a,b)
+ switch(a){
+ case 'ix':case 'life':case 'shelf':return catalogAction(a,b)
+ case 'telcopy':return copyText(b)
+ case 'contact':return go('dir',{filter:b})
+ case 'go':return b==='catalog'?go('catalog',{tab:'ort'}):go(b)
+ case 'menu':return document.body.classList.toggle(innerWidth<960?'menu':'collapse')
+ case 'lang':eu=b==='EU';storage.set('eu',eu);render();if(active)openCard(active,false);if(page==='home'&&term)refresh();break
+ case 'open':return openCard(b)
+ case 'close':return closeCard()
+ case 'save':saved=saved.includes(b)?saved.filter(k=>k!==b):[b,...saved];storage.set('saved',saved);frame();if(page==='saved')render();$$('[data-a="save:'+b+'"]').forEach(el=>el.outerHTML=bookmark(b));toast(saved.includes(b)?tr('Ficha guardada','Fitxa gordeta'):tr('Quitada de guardadas','Gordetakoetatik kendua'));break
+ case 'clear':recents=[];render();break
+ case 'copy':return copyText(cardText(byId[active]))
+ case 'print':return window.print()
+ case 'flag':$('#reasons').innerHTML=info(tr('Crea una tarea en Revisiones de este navegador. No se envía a terceros.','Sortu zeregin bat nabigatzaile honetako Berrikuspenak atalean. Ez da inora bidaltzen.'))+'<div class="actions">'+reasons.map((r,i)=>btn('reason:'+i,tr(...r),'mini')).join('')+'</div>';break
+ case 'reason':flags[active]={reason:+b,date:new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Madrid'}).format(new Date())};storage.set('flags',flags);frame();$('#reasons').innerHTML=info(tr('Tarea creada en Revisiones.','Zeregina sortu da Berrikuspenetan.'));if(page==='review')render();break
+ case 'more':limit+=40;refresh();break
+ case 'storetown':return go('dir',{tab:'stores',filter:b})
+ case 'showix':case 'showpx':{
+ const hits=catalogHits(term,area)
+ const key=a==='showpx'?'ort':hits.ix[0]?.source==='pro-list'?'pro':'far'
+ const code=hits.px.find(p=>norm(term).replaceAll(' ','').includes(p.codePart))
+ return go('catalog',{tab:key,filter:key==='ort'&&code?code.code:term})
+ }
+ default:toolAction(a,b)
+ }
+}
+function refresh(){
+ if(page==='home'){
+ $('#homebody').hidden=!!term.trim()
+ $('#instant').innerHTML=term.trim()?results():''
+ }else if(page==='sources')$('#out').innerHTML=library()
+ else if(['results','all'].includes(page)||areas[page])$('#out').innerHTML=results()
+ else updateTool()
+}
+document.addEventListener('submit',e=>{e.preventDefault();if(e.target.matches('.cnform')){loadCN();return}if(e.target.id==='search'){term=$('#query').value.trim();if(sensitive(term)&&!publicTel(term)){term='';$('#query').value='';if(page==='home'){$('#instant').innerHTML=block();$('#homebody').hidden=true}else $('#out').innerHTML=block();return}if(page==='home')go(term?'results':'all',{term,keep:true});else refresh()}})
+document.addEventListener('click',e=>{let el=e.target.closest('[data-a]');if(el){let [a,b]=el.dataset.a.split(':');dispatch(a,b)}else if(e.target===$('#veil'))document.body.classList.remove('menu');else if(e.target===$('#modal')){let r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeCard()}})
+document.addEventListener('input',e=>{let {id,value}=e.target;if(id==='cn'){if($('#medresult'))$('#medresult').replaceChildren();cn='';return}
+ if(e.target.dataset.num){if($('#verified')){numbers.verified=false;$('#verified').checked=false}numbers[id]=value;updateTool();return}
+ if(['query','filter'].includes(id)){flow=null;currentCase='';limit=20;if(id==='query')term=value;else filter=value;refresh()}})
+document.addEventListener('change',e=>{const el=e.target;if(el.id==='substance'){serial++;$('#byactive').replaceChildren();return}if(el.id==='visaFilter'||el.id==='nutri'){if(el.id==='visaFilter')visibility=el.value;else nutriGroup=el.value;limit=20;refresh();return}if(el.id==='family'||el.id==='territory'){if(el.id==='family')productFamily=el.value;else kind=el.value;limit=20;refresh();return}if(el.id==='area'||el.id==='kind'){flow=null;currentCase='';if(el.id==='area')area=el.value;else kind=el.value;limit=20;refresh()}else toolChange(el)})
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.body.classList.remove('menu');if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'&&!active){e.preventDefault();if(!$('#query'))go('home');$('#query').focus()}})
+$('#modal').addEventListener('cancel',e=>{e.preventDefault();closeCard()})
+window.addEventListener('popstate',route)
+async function init(){
+ try{
+ const files=await Promise.all(['it','far','ort','ayu','cen','ges','viajes','presentaciones'].map(k=>fetch('data/'+k+'.json').then(r=>r.json())))
+ meds=files.pop();let group=new Map()
+ for(let f of files){for(let s of f.sources){
+ src[s.id]=s
+ if(!group.has(s.url))group.set(s.url,{...s,areas:[],search:''})
+ const u=group.get(s.url);u.search+=' '+norm(s.title+' '+s.org+' '+s.url)
+ if(s.id==='rei6')u.title=s.title
+ }
+ if(f.stores)stores=f.stores
+ if(f.products)products=f.products.map(idxProduct)
+ if(f.index)index=f.index.map(v=>({...v,search:norm([v.term,v.atc,v.pack,v.company,...(v.brands||[])].join(' '))}))
+ }
+ sources=[...group.values()]
+ cards=files.flatMap(f=>f.cards).map(c=>{byId[c.id]=c;for(let [k] of c.refs)group.get(src[k].url).areas.push(c.area);return prepare(c,src)})
+ for(let k of ['adapt','adaptEU','adaptAlt','storesAll','storesA','storesB','baremo'])group.get(src[k].url).areas.push('ort')
+ group.get(src.pf.url).areas.push('far')
+ for(let k of ['insEU','ley40','ley16'])group.get(src[k].url).areas.push(...Object.keys(areas))
+ group.get(src.nom.url).areas.push('far','pro')
+ for(let k of ['norm','bopv','boe'])group.get(src[k].url).areas.push(...Object.keys(areas))
+ group.get(src['far-list'].url).areas.push('far','pro');group.get(src['pro-list'].url).areas.push('pro')
+ saved=saved.filter(k=>byId[k]);for(let k in flags)if(!byId[k])delete flags[k]
+ route()
+ }catch(e){console.error(e);$('#main').innerHTML='<div class="box empty">No se pudo abrir la documentación. Comprueba la conexión y recarga la página.</div>'}
+}
+window.addEventListener('DOMContentLoaded',init)

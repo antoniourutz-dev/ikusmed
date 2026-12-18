@@ -1,0 +1,87 @@
+const vm=require('node:vm')
+const fs=require('node:fs')
+const assert=require('node:assert/strict')
+const surface={append(){},addEventListener(){},classList:{remove(){}},children:[]}
+const dom={documentElement:{},body:surface,querySelector(){return surface},querySelectorAll(){return []},addEventListener(){}}
+const env=vm.createContext({document:dom,window:surface,innerWidth:1350,location:{hash:''},scrollTo(){},console,assert,history:{pushState(a,b,h){env.location.hash=h},replaceState(a,b,h){env.location.hash=h}},fetch:async file=>({json:()=>JSON.parse(fs.readFileSync('web/'+file))})})
+for(const [,f] of fs.readFileSync('web/index.html','utf8').matchAll(/<script defer src="([^"?]+)/g))vm.runInContext(fs.readFileSync('web/'+f,'utf8'),env,{filename:f})
+vm.runInContext(`(async()=>{
+await init()
+assert.equal(products.length,840)
+assert.equal(products.filter(v=>v.source==='ort1').length,833)
+assert.equal(products.filter(v=>v.local.length).length,815)
+assert.equal(stores.length,69)
+assert.equal(contacts.length,24)
+assert.equal(matchContacts("teléfono de ortoprótesis en Gipuzkoa")[0].nums.length,3)
+assert.equal(matchContacts("943 02 30 06")[0].type,'va')
+assert.equal(matchContacts("reintegros en Álava")[0].type,'refund')
+assert.equal(matchContacts("Rentería")[0].town,'Errenteria')
+assert.equal(publicTel('943023006'),true)
+assert.equal(publicTel('600000000'),false)
+const localCounts={adapt:0,ms:0,mi:0,linf:0}
+for(const v of products){
+ for(const r of v.local){
+  assert(src[r.doc])
+  localCounts[r.doc]++
+  assert(r.pages.length&&r.pages.every(p=>Number.isInteger(p)&&p>0&&p<pdfGroups[r.doc][2]))
+  if(r.amounts?.length){assert(r.amounts.every(Number.isFinite));assert(Math.abs(r.amounts[0]-r.amounts[1]-r.amounts[2])<.01)}
+ }
+ if(v.source==='ort1'&&v.max!=null&&v.code!=='PSG 920I')assert(Math.abs(v.max/1.1-v.net)<.025,v.code)
+}
+assert.deepEqual(localCounts,{adapt:442,ms:169,mi:213,linf:18})
+assert.equal(index.filter(x=>x.pack&&x.company&&x.cn&&x.group).length,1097)
+for(const v of products){
+ for(const r of variants(v)){
+  if(r.doc==='mi'||r.doc==='ms'){
+   assert(r.old&&r.pages.length)
+   assert(r.sp||r.check||r.amounts.length===3)
+   if(r.amounts.length)assert(Math.abs(r.amounts[0]-r.amounts[1]-r.amounts[2])<0.01)
+  }
+ }
+}
+assert.deepEqual(Array.from(variants(products.find(x=>x.code==='PIT 000A')),x=>[x.old,x.level,x.amounts[2]]),[['605',1,4187.72],['606',2,5243.95],['607',3,7105.85]])
+assert(variants(products.find(x=>x.code==='PSA 020A')).some(r=>r.check&&!r.amounts.length))
+for(const lang of [false,true]){
+ eu=lang
+ for(const h of ['home','services','dir','dir/stores','dva','ort','catalog/ort','catalog/far','live','calc/ort/SRM040A','sources','ayu','tools','guide']){
+  location.hash='#'+h
+  route()
+  const html=pageIntro()
+  assert(!html.includes('undefined')&&!html.includes('NaN'),h)
+  if(h==='calc/ort/SRM040A')assert(html.includes('pdf#page=21')&&html.includes('258,15'))
+  if(h==='dva')assert(html.includes('943 02 30 06')&&html.includes('Solicitud-copia-DVA.pdf'))
+ }
+ for(const name of ['adapt','mi','ms','linf']){
+  catalogAction('shelf',name)
+  assert.equal(kind,name)
+  assert(!shelf().includes('href='))
+  assert(!catalog().split('<details class="original">')[0].includes('href=\"https://www.euskadi.eus/contenidos/informacion/dac_inspeccion_medica/'))
+ }
+ for(const x of index){
+  assert(!ixLink(x).includes('href='))
+  const details=itemDetails(x)
+  assert(!details.includes('undefined'))
+ }
+ for(const pattern of ['OZEMPIC','A10BJ06','503425']){
+  go('catalog',{tab:pattern==='503425'?'pro':'far',filter:pattern})
+  assert(indexedCatalog().includes(pattern==='503425'?pattern:'SEMAGLUTIDA'))
+ }
+ go('catalog',{tab:'ort',filter:'709'})
+ assert(ortCatalog().includes('SRM 040A'))
+ toolAction('product','SRM 040A')
+ assert.equal(location.hash,'#catalog/ort/SRM040A')
+ assert(catalogEntry().includes('258,15'))
+ toolAction('backcatalog')
+ assert.equal(filter,'709')
+ for(const v of products){
+  const html=productDetail(v,dateVal('2026-01-30'))
+  assert(html.includes(v.code)&&!html.includes('undefined')&&!html.includes('NaN'),v.code)
+ }
+}
+eu=false
+for(const [term,match] of [['SRM040A','SRM 040A'],['teléfono de ortoprótesis','943 02 30 20'],['teléfono voluntades anticipadas','943 02 30 06'],['943023028','943 02 30 29'],['¿Puede mi hermano ser testigo del DVA?', 'dva-testigos'],['revocar el DVA','dva-cambios'],['EPL 040B','EPL 040B'],['linfedema','ort-linf']]){
+ go('results',{term})
+ assert(results().includes(match),term)
+}
+console.log("Directorio, fichas, rutas ES/EU, cruces, cifras y páginas verificadas",localCounts)
+})()`,env).catch(e=>{console.error(e);process.exitCode=1})

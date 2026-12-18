@@ -1,0 +1,109 @@
+it-mutua|La mutua propone el alta en una baja por contingencia común y el médico de atención primaria no está de acuerdo. ¿Quién decide y en qué plazo?
+it-silencio|¿Y si la mutua no recibe respuesta a la propuesta de alta?
+it-alta|¿Quién da el alta a los 200 días?
+it-prorroga|¿Qué hacemos si cumple un año de baja y sigue sin alta?
+it-prorroga|¿Puede atención primaria dar el alta a los 400 días?
+it-recaida|¿Cuenta como recaída una nueva baja por la misma causa?
+it-disconformidad|Disconformidad con el alta del INSS tras los 365 días
+it-revision|Revisión alta mutua accidente laboral
+it-impugnacion|Reclamación previa frente al alta
+it-contingencia|Quién determina la contingencia
+it-plazos|Cuánto tarda la determinación de contingencia
+it-partes|Frecuencia parte de confirmación de IT
+it-corta|Baja y alta el mismo día
+it-empresa|¿Hay que entregar copia del parte a la empresa?
+it-cita|Incomparecencia en reconocimiento mutua
+it-limite|Alcanzados los 545 días de baja
+it-denegacion|Nueva baja tras denegación de incapacidad permanente
+it-carencia|Cotización mínima en enfermedad común
+it-gestacion|Embarazo semana 39
+it-donacion|Baja para donación de órganos
+it-menstruacion|Menstruación incapacitante
+it-especiales|Menopausia y baja
+it-observacion|Periodo de observación por enfermedad profesional
+far-visado|¿Este medicamento necesita visado?
+far-financiacion|Autorizado por CIMA pero no financiado
+far-informe|Documentación informe para visado
+far-reservas|Qué significa CPD y DH
+far-erezeta|Visado electrónico y recogida en farmacia
+far-ozempic|Ozempic umbral de IMC
+far-eliquis|Eliquis 5 mg 28 comprimidos
+far-inr|Criterios mal control INR
+far-fuera|Uso fuera de ficha técnica
+far-compasivo|Cómo tramitar uso compasivo
+far-extranjero|Medicamento extranjero
+far-vacunas|Vacuna individualizada
+far-formulas|Fórmula magistral con visado
+far-lagrimas|Lágrimas artificiales para ojo seco
+far-donepezilo|Informe de donepezilo
+far-tdah|Elvanse adultos
+pro-dieta|Visado de dietéticos
+pro-enteral|Nutrición enteral domiciliaria
+pro-espesante|Espesantes por disfagia
+pro-metabolico|Tratamiento dietoterápico complejo
+pro-absorbentes|Cuántos absorbentes de incontinencia
+pro-camara|Cámara de inhalación infantil
+pro-bolsa|Bolsas de orina
+ort-renovar|¿Cuándo se puede renovar una silla de ruedas?
+ort-ec|¿Necesita visado un andador?
+ort-prescribir|Prescripción de ortoprótesis quién puede
+ort-documento|Qué datos lleva la receta ortoprotésica
+ort-convenio|Ortopedias en Eibar
+ort-reintegro|Reintegro de gastos de la ortoprótesis
+ort-directo|Pago directo a ortopedia sin adelantar
+ort-catalogo|Importe máximo del catálogo ortoprotésico
+ort-aportacion|Aportación de las muletas
+ort-oferta|Ortoprótesis sin producto en la oferta
+ort-electrica|Silla de ruedas eléctrica
+ort-ruedas|Silla manual por incapacidad temporal para caminar
+ort-audifonos|Edad máxima audífonos
+ort-devolver|Devolución de una ortoprótesis
+ort-mama|Prótesis externa de mama
+ort-rodillera|Rodillera elástica sin flejes
+ayu-adherencia|¿La ayuda de adherencia de 2026 sigue abierta?
+ayu-colectivos|¿Quién puede pedir la ayuda de copago?
+ayu-renta|Límite de renta para copago
+ayu-compatibilidad|¿La ayuda de adherencia es compatible con otra subvención?
+ayu-simplificada|Solicitud simplificada copago
+ayu-ordinaria|Copago por compras fuera de Euskadi
+ayu-mutuas|MUFACE ayuda copago
+ayu-tarjeta|Tarjeta de aparcamiento provisional
+ayu-voluntades|Registro de voluntades anticipadas
+rei-autorizacion|Autorización previa para acudir a la privada
+rei-concertado|Visado de un volante a centro concertado
+rei-urgencia|Reintegro por urgencia vital
+rei-documentos|Documentos para el reintegro de gastos sanitarios
+rei-desplazamiento|Ayudas alojamiento fuera de Euskadi
+rei-acompanante|Gastos de acompañante en derivación
+rei-coche|Kilometraje en coche propio
+rei-dialisis|Traslado para diálisis en vacaciones
+rei-transporte|Quién pide el transporte sanitario
+rei-europa|Viaje programado con tarjeta sanitaria europea
+rei-frontera|Resonancia en Francia
+rei-reembolso-ue|Reembolso asistencia transfronteriza
+seg-supuestos|Segunda opinión por cáncer
+seg-solicitud|Dónde solicitar segunda opinión
+seg-plazo|Plazo para cita de segunda opinión
+seg-silencio|No responden a la segunda opinión
+seg-centro|Elección de hospital para segunda opinión
+seg-pruebas|Repetir pruebas en la segunda opinión
+seg-resultado|Continuar asistencia tras segunda opinión
+seg-espera|Segunda opinión y lista de espera quirúrgica
+cen-apertura|Cómo abrir una consulta sanitaria
+cen-visita|Visita de inspección de un centro
+cen-acta|Acta desfavorable de comprobación
+cen-renovacion|Renovar autorización de funcionamiento del centro
+cen-cierre|Cese definitivo de una clínica
+cen-registro|Consultar registro de centros autorizados
+cen-evaluacion|Evaluación de centros sanitarios
+cen-aviso|Visita sin aviso previo
+cen-riesgo|Riesgo grave e inminente
+cen-seguridad|Plan de seguridad del paciente
+cen-comite|Comité de seguridad
+ges-sapu|Dónde presentar una reclamación sanitaria
+ges-plazo|Cómputo de días hábiles
+ges-reg|Registro electrónico en domingo
+ges-subsanar|Plazo de subsanación
+ges-cirugia|Máximo de espera de cirugía cardíaca
+ges-cardio|Garantía de primera consulta de cardiología
+ges-dir|Teléfono inspección de Tolosa

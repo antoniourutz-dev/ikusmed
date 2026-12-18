@@ -1,0 +1,344 @@
+{
+  "sources": [
+    {
+      "id": "via1",
+      "org": "Gobierno Vasco",
+      "title": "Directriz general 1/2026 · Manutención, hospedaje y transporte no sanitario",
+      "url": "https://www.euskadi.eus/contenidos/informacion/dac_inspeccion_medica/es_def/adjuntos/Directriz-1-2026.pdf",
+      "kind": "guia"
+    },
+    {
+      "id": "via2",
+      "org": "Eusko Jaurlaritza",
+      "title": "1/2026 Jarraibide Orokorra · Mantenua, ostatua eta garraio ez-sanitarioa",
+      "url": "https://www.euskadi.eus/contenidos/informacion/dac_inspeccion_medica/eu_def/adjuntos/Directriz-General-1_2026_EU.pdf",
+      "kind": "guia"
+    }
+  ],
+  "cards": [
+    {
+      "id": "via-vigencia",
+      "area": "rei",
+      "q": "¿Qué fecha determina si se aplica la Directriz 1/2026 de desplazamientos?",
+      "a": "Se aplica a las solicitudes presentadas desde el 1 de enero de 2026 inclusive. La fecha que activa esta regla es la de presentación de la solicitud.",
+      "steps": [
+        "Comprueba el justificante de registro. Distingue la fecha de solicitud de las de autorización previa, asistencia, pago y resolución.",
+        "Si se presentó antes de 2026, identifica el criterio aplicable entonces. Si falta el registro o hay varias solicitudes, aclara qué petición se examina."
+      ],
+      "warn": "La fecha de presentación determina la versión aplicable. La autorización previa y la justificación del gasto se comprueban por separado.",
+      "eu": {
+        "q": "Zein datak zehazten du bidaiei buruzko 1/2026 Jarraibidea aplikatzea?",
+        "a": "2026ko urtarrilaren 1etik aurrera aurkeztutako eskaerei aplikatzen zaie, egun hori barne. Eskaera aurkezteko data da erabakigarria.",
+        "steps": [
+          "Egiaztatu erregistroko frogagiria. Bereizi eskaera aurkezteko data eta aurretiazko baimenaren, arretaren, ordainketaren eta ebazpenaren datak.",
+          "2026a baino lehen aurkeztu bazen, argitu orduan zer irizpide aplikatzen zen. Erregistroa falta bada edo hainbat eskaera badaude, zehaztu zein aztertzen den."
+        ],
+        "warn": "Aurkezpen-datak zehazten du zein bertsio aplikatu. Aurretiazko baimena eta gastuaren justifikazioa bereiz egiaztatu behar dira."
+      },
+      "refs": [
+        [
+          "via1",
+          "10.1 · Solicitudes · p. 7",
+          "#page=7"
+        ],
+        [
+          "via1",
+          "10.2–10.3 · Entrada en vigor · p. 8",
+          "#page=8"
+        ],
+        [
+          "via2",
+          "10.1 · Eskaerak · p. 7",
+          "#page=7"
+        ],
+        [
+          "via2",
+          "10.3 · Indarraldia · p. 8",
+          "#page=8"
+        ],
+        [
+          "via1",
+          "2.ª y 3.ª · Requisitos · p. 2",
+          "#page=2"
+        ]
+      ],
+      "keys": "vigencia fecha solicitud presentación gasto viaje directriz 1/2026 enero diciembre 2025 desplazamiento entrada en vigor indarraldia eskabidea aurkezpena"
+    },
+    {
+      "id": "via-derivacion",
+      "area": "rei",
+      "q": "¿Da derecho a ayudas de viaje elegir un hospital fuera de Euskadi?",
+      "a": "La derivación a petición propia del paciente o de su representante queda excluida. En la vía ordinaria, el procedimiento debe estar fuera del alcance del sistema vasco en el tiempo o la forma adecuados.",
+      "steps": [
+        "Comprueba la TIS con garantía del sistema vasco y confirma que el centro de destino se encuentra fuera de Euskadi.",
+        "Verifica la indicación previa de un facultativo de Osakidetza o de un centro concertado por Salud y la autorización previa de la Delegación Territorial del domicilio."
+      ],
+      "warn": "Distingue quién pidió la derivación de quién presenta después la solicitud de reintegro. Que el paciente tramite el cobro no demuestra que eligiera el destino.",
+      "eu": {
+        "q": "Euskaditik kanpoko ospitalea aukeratzeak bidaia-laguntza dakar?",
+        "a": "Pazienteak edo ordezkariak bere kabuz eskatutako bideratzea kanpo geratzen da. Ohiko bidean, behar den prozedura ezin da Euskadiko sisteman garaiz edo modu egokian eskuratu edo erabili.",
+        "steps": [
+          "Egiaztatu euskal sistemak bermatutako OTIa eta helmugako zentroa Euskaditik kanpo dagoela.",
+          "Egiaztatu Osakidetzako edo Osasun Sailak itundutako zentro bateko medikuaren aldez aurreko indikazioa eta bizilekuari dagokion lurralde-ordezkaritzaren aurretiazko baimena."
+        ],
+        "warn": "Bereizi nork eskatu zuen bideratzea eta nork eskatzen duen gero gastua itzultzea. Pazienteak itzulketa izapidetzeak ez du esan nahi helmuga berak aukeratu zuenik."
+      },
+      "refs": [
+        [
+          "via1",
+          "1.ª y 2.ª · Ámbito · p. 2",
+          "#page=2"
+        ],
+        [
+          "via1",
+          "4.1 · Derivación · p. 3",
+          "#page=3"
+        ],
+        [
+          "via1",
+          "7.1 · Desplazamiento · p. 5",
+          "#page=5"
+        ],
+        [
+          "via2",
+          "4.1 · Baldintzak · p. 3",
+          "#page=3"
+        ]
+      ],
+      "keys": "derivación petición propia representante iniciativa paciente dirección asistencia Gipuzkoa desplazamiento ayudas autorización previa indicación facultativa elección centro kanpora bideratzea norberak"
+    },
+    {
+      "id": "via-justificantes",
+      "area": "rei",
+      "q": "¿Qué documentos acreditan los gastos de un viaje sanitario autorizado?",
+      "a": "En el expediente de reintegro deben constar la solicitud de prestaciones, la asistencia al centro y la titularidad de la cuenta bancaria. Para acreditar la atención sirve el certificado de asistencia o, si hubo ingreso, el informe de alta.",
+      "steps": [
+        "Comprueba facturas o tiques de manutención y del tren o autobús. Si faltan billetes, revisa la tarifa de autobús de línea prevista en el apartado 7.2.",
+        "Con pernocta, exige factura de alojamiento. Si se alquiló una vivienda, verifica contrato y justificante de pago, respetando el tope de estancia."
+      ],
+      "warn": "El tratamiento de los billetes perdidos no permite suplir las facturas de alojamiento ni los justificantes de manutención.",
+      "eu": {
+        "q": "Zer agirirekin frogatzen dira baimendutako bidaiaren gastuak?",
+        "a": "Itzulketa-espedientean prestazio-eskaera, zentroko arreta eta banku-kontuaren titulartasuna jaso behar dira. Arreta frogatzeko, erabili bertaratze-ziurtagiria edo, ospitaleratuz gero, alta-txostena.",
+        "steps": [
+          "Egiaztatu mantenuaren eta trenaren edo autobusaren fakturak edo tiketak. Txartelak falta badira, aztertu 7.2 ataleko lineako autobusaren tarifa.",
+          "Gaua kanpoan emanez gero, eskatu ostatuaren faktura. Etxebizitza alokatuz gero, egiaztatu kontratua eta ordainagiria, egonaldiaren muga errespetatuz."
+        ],
+        "warn": "Galdutako bidaia-txartelei buruzko arauak ez ditu ostatuaren fakturak edo mantenuaren frogagiriak ordezten."
+      },
+      "refs": [
+        [
+          "via1",
+          "3.1–3.6 · Justificantes · p. 2",
+          "#page=2"
+        ],
+        [
+          "via1",
+          "4.2 · Alquiler · p. 3",
+          "#page=3"
+        ],
+        [
+          "via1",
+          "7.2 · Sin billetes · p. 6",
+          "#page=6"
+        ],
+        [
+          "via2",
+          "3.1–3.6 · Agiriak · p. 2",
+          "#page=2"
+        ]
+      ],
+      "keys": "justificantes documentación ayuda desplazamiento alquiler contrato hotel factura justificante billetes perdidos certificado asistencia alta ingreso manutención ordainagiria alokairua"
+    },
+    {
+      "id": "via-tarifas",
+      "area": "rei",
+      "q": "¿Qué porcentaje aumenta los topes de estancia según el código TSI?",
+      "a": "Según el indicador de farmacia del paciente, el incremento es del 30 % para TSI 001, del 15 % para 002 01 y 003, del 5 % para 002 02 y 004 y del 0 % para 005 y 005 03.",
+      "steps": [
+        "Usa el mismo porcentaje para el acompañante autorizado y el máximo conjunto de estancia. Para los billetes se aplica la regla de transporte del apartado 7.2.",
+        "Para TSI 006 la tabla indica el 0 % de partida. Para aplicar un incremento a mutualistas se necesita la declaración de la renta del ejercicio en que recibieron asistencia."
+      ],
+      "warn": "La tabla se divide entre dos páginas. La versión en euskera agrupa 002 01 y 003 en la página 3. Con código incompleto o renta pendiente, solicita verificación.",
+      "eu": {
+        "q": "Zer ehuneko gehitzen zaie egonaldi-mugei OTI kodearen arabera?",
+        "a": "Pazientearen farmazia-adierazlearen arabera, igoera % 30 da OTI 001 kodean, % 15 002 01 eta 003 kodeetan, % 5 002 02 eta 004 kodeetan eta % 0 005 eta 005 03 kodeetan.",
+        "steps": [
+          "Aplikatu ehuneko bera baimendutako laguntzaileari eta egonaldiaren muga bateratuari. Bidaia-txartelei 7.2 ataleko garraio-araua aplikatzen zaie.",
+          "OTI 006 kodean taulak hasieran % 0 ezartzen du. Mutualistei igoera aplikatzeko, arreta jasotako ekitaldiko errenta-aitorpena behar da."
+        ],
+        "warn": "Taula bi orritan banatuta dago. Euskarazko bertsioak 002 01 eta 003 kodeak 3. orrian biltzen ditu. Kodea osatu gabe badago edo errenta argitu gabe badago, eskatu egiaztapena."
+      },
+      "refs": [
+        [
+          "via2",
+          "4.2 · OTI 002 01 eta 003 · p. 3",
+          "#page=3"
+        ],
+        [
+          "via1",
+          "4.2 · TSI 002 02, 004, 005, 005 03, 006 · p. 4",
+          "#page=4"
+        ],
+        [
+          "via1",
+          "4.2 · TSI 001 y 002 01 · p. 3",
+          "#page=3"
+        ],
+        [
+          "via1",
+          "5.2 y 6.ª · Aplicación · p. 5",
+          "#page=5"
+        ],
+        [
+          "via1",
+          "7.2 · Billetes · p. 6",
+          "#page=6"
+        ]
+      ],
+      "keys": "indicador farmacia TSI 001 002 01 003 002 02 004 005 03 006 mutualistas pensión porcentaje incremento renta progresividad dietas alojamiento OTI gehikuntza"
+    },
+    {
+      "id": "via-limite",
+      "area": "rei",
+      "q": "¿El límite de 950 € por 15 días de pernocta es por persona?",
+      "a": "Es conjunto para paciente y acompañante, por proceso asistencial autorizado. A los 950 € de base por cada 15 días de pernocta se añade el porcentaje del paciente. Solo se computan alojamiento y manutención.",
+      "steps": [
+        "Contrasta los justificantes con los máximos diarios del paciente, 40 € de alojamiento y 20 € de manutención antes del incremento. Para el acompañante, revisa si hubo ingreso.",
+        "Suma los gastos admisibles de ambos y contrasta el resultado con el tope conjunto. Con TSI 001, por ejemplo, 950 € más el 30 % dan un máximo de 1.235 € para esos 15 días."
+      ],
+      "warn": "La instrucción sexta no concreta el prorrateo de fracciones de 15 días. Si afecta al resultado, consulta el criterio territorial antes de liquidar.",
+      "eu": {
+        "q": "15 gaueko 950 €-ko muga pertsonako al da?",
+        "a": "Pazientearen eta laguntzailearen muga bateratua da, baimendutako arreta-prozesu bakoitzeko. 15 gau bakoitzeko 950 €-ko oinarriari pazientearen ehunekoa gehitzen zaio. Ostatua eta mantenua bakarrik hartzen dira kontuan.",
+        "steps": [
+          "Erkatu frogagiriak pazientearen eguneko mugekin, igoera aplikatu aurretik ostaturako 40 € eta mantenurako 20 €. Laguntzailearen kasuan, begiratu pazientea ospitaleratu ote zuten.",
+          "Batu bien gastu onargarriak eta alderatu muga bateratuarekin. OTI 001 kodearekin, adibidez, 950 €-ri % 30 gehituta, 1.235 € da gehienekoa 15 egun horietarako."
+        ],
+        "warn": "Seigarren jarraibideak ez du zehazten nola hainbanatu 15 egunetik beherako zatiak. Emaitzan eragina badu, galdetu lurraldeko irizpidea likidatu aurretik."
+      },
+      "refs": [
+        [
+          "via1",
+          "5.2 y 6.ª · Límite conjunto · p. 5",
+          "#page=5"
+        ],
+        [
+          "via1",
+          "4.2 · Máximos diarios · p. 3",
+          "#page=3"
+        ],
+        [
+          "via2",
+          "5.2 eta 6.a · Gehienekoa · p. 5",
+          "#page=5"
+        ]
+      ],
+      "keys": "tope 950 15 días pernocta ayuda conjunto límite quincena por proceso dieta hospital hospedaje manutención incremento TSI 001 1235 hamabostaldi"
+    },
+    {
+      "id": "via-ambulatorio",
+      "area": "rei",
+      "q": "¿Se paga el hotel del acompañante de un menor sin ingreso hospitalario?",
+      "a": "Sin ingreso, el apartado 5.2.2 prevé para el acompañante hasta 20 € diarios de manutención más el incremento aplicable. La estancia en un hotel por una consulta ambulatoria no genera ayuda de alojamiento para el acompañante.",
+      "steps": [
+        "Verifica la autorización territorial previa del acompañamiento fuera de Euskadi. Ser menor de 18 años es uno de los supuestos admitidos.",
+        "Si el paciente es adulto y no ingresa, revisa si tiene discapacidad con medidas de apoyo para ejercer su capacidad jurídica o dependencia para actividades básicas con Barthel entre 0 y 55. Valora el transporte por separado."
+      ],
+      "warn": "Alojarse cerca del hospital y pasar la noche como paciente ingresado tienen efectos distintos.",
+      "eu": {
+        "q": "Adingabea ospitaleratu gabe, laguntzailearen hotela ordaintzen al da?",
+        "a": "Ospitaleratzerik gabe, 5.2.2 atalak egunean gehienez 20 € aurreikusten ditu laguntzailearen mantenurako, dagokion igoerarekin. Kanpo-kontsulta batengatik hotelean egoteak ez du laguntzailearen ostaturako laguntzarik sortzen.",
+        "steps": [
+          "Egiaztatu lurralde-ordezkaritzak aurrez baimendu duela Euskaditik kanpora laguntzea. Pazienteak 18 urte baino gutxiago izatea da onartutako kasuetako bat.",
+          "Pazientea heldua bada eta ospitaleratzen ez badute, egiaztatu desgaitasuna eta gaitasun juridikoa erabiltzeko laguntza-neurriak dituen edo oinarrizko jardueretarako mendekotasuna duen, Barthel eskalan 0 eta 55 puntu artean. Aztertu garraioa bereiz."
+        ],
+        "warn": "Ospitaletik gertu ostatu hartzeak eta ospitaleratuta gaua pasatzeak ondorio desberdinak dituzte."
+      },
+      "refs": [
+        [
+          "via1",
+          "5.1.1–5.1.2 · Supuestos · p. 4",
+          "#page=4"
+        ],
+        [
+          "via1",
+          "5.1.3, 5.2.2 y 7.1 · Alcance · p. 5",
+          "#page=5"
+        ],
+        [
+          "via2",
+          "5.1.3 eta 5.2.2 · Baimena eta zenbatekoa · p. 5",
+          "#page=5"
+        ]
+      ],
+      "keys": "acompañante menor no ingreso consulta externa ambulatoria sin ingreso pernocta hotel Barthel dependencia discapacidad previa autorización gastos manutención laguntzailea"
+    },
+    {
+      "id": "via-enlaces",
+      "area": "rei",
+      "q": "¿Se cubren los enlaces a la estación y las visitas durante un ingreso?",
+      "a": "Quedan fuera los tramos entre el domicilio y la estación de origen o el aeropuerto, y entre la estación de destino y el centro sanitario, en ambos sentidos. Para el acompañante de un paciente ingresado se cubre una ida y una vuelta por ingreso.",
+      "steps": [
+        "Separa los enlaces de los billetes de tren o autobús de línea utilizados en el viaje principal. Si es imprescindible volar excepcionalmente, la referencia es clase turista en vuelo regular.",
+        "Comprueba las fechas de ingreso y alta. Distingue las visitas repetidas durante una hospitalización de los viajes asociados a ingresos distintos."
+      ],
+      "warn": "Si se viaja en coche propio o no se presenta billete, usa la tarifa actualizada de autobús de línea. El kilometraje del apartado 8 responde a otro supuesto.",
+      "eu": {
+        "q": "Geltokirako loturak eta ospitaleratzealdiko bisitak estaltzen dira?",
+        "a": "Kanpoan geratzen dira etxetik jatorriko geltokira edo aireportura eta helmugako geltokitik osasun-zentrora bitarteko tarteak, bi noranzkoetan. Ospitaleratutako pazientearen laguntzaileari joaneko bidaia bat eta itzulerako bat estaltzen zaizkio ospitaleratze bakoitzeko.",
+        "steps": [
+          "Bereizi loturak eta bidaia nagusian erabilitako tren- edo linea-autobuseko txartelak. Salbuespenez hegazkina ezinbestekoa bada, hegaldi erregularreko turista-klasea da erreferentzia.",
+          "Egiaztatu ospitaleratze- eta alta-datak. Bereizi ospitaleratze bereko bisita errepikatuak eta ospitaleratze desberdinei lotutako bidaiak."
+        ],
+        "warn": "Norberaren autoz joanez gero edo txartelik aurkeztu ezean, erabili linea-autobusaren tarifa eguneratua. 8. ataleko kilometroko ordaina beste kasu bati dagokio."
+      },
+      "refs": [
+        [
+          "via1",
+          "7.2 · Trayectos y límites · p. 6",
+          "#page=6"
+        ],
+        [
+          "via2",
+          "7.2 · Lekualdatzeak · p. 6",
+          "#page=6"
+        ]
+      ],
+      "keys": "trayectos excluidos enlace aeropuerto estación taxi hotel tren autobús billetes vuelo avión regular turista acompañante regreso visitas viajes geltokia aireportua"
+    },
+    {
+      "id": "via-donante",
+      "area": "rei",
+      "q": "¿Quién asume los gastos de viaje de un donante vivo de órganos?",
+      "a": "A efectos de estas ayudas, el donante tiene la consideración de paciente durante los estudios previos y el trasplante. Si donante y receptor pertenecen a distintas comunidades, corresponde a la del donante asumir sus gastos de viaje, alojamiento y manutención.",
+      "steps": [
+        "Comprueba la comunidad de cada persona, la fase asistencial y qué gastos corresponden al donante.",
+        "Si el donante procede de fuera de Euskadi y su comunidad no cubre los gastos, la directriz atribuye excepcionalmente el coste al territorio histórico de recepción."
+      ],
+      "warn": "Verifica que la comunidad de origen no asume el gasto antes de aplicar la excepción territorial.",
+      "eu": {
+        "q": "Nork ordaintzen ditu organo-emaile biziaren bidaia-gastuak?",
+        "a": "Laguntza hauetarako, emailea pazientetzat hartzen da aurretiazko azterketetan eta transplantean. Emailea eta hartzailea erkidego desberdinetakoak badira, emailearen erkidegoak hartzen ditu bere gain haren bidaia-, ostatu- eta mantenu-gastuak.",
+        "steps": [
+          "Egiaztatu bakoitzaren erkidegoa, arreta-fasea eta emaileari dagozkion gastuak.",
+          "Emailea Euskaditik kanpokoa bada eta bere erkidegoak gastuak estaltzen ez baditu, jarraibideak, salbuespenez, harrera egiten duen lurralde historikoari egozten dio kostua."
+        ],
+        "warn": "Lurralde-salbuespena aplikatu aurretik, egiaztatu jatorrizko erkidegoak ez duela gastua bere gain hartzen."
+      },
+      "refs": [
+        [
+          "via1",
+          "9.1–9.3 · Donante vivo · p. 7",
+          "#page=7"
+        ],
+        [
+          "via2",
+          "9.1–9.3 · Emaile bizia · p. 7",
+          "#page=7"
+        ]
+      ],
+      "keys": "trasplante donación de órganos donante vivo estudios previos receptor comunidad origen territorio histórico gastos desplazamiento Gipuzkoa emaile bizia transplantea"
+    }
+  ]
+}

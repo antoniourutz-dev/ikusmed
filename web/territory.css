@@ -1,0 +1,35 @@
+.headerlink{color:inherit;text-decoration:none}.headerlink:hover{text-decoration:underline}
+.territory,.official,.tele,.tele span,.tele a,.contactfoot,.pdfs a{display:flex;align-items:center}
+.territory{flex-wrap:wrap;gap:8px;margin-top:16px}
+.territory .mini,.official{flex:1 0 auto;justify-content:center;min-height:44px}
+.official{background:var(--nav);color:white;display:inline-flex;gap:8px;text-decoration:none;border-radius:10px;font-size:.925rem;font-weight:700;padding:10px 14px}
+.official:hover{background:#12645f;color:#fff}.actions .official{flex:none}
+.contactgrid,.pdfs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,312px),1fr));gap:15px;margin:17px 0}
+.contact{padding:19px;display:flex;flex-direction:column;align-items:flex-start;line-height:1.55;overflow-wrap:anywhere;min-width:0}
+.contact h3,.localref h3{margin:0 0 7px;font-size:1.1rem;line-height:1.3}
+.contact small{font-size:.875rem;letter-spacing:.015em;font-weight:700;color:var(--act);margin-bottom:5px}
+.contact a,.pdfs a{color:var(--act);text-decoration:none;font-weight:700}
+.contact a:hover{text-decoration:underline}.mail{margin:8px 0 4px;font-size:.93rem;overflow-wrap:anywhere;max-width:100%}
+.tele{gap:5px;flex-wrap:wrap;margin:10px 0 4px}
+.tele:empty{display:none}.tele span{border-radius:8px;background:#edf8f6;padding-left:9px}
+.tele a{gap:6px;min-height:40px;font-variant-numeric:tabular-nums}.tele .ib{width:37px}
+.contactfoot{justify-content:space-between;align-self:stretch;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:12px;font-size:.88rem}
+.contactfoot .mini{padding:6px 9px;font-size:.875rem}
+.services .contact{border-top:3px solid #337c7d}.services .actions{margin-top:9px}
+.pdfs{grid-template-columns:repeat(4,1fr);gap:10px}
+.pdfs a{gap:11px;padding:13px;font-size:.945rem;min-height:79px;line-height:1.3;overflow-wrap:anywhere}
+.pdfs a:hover{border-color:var(--act);background:#effaf8}
+.pdfs a small{display:block;color:var(--muted);font-weight:400;margin-top:4px;font-size:.875rem}
+.ortLinks .mini{padding:8px 11px}.ortDetail{margin:19px 0}.ortDetail h2{margin-top:14px;overflow-wrap:anywhere}
+.localref{margin:12px 0;background:#f5fafb;padding:17px;border-radius:12px;border:1px solid #d5e5e8}
+.localref h3{color:#176562}.localref .value{gap:15px}.localref .results{margin:12px 0}.localref .actions{margin-top:10px}
+.controls:has(#family) .select{max-width:30%}
+.controls:has(#family) .filter{flex-basis:260px}
+.form:has(#prod),.form:has(#prod) .full{min-width:0;max-width:100%}
+.form:has(#prod){grid-template-columns:minmax(0,1fr)}
+#prod{overflow:hidden;text-overflow:ellipsis}
+.indexrow span{min-width:0;overflow-wrap:anywhere}
+@media(min-width:960px){.nav{min-height:36px;padding:6px 12px}.territory+.quickpaths{margin-top:9px}}
+@media(max-width:1150px){.pdfs{grid-template-columns:repeat(2,minmax(0,1fr))}.territory{display:grid;grid-template-columns:1fr 1fr}.controls:has(#family) .filter{flex-basis:100%}.controls:has(#family) .select{max-width:calc(50% - 5px);flex:1}}
+@media(max-width:630px){.territory .mini,.territory .official,.pdfs a{font-size:.89rem;line-height:1.35;padding:9px;min-width:0;overflow-wrap:anywhere}.territory .mini,.territory .official{align-self:stretch}.pdfs a{gap:7px}.pdfs a svg{display:none}.pdfs a small{font-size:.8125rem}.controls:has(#territory) .filter,.controls:has(#territory) .select{flex-basis:100%;max-width:100%}.ortDetail .value{flex-wrap:wrap}.contact{padding:16px}.actions .official{flex-shrink:1}.indexrow b{max-width:37%;white-space:normal}.contactfoot .mini{font-size:.875rem}.services .actions{justify-content:flex-start}}
+@media(max-width:359px){.territory,.pdfs{grid-template-columns:1fr}.bread b{white-space:normal}}

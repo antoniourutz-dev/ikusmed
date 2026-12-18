@@ -1,0 +1,38 @@
+# IkusMed · Gipuzkoa
+
+Piloto independiente de consulta documental bilingüe. Corte inicial del 17/12/2026 y ampliación territorial del 18/12/2026. Las traducciones y los criterios están pendientes de revisión. No contiene conectores a historias clínicas, identificación de pacientes ni tramitación de resoluciones.
+
+## Despliegue en Vercel
+
+Importar la raíz de la rama main como proyecto sin framework. El archivo vercel.json define la compilación con npm test y la carpeta de archivos estáticos web. La función api/consulta.mjs importa el módulo generado en dist/server y acepta únicamente referencias públicas validadas por el servidor. No necesita claves ni datos de usuarios. El despliegue no incluye autenticación de pacientes. Trabajar únicamente con supuestos generales.
+
+## Aplicación
+
+- `web/app.js` y `web/tools.js` implementan las vistas, las listas temporales, los catálogos y los cálculos. Las únicas direcciones compartibles identifican una vista, pestaña o ficha pública.
+- `web/core.js` contiene la recuperación de fichas y la aritmética de fechas. `web/rules.js` separa las preguntas pendientes, las salidas documentales y las abstenciones. `web/flow.js` presenta los datos seleccionados y permite rectificarlos.
+- `web/data/` contiene siete conjuntos de fichas con sus referencias y una selección de presentaciones. En cada actualización hay que revisar coordinadamente las fuentes, referencias por página, tablas, índices, cálculos, etiquetas de vigencia y casos de aceptación. Un cambio en un listado puede alterar la numeración de sus páginas.
+- `web/connect.js` implementa la consulta explícita y los avisos locales. La comparación señala posibles cambios por fecha, estados o ficheros enlazados. No detecta cualquier cambio silencioso en el contenido de un PDF. Un cambio de una norma no implica que hayan cambiado todos sus artículos.
+- `worker/service.mjs` sirve la aplicación y consulta mediante HTTPS el BOE, Euskadi, CIMA y BIFIMED. El servidor selecciona los destinos y reconstruye los parámetros desde el catálogo local o un código nacional de seis dígitos. Al cambiar una página de terceros, hay que comprobar las respuestas y sus formatos antes de editar el lector. Una respuesta ausente o incompatible no determina la situación de un medicamento.
+- Se reutilizan las respuestas públicas correctas durante un máximo de 15 minutos en memoria. Las fechas y el texto libre nunca se envían a las fuentes por el buscador. No hay un registro de expedientes. El navegador guarda marcadores, incidencias, preferencias e historial de comprobaciones documentales. No introducir datos de pacientes.
+
+## Verificación y mantenimiento
+
+Ejecutar `npm test` con Node 24. No se requieren descargas ni dependencias. El proceso comprueba las fichas y la recuperación, los supuestos de aceptación, el empaquetado y los contratos del servidor con respuestas simuladas. El repositorio conserva el código editable en web y worker. El directorio dist se genera en la compilación.
+
+Antes de su uso profesional se requiere revisión de Inspección, gestión y euskera. En Datos oficiales se pueden contrastar las fuentes principales, consultar una presentación por su código y cotejar el resultado con las páginas originales. En Revisiones se exporta la matriz de fichas y fechas. Las incidencias locales no circulan entre navegadores y cerrar una incidencia no valida una ficha.
+
+La verificación funcional no es una certificación clínica, jurídica, de accesibilidad o de disponibilidad de servicios externos.
+
+## Ampliación territorial del 18/12/2026
+
+El índice de ortoprótesis distingue las tablas de tipos del anexo VI, apartados 7 a 10, del RD 1030/2006 y los cuatro PDF de Inspección Médica. Las denominaciones son abreviaturas de búsqueda y el índice no sustituye las condiciones del anexo ni el Nomenclátor de productos comerciales. Los nombres técnicos nuevos en castellano se marcan ES en la vista en euskera.
+
+Cada entrada de products identifica familia, código, referencia fiscal y vida media cuando constan. El campo local contiene referencias a páginas del PDF, códigos anteriores, condiciones y, en tablas con filas identificables, datos de control y financiación. En los catálogos de miembros, variants separa las configuraciones que comparten código. Las celdas de grupo se representan por variante, con referencias a la fuente y el nivel de actividad cuando corresponde. Los casos con discordancia aritmética se marcan para revisión. La hoja de presoterapia tiene columnas de renovación superpuestas. No inferir el plazo de esa hoja. Los blancos no equivalen a cero. Hay referencias distintas para el mismo código y se muestran separadas.
+
+Al cambiar una publicación hay que contrastar cada documento y su paginación, los importes y las notas, sin fusionar por código las alternativas. Revisar también teléfonos y buzones de web/territory.js, los de las oficinas de web/app.js y las fichas afectadas. Actualizar los casos de pruebas-territorio.cjs y volver a realizar la evaluación profesional. El control de fuentes detecta cambios de fecha o nombre de fichero en las páginas públicas. No descarga los datos de pacientes ni sincroniza los productos automáticamente.
+
+## Catálogos en la aplicación
+
+- En /#catalog/ort se filtra por tabla vasca, familia, visado, código actual o anterior. En /#catalog/ort/PIT000A aparecen las variantes por actividad. La vida media del SNS y el plazo de renovación vasco se muestran por separado.
+- En /#catalog/pro se puede buscar por código, nombre, presentación, empresa y grupo dietético. En /#catalog/far hay fichas del índice de visado con códigos ATC y marcas donde se han identificado. El detalle clínico disponible varía por presentación. No extrapolar a otras indicaciones.
+- Las fichas se construyen en web/catalog.js a partir de web/data/ort.json y web/data/far.json. Se consultan sin descargar los originales. Las referencias externas son opcionales. No hay sincronización automática ni se ejecutan decisiones administrativas.
