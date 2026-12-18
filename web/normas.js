@@ -52,9 +52,9 @@ function textPage(){
 function textResults(){
  if(sensitive(filter))return block()
  if(!volumes.length)return info(tr('No se pudo cargar la selección. Recarga la página.','Ezin izan da hautaketa kargatu. Kargatu berriro orria.'),true)
- if(!filter.trim()&&!kind)return '<p class="meta">'+tr('Selección de textos de Euskadi · 18/12/2026. Abre un documento o busca en su contenido.','Euskadiko testuen hautaketa · 2026/12/18. Ireki dokumentu bat edo bilatu edukian.')+'</p><div class="box">'+volumes.map(v=>btn('volume:'+v.id,'<small>'+esc(src[v.id].org)+' · '+(v.id==='via2'?'EU':'ES')+'</small><strong>'+esc(src[v.id].title)+'</strong><span>'+v.docs.length+tr(' apartados disponibles',' atal eskuragarri')+' ›</span>','lawrow')).join('')+'</div>'
+ if(!filter.trim()&&!kind)return '<p class="meta">'+tr('Selección de textos de Euskadi · 18/12/2026. Abre un documento o busca en su contenido.','Euskadiko testuen hautaketa · 2026/12/18. Ireki dokumentu bat edo bilatu edukian.')+'</p><div class="box">'+volumes.map(v=>btn('volume:'+v.id,'<small>'+esc(src[v.id].org)+' · '+(v.id==='via2'?'EU':'ES')+'</small><strong>'+esc(src[v.id].title)+'</strong><span>'+v.docs.length+tr(v.docs.length===1?' apartado disponible':' apartados disponibles',' atal eskuragarri')+' ›</span>','lawrow')).join('')+'</div>'
  const hits=filter.trim()?findTexts(filter,kind):passages.filter(t=>t.id===kind)
- return heading(hits.length+tr(' resultados',' emaitza'),btn('volume:',tr('Limpiar','Garbitu'),'textbtn'))+(hits.length?'<div class="box">'+hits.slice(0,limit).map(t=>sectionRow(t,filter)).join('')+'</div>'+more(hits.length):info(tr('Sin coincidencias en la selección. Prueba con menos palabras.','Ez dago emaitzarik hautaketan. Saiatu hitz gutxiagorekin.')))
+ return heading(hits.length+tr(hits.length===1?' resultado':' resultados',' emaitza'),btn('volume:',tr('Limpiar','Garbitu'),'textbtn'))+(hits.length?'<div class="box">'+hits.slice(0,limit).map(t=>sectionRow(t,filter)).join('')+'</div>'+more(hits.length):info(tr('Sin coincidencias en la selección. Prueba con menos palabras.','Ez dago emaitzarik hautaketan. Saiatu hitz gutxiagorekin.')))
 }
 function textIndex(id){
  const v=volumes.find(v=>src[v.id].url===src[id].url)
