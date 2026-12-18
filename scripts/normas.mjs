@@ -8,13 +8,13 @@ async function extract(id){
  const res=await fetch(url,{signal:AbortSignal.timeout(16000),redirect:'error'})
  if(!res.ok)throw Error('HTTP '+res.status)
  const data=new Uint8Array(await res.arrayBuffer())
- if(data.length>10000000)throw Error('size')
+ if(data.length>30000000)throw Error('size')
  const pdf=await getDocument({data,verbosity:0,isEvalSupported:false,useSystemFonts:true}).promise
  const pages=[]
  const digest=createHash('sha256').update(data).digest('hex')
  const dual=['qx','seg1','ort2'].includes(id)
  const total=pdf.numPages
- if(!Number.isInteger(total)||total<1||total>100)throw Error('pages '+total)
+ if(!Number.isInteger(total)||total<1||total>200)throw Error('pages '+total)
  for(let n=1;n<=pdf.numPages;n++){
   let p
   try{p=await pdf.getPage(n)}catch(e){console.log('CUT',id,n);break}
@@ -27,15 +27,10 @@ async function extract(id){
    if(row)row.items.push({x,t:item.str})
    else lines.push({y,items:[{x,t:item.str}]})
   }
-  pages.push(lines.sort((a,b)=>b.y-a.y).map(l=>l.items.sort((a,b)=>a.x-b.x).map(i=>i.t).join(' ').replace(/\s+/g,' ').trim()))
+  pages.push(lines.sort((a,b)=>b.y-a.y).map(l=>[Math.round(l.y),...l.items.sort((a,b)=>a.x-b.x).flatMap(i=>[Math.round(i.x),i.t.trim()])]))
  }
  await pdf.destroy()
- return {id,digest,pages,total}
-
+ console.log('Visados',digest,total)
+ for(let i=0;i<pages.length;i+=25) fs.writeFileSync('web/vis'+i+'.json',JSON.stringify(pages.slice(i,i+25)))
 }
-const queue=[...keys],library=[]
-await Promise.all(Array.from({length:1},async()=>{while(queue.length){
- const id=queue.shift()
- try{library.push(await extract(id))}catch(e){console.log('FAIL',id,e.message)}
-}}))
-for(const [i,group] of [keys.slice(0,6),keys.slice(6)].entries())fs.writeFileSync('web/texto'+i+'.json',JSON.stringify(library.filter(s=>group.includes(s.id))))
+await extract('far-list')
