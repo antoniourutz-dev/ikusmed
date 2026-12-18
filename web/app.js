@@ -5,7 +5,7 @@ const storage={get(k,d){try{return JSON.parse(localStorage.getItem('ikusmed-'+k)
 let eu=storage.get('eu',false), saved=storage.get('saved',[]), flags=storage.get('flags',{}), recents=[], checked={}, src={}, cards=[], byId={}, products=[], stores=[], index=[], sources=[], page='home',term='',area='',kind='',active='',limit=20, filter='',ttimer
 const tr=(a,b)=>eu?b:a, txt=c=>eu?c.eu:c
 const areas={it:['Incapacidad temporal','Aldi baterako ezintasuna'],far:['Medicamentos y visados','Botikak eta bisatuak'],ort:['Ortoprótesis','Ortoprotesiak'],ayu:['Ayudas y prestaciones','Laguntzak eta prestazioak'],rei:['Autorizaciones y reintegros','Baimenak eta itzulketak'],seg:['Segunda opinión','Bigarren iritzia'],cen:['Centros sanitarios','Osasun-zentroak'],pro:['Productos sanitarios','Osasun-produktuak'],ges:['Gestión administrativa','Administrazio-kudeaketa']}
-const labels={dva:['Voluntades anticipadas','Aurretiazko borondateak'],services:['Servicios de Inspección','Ikuskaritza zerbitzuak'],live:["Datos oficiales","Datu ofizialak"],aid:['Comprobador de copago','Koordainketaren egiaztapena'],home:['Inicio','Hasiera'],saved:['Guardadas','Gordeak'],sources:['Fuentes oficiales','Iturri ofizialak'],tools:['Herramientas','Tresnak'],review:['Revisiones','Berrikuspenak'],all:['Todas las consultas','Kontsulta guztiak'],results:['Resultados','Emaitzak'],calc:['Calculadoras','Kalkulagailuak'],guide:['Consulta guiada','Kontsulta gidatua'],lists:['Listas de comprobación','Egiaztapen-zerrendak'],dir:['Directorio telefónico','Telefono direktorioa'],catalog:['Catálogos','Katalogoak'],help:['Ayuda y privacidad','Laguntza eta pribatutasuna'],info:['Sobre IkusMed','IkusMed-i buruz'],guia:['Guía','Gida'],tramite:['Trámite','Izapidea'],norma:['Normativa','Araudia']}
+const labels={normas:['Normativa y protocolos','Araudia eta protokoloak'],dva:['Voluntades anticipadas','Aurretiazko borondateak'],services:['Servicios de Inspección','Ikuskaritza zerbitzuak'],live:["Datos oficiales","Datu ofizialak"],aid:['Comprobador de copago','Koordainketaren egiaztapena'],home:['Inicio','Hasiera'],saved:['Guardadas','Gordeak'],sources:['Fuentes oficiales','Iturri ofizialak'],tools:['Herramientas','Tresnak'],review:['Revisiones','Berrikuspenak'],all:['Todas las consultas','Kontsulta guztiak'],results:['Resultados','Emaitzak'],calc:['Calculadoras','Kalkulagailuak'],guide:['Consulta guiada','Kontsulta gidatua'],lists:['Listas de comprobación','Egiaztapen-zerrendak'],dir:['Directorio telefónico','Telefono direktorioa'],catalog:['Catálogos','Katalogoak'],help:['Ayuda y privacidad','Laguntza eta pribatutasuna'],info:['Sobre IkusMed','IkusMed-i buruz'],guia:['Guía','Gida'],tramite:['Trámite','Izapidea'],norma:['Normativa','Araudia']}
 const label=k=>tr(...(areas[k]||labels[k]||[k,k]))
 const toolsList={calc:['Plazos de IT, trámites y ortoprótesis','ABE, izapide eta ortoprotesien epeak'],lists:['Documentación por trámite','Izapide bakoitzeko agiriak'],guide:['Resuelve tu duda paso a paso','Argitu zalantzak urratsez urrats'],dir:['Oficinas y ortopedias conveniadas','Bulegoak eta itunpeko ortopediak'],catalog:['Visados, dietéticos y ortoprótesis','Bisatuak, dietetikoak eta ortoprotesiak']}
 const hot=['it-mutua','far-visado','ort-renovar','seg-supuestos','rei-urgencia']
@@ -39,7 +39,7 @@ const nav=k=>btn('go:'+k,icon(k,19)+'<span>'+label(k)+'</span>'+(k==='saved'&&sa
 function frame(){
  document.documentElement.lang=eu?'eu':'es'
  $('#side').innerHTML=`<div class="brand">${btn('go:home','<img src="marca.svg" alt="" width="34"><b>Ikus<span>Med</span></b>')}${ib('menu','x',tr('Cerrar','Itxi'))}</div>
- <nav>${['home','services','catalog','dir','saved','sources','live'].map(nav).join('')}<h3>${tr('Áreas de consulta','Kontsulta-arloak')}</h3>${[...Object.keys(areas).slice(0,3),'dva',...Object.keys(areas).slice(3)].map(nav).join('')}
+ <nav>${['home','services','catalog','dir','normas','saved','sources','live'].map(nav).join('')}<h3>${tr('Áreas de consulta','Kontsulta-arloak')}</h3>${[...Object.keys(areas).slice(0,3),'dva',...Object.keys(areas).slice(3)].map(nav).join('')}
  <div class="line"></div>${['tools','review'].map(nav).join('')}</nav>
  <div class="pilot">${btn('go:help',icon('shield',21)+'<span>'+tr('Entorno piloto','Proba-ingurunea')+'<small>'+tr('Sin datos personales','Datu pertsonalik gabe')+'</small></span>')}</div>`
  $('header').innerHTML=`<div class="bread">${ib('menu',innerWidth<960?'menu':'panel',tr('Mostrar u ocultar menú','Erakutsi edo ezkutatu menua'))}<b>${link(ext(eu?'insEU':'dir'),tr('Inspección médica','Ikuskaritza medikoa')+' ↗','headerlink')}</b><em>/</em><span>${label(page)}</span></div>
@@ -93,7 +93,7 @@ function results(){
  if(publicTel(term))return phoneResults(term)
  if(sensitive(term))return block()
  if(!flow&&term.trim()){flow=classify(term);if(flow?.topic!=='privacy'&&(isPhoneQuery(term)||vaQuery(term)))flow=null}
- if(flow)return flowView()
+ if(flow)return flowView()+(flow.topic==='privacy'?'':textMatches(term))
  if(outside(term))return noResult()
  if(missingYear(term))return info(tr('No consta una convocatoria para ese año en esta base. Solo se ha incorporado la de 2026, ya cerrada. Revisa las publicaciones de Salud antes de aplicar sus condiciones.','Ez dago urte horretako deialdirik bilduma honetan. 2026koa bakarrik dago eta itxita dago. Begiratu Osasunaren argitalpenak baldintzak aplikatu aurretik.'),true)+sourceBtn('norm')+cardsBar(['ayu-adherencia'])
  const list=rank(cards.filter(c=>!area||c.area===area),term),{ix,px,town}=catalogHits(term,area)
@@ -113,6 +113,7 @@ function results(){
  if(px.length)h+=heading(tr('Catálogo ortoprotésico · Euskadi y SNS','Ortoprotesien katalogoa · Euskadi eta OSN'),btn('showpx',tr('Abrir catálogo','Ireki katalogoa'),'textbtn'))+'<div class="box">'+px.slice(0,3).map(prodrow).join('')+'</div>'
  if(ix.length)h+=heading(tr('Listados de Euskadi','Euskadiko zerrendak')+' · '+ix.length,btn('showix',tr('Ver catálogo','Ikusi katalogoa'),'textbtn'))+'<div class="box">'+ix.slice(0,4).map(ixLink).join('')+'</div>'+info(tr('Una coincidencia en el índice no acredita la financiación. Comprueba presentación, indicación y edición en la fuente.','Aurkibidean agertzeak ez du finantzaketa egiaztatzen. Egiaztatu aurkezpena, indikazioa eta edizioa iturrian.'))
  if(list.length)h+=heading(list.length+' '+(h?tr(list.length===1?'ficha relacionada':'fichas relacionadas','fitxa lotuta'):tr(list.length===1?'ficha':'fichas','fitxa')),btn('go:guide',icon('guide',17)+label('guide'),'textbtn'))+rows(list.slice(0,limit))+more(list.length)
+ h+=textMatches(term)
  if(docs.length)h+=heading(label('sources'))+'<div class="box">'+docs.map(s=>sourceItem(s)).join('')+'</div>'
  if(!h&&(/visado|medicamento|farmac|bisatu|botika/.test(norm(term))||/^\d{6}$/.test(term.trim())))return noResult()+'<div class="actions extras">'+sourceBtn('far-cima','CIMA')+sourceBtn('far-bif','BIFIMED')+sourceBtn('far-gv')+'</div>'
  return h||noResult()
@@ -120,6 +121,7 @@ function results(){
 function pageIntro(){
  if(page==='home')return home()
  let top='<div class="title"><h1>'+label(page)+'</h1>'+(areas[page]?btn('start:'+page,icon('guide',18)+label('guide'),'mini'):'')+'</div>'
+ if(page==='normas')return top+textPage()
  if(page==='services')return top+servicePage()
  if(page==='dva')return top+vaPage()
  if(page==='saved')return top+(saved.length?rows(saved.map(k=>byId[k])):`<div class="box empty">${badge('saved')}<h2>${tr('Ten tus fichas a mano','Izan fitxak eskura')}</h2><p>${tr('Usa el marcador de una ficha para guardarla en este navegador.','Erabili fitxaren laster-marka nabigatzaile honetan gordetzeko.')}</p>${btn('go:all',label('all'),'primary')}</div>`)
@@ -147,8 +149,11 @@ function route(){
  if($('#reader').open)$('#reader').close()
  const [k,v,code]=location.hash.slice(1).split('/')
  if(k==='f'&&Object.hasOwn(byId,v)){if(!$('#side').children.length)render();openCard(v,false);return}
- let next=Object.hasOwn(areas,k)||['home','services','dva','saved','sources','tools','review','all','results','calc','guide','lists','dir','catalog','help','aid','live'].includes(k)?k:'home'
- closeDialog();flow=null;currentCase='';confirmList='';calcMemo={};page=next;area=areas[next]?next:'';term='';filter='';kind='';limit=20;resetTool({tab:v,product:next==='calc'&&v==='ort'&&products.find(p=>p.codePart===norm(code))?.code});restoreCatalog({entry:next==='catalog'?code:''});render()
+ let next=Object.hasOwn(areas,k)||['home','services','dva','saved','sources','tools','review','all','results','calc','guide','lists','dir','catalog','help','aid','live','normas'].includes(k)?k:'home'
+ closeDialog();flow=null;currentCase='';confirmList='';calcMemo={};page=next;area=areas[next]?next:'';term='';filter='';kind='';limit=20;resetTool({tab:v,product:next==='calc'&&v==='ort'&&products.find(p=>p.codePart===norm(code))?.code});restoreCatalog({entry:next==='catalog'?code:''})
+ if(next==='normas'&&volumes.some(t=>t.id===v))kind=v
+ render()
+ if(next==='normas'&&kind&&code)openPassage(kind+'~'+code)
 }
 function closeDialog(){if($('#modal .toast'))document.body.append($('.toast'));if($('#modal').open)$('#modal').close();active=''}
 function closeCard(){closeDialog();if(location.hash.startsWith('#f/'))history.replaceState(null,'','#'+page);if(page==='home'&&!term)$('#homebody').outerHTML=home().split('<div id="instant"></div>')[1]}
@@ -181,6 +186,9 @@ function copyText(s){
 function cardText(c){let v=txt(c);return [v.q,stateText(c),...govRows(c).map(p=>p.join(" · ")),v.a,...v.steps.map((s,i)=>i+1+'. '+s),v.warn,...c.refs.map(([k,t,h])=>src[k].title+' · '+t+' '+ext(k,h)),tr('IkusMed · Piloto sin validar','IkusMed · Balioztatu gabeko proba')+' · '+reviewed(c)].join('\n\n')}
 const reasons=[['Revisar la respuesta','Berrikusi erantzuna'],['Fuente desactualizada','Iturri zaharkitua'],['Falta información','Informazioa falta da'],['Revisar traducción','Berrikusi itzulpena']]
 function dispatch(a,b){
+ if(a==='passage')return openPassage(b)
+ if(a==='textsearch')return go('normas',{filter:term})
+ if(a==='volume')return go('normas',{kind:b,tab:b})
  if(a==='read')return readDocument(b)
  if($('#reader').open)$('#reader').close()
  if(a==='endread')return
@@ -216,7 +224,8 @@ function refresh(){
  if(page==='home'){
  $('#homebody').hidden=!!term.trim()
  $('#instant').innerHTML=term.trim()?results():''
- }else if(page==='sources')$('#out').innerHTML=library()
+ }else if(page==='normas')$('#out').innerHTML=textResults()
+ else if(page==='sources')$('#out').innerHTML=library()
  else if(['results','all'].includes(page)||areas[page])$('#out').innerHTML=results()
  else updateTool()
 }
@@ -231,6 +240,7 @@ $('#modal').addEventListener('cancel',e=>{e.preventDefault();closeCard()})
 window.addEventListener('popstate',route)
 async function init(){
  try{
+ const texts=fetch('normas.json').then(r=>r.json()).catch(()=>[])
  const files=await Promise.all(['it','far','ort','ayu','cen','ges','viajes','presentaciones','establecimientos'].map(k=>fetch('data/'+k+'.json').then(r=>r.json())))
  const directoryData=files.pop();meds=files.pop();let group=new Map()
  for(let f of files){for(let s of f.sources){
@@ -251,6 +261,7 @@ async function init(){
  group.get(src.nom.url).areas.push('far','pro')
  for(let k of ['norm','bopv','boe'])group.get(src[k].url).areas.push(...Object.keys(areas))
  group.get(src['far-list'].url).areas.push('far','pro');group.get(src['pro-list'].url).areas.push('pro')
+ indexTexts(await texts)
  saved=saved.filter(k=>byId[k]);for(let k in flags)if(!byId[k])delete flags[k]
  route()
  }catch(e){console.error(e);$('#main').innerHTML='<div class="box empty">No se pudo abrir la documentación. Comprueba la conexión y recarga la página.</div>'}

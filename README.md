@@ -36,3 +36,11 @@ Al cambiar una publicación hay que contrastar cada documento y su paginación, 
 - En /#catalog/ort se filtra por tabla vasca, familia, visado, código actual o anterior. En /#catalog/ort/PIT000A aparecen las variantes por actividad. La vida media del SNS y el plazo de renovación vasco se muestran por separado.
 - En /#catalog/pro se puede buscar por código, nombre, presentación, empresa y grupo dietético. En /#catalog/far hay fichas del índice de visado con códigos ATC y marcas donde se han identificado. El detalle clínico disponible varía por presentación. No extrapolar a otras indicaciones.
 - Las fichas se construyen en web/catalog.js a partir de web/data/ort.json y web/data/far.json. Se consultan sin descargar los originales. Las referencias externas son opcionales. No hay sincronización automática ni se ejecutan decisiones administrativas.
+
+## Normativa y protocolos
+
+La ruta `#normas` busca en la selección local de `web/normas.json`. Un enlace como `#normas/cen1/17` abre un artículo. La búsqueda se mantiene en el navegador. El identificador de la fuente y el número de apartado son públicos.
+
+El corte de 18/12/2026 contiene 145 artículos de diez disposiciones, 19 bases de la convocatoria de adherencia de 2026 y una selección de la Directriz 1/2026 (instrucciones 1, 2, 3, 9 y 10 en ES y EU) y del apartado de diagnóstico de los dos protocolos de dietéticos. No incluye disposiciones finales, modificaciones posteriores, todas las instrucciones, tablas de importes ni formularios. Los textos se muestran en el idioma de la publicación extraída. Los PDF se han convertido a texto automáticamente y requieren cotejo profesional.
+
+Cada volumen guarda el identificador de fuente de web/data, su huella SHA-256, la página inicial de cada apartado y el texto. Para actualizar, contrastar el PDF de origen y su vigencia, volver a extraer el contenido si cambia, separar las columnas por idioma, revisar cortes y numeración (incluido 19 bis), actualizar el corte y las pruebas. No sustituir la edición sin comprobar las remisiones de las fichas. La compilación de producción no descarga ni modifica documentación oficial.

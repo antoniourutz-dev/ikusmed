@@ -7,6 +7,20 @@ const env=vm.createContext({document:dom,window:surface,innerWidth:1350,location
 for(const [,f] of fs.readFileSync('web/index.html','utf8').matchAll(/<script defer src="([^"?]+)/g))vm.runInContext(fs.readFileSync('web/'+f,'utf8'),env,{filename:f})
 vm.runInContext(`(async()=>{
 await init()
+assert.equal(volumes.length,15)
+assert.equal(passages.length,176)
+assert.equal(passages.filter(t=>t.mode==='art').length,145)
+for(const v of volumes){
+ assert(src[v.id]&&v.digest.length===64)
+ assert.equal(new Set(v.docs.map(d=>d.n)).size,v.docs.length)
+ for(const d of v.docs)assert(d.text.length>45&&d.p>0&&!d.text.includes('�'))
+}
+assert(findTexts('31/2006 artículo 17').some(t=>t.id==='cen1'&&t.n==='17'))
+assert(findTexts('segunda opinión artículo 5').some(t=>t.id==='seg1'&&t.n==='5'))
+assert.equal(findTexts('31/2006 artículo 19 bis')[0].n,'19.bis')
+assert(findTexts('acta de comprobación').some(t=>t.id==='cen1'))
+assert(findTexts('fenilcetonuria').some(t=>t.id==='pro-an1'))
+assert(!findTexts('DNI 00000000T').length)
 assert.equal(products.length,840)
 assert.equal(products.filter(v=>v.source==='ort1').length,833)
 assert.equal(products.filter(v=>v.local.length).length,815)
@@ -52,7 +66,7 @@ assert.deepEqual(Array.from(variants(products.find(x=>x.code==='PIT 000A')),x=>[
 assert(variants(products.find(x=>x.code==='PSA 020A')).some(r=>r.check&&!r.amounts.length))
 for(const lang of [false,true]){
  eu=lang
- for(const h of ['home','services','dir','dir/stores','dva','ort','catalog/ort','catalog/far','live','calc/ort/SRM040A','sources','ayu','tools','guide']){
+ for(const h of ['home','normas','services','dir','dir/stores','dva','ort','catalog/ort','catalog/far','live','calc/ort/SRM040A','sources','ayu','tools','guide']){
   location.hash='#'+h
   route()
   const html=pageIntro()

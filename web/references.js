@@ -36,6 +36,7 @@ function documentBody(id,pageNo=''){
   body=link('https://www.boe.es/buscar/act.php?id='+law,tr('Leer en la web del BOE','Irakurri BOEren webgunean')+' ↗','primary')
  }
  if(entries)body+=heading(tr('Entradas de la página ','Orrialdeko sarrerak · ')+pageNo)+'<div class="box">'+entries+'</div>'
+ body+=textIndex(id)
  if(guides.length){
   body+=heading(tr('Consultas relacionadas','Lotutako kontsultak')+' · '+guides.length)
   body+=guides.map((c,i)=>{
@@ -50,6 +51,6 @@ function readDocument(key){
  const [id,p]=key.split('~'),d=$('#reader')
  if(!Object.hasOwn(src,id)||!isDocument(id)||!/^\d*$/.test(p))return
  d.innerHTML=documentBody(id,p)
- d.showModal()
+ if(!d.open)d.showModal()
  d.scrollTop=0
 }
