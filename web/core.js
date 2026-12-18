@@ -152,13 +152,20 @@ const day=86400000
 function dateVal(s){const n=Date.parse(s+'T00:00:00Z');return s&&Number.isFinite(n)&&new Date(n).toISOString().slice(0,10)===s?n:NaN}
 const keyDate=n=>new Date(n).toISOString().slice(0,10)
 function addMonths(d,m){let x=new Date(d),j=x.getUTCDate();x.setUTCDate(1);x.setUTCMonth(x.getUTCMonth()+m);return Math.min(+x+(j-1)*day,+new Date(Date.UTC(x.getUTCFullYear(),x.getUTCMonth()+1,0)))}
-const holidays='01-01 01-06 03-19 04-02 04-03 04-06 04-28 05-01 07-25 08-05 08-15 10-12 12-08 12-25'.split(' ').map(d=>'2026-'+d)
+// Sede electrónica de Euskadi. Decreto 90/2026 y BOTHA 116 del 09/10/2026 para 2027.
+const calendarGV={
+ 2026:'01-01 01-06 03-19 04-02 04-03 04-06 04-28 05-01 07-25 08-05 08-15 10-12 12-08 12-25',
+ 2027:'01-01 01-06 03-25 03-26 03-29 04-28 05-01 08-05 10-07 10-12 11-01 12-06 12-08 12-25'
+}
+const holidays=Object.entries(calendarGV).flatMap(([year,dates])=>dates.split(' ').map(d=>year+'-'+d))
 function deadline(n,count,mode,extra=[]){
  if(!(count>0&&count<=365&&Number.isInteger(count)&&Number.isFinite(n)))return null
  const closed=d=>[0,6].includes(new Date(d).getUTCDay())||(mode==='gv'?holidays:extra).includes(keyDate(d))
- const first=n+day
- for(let i=0;i<count;){n+=day;if(mode==='days'||!closed(n))i++}
- if(mode==='gv'&&(keyDate(first).slice(0,4)!=='2026'||keyDate(n).slice(0,4)!=='2026'))return null
+ for(let i=0;i<count;){
+  n+=day
+  if(mode==='gv'&&!Object.hasOwn(calendarGV,new Date(n).getUTCFullYear()))return null
+  if(mode==='days'||!closed(n))i++
+ }
  return n
 }
 if(typeof module!=='undefined')module.exports={ortho,specific,missingYear,outside,norm,terms,sensitive,prepare,rank,day,dateVal,addMonths,keyDate,deadline}

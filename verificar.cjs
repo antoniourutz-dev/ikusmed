@@ -22,7 +22,13 @@ assert.equal(files[2].products.length,new Set(files[2].products.map(p=>p.code)).
 assert.equal(keyDate(addMonths(dateVal('2024-02-29'),12)),'2025-02-28')
 assert.equal(keyDate(deadline(dateVal('2026-03-31'),3,'gv')),'2026-04-08')
 assert.equal(keyDate(deadline(dateVal('2026-12-24'),1,'custom',['2026-12-25'])),'2026-12-28')
-assert.equal(deadline(dateVal('2026-12-30'),3,'gv'),null)
+for(const [start,count,end] of [
+ ['2026-12-30',3,'2027-01-05'],['2026-12-31',3,'2027-01-07'],
+ ['2027-03-24',1,'2027-03-30'],['2027-04-27',1,'2027-04-29'],
+ ['2027-08-04',1,'2027-08-06'],['2027-10-06',1,'2027-10-08'],
+ ['2027-12-03',2,'2027-12-09']
+])assert.equal(keyDate(deadline(dateVal(start),count,'gv')),end)
+assert.equal(deadline(dateVal('2027-12-31'),1,'gv'),null)
 assert.equal(keyDate(deadline(dateVal('2026-12-30'),3,'days')),'2027-01-02')
 assert.equal(keyDate(deadline(dateVal('2026-01-01'),364,'days')),'2026-12-31')
 assert.equal(dateVal('2026-02-29'),NaN)
