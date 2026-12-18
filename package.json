@@ -8,5 +8,8 @@
   },
   "engines": {
     "node": "24.x"
+  },
+  "devDependencies": {
+    "pdfjs-dist": "5.4.624"
   }
 }
