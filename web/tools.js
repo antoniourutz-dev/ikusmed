@@ -115,7 +115,7 @@ function catalog(){
  return indexedCatalog()
 }
 const num=(id,t,type='date',defaultValue='',attrs='')=>`<label class="field"><span>${t}</span><input id="${id}" data-num="1" type="${type}" value="${esc(numbers[id]??defaultValue)}" ${attrs}></label>`
-const fmt=n=>new Intl.DateTimeFormat(eu?'eu-ES':'es-ES',{timeZone:'UTC',day:'2-digit',month:'short',year:'numeric'}).format(n)
+const fmt=n=>eu?keyDate(n).replaceAll('-','/'):new Intl.DateTimeFormat('es-ES',{timeZone:'UTC',day:'2-digit',month:'short',year:'numeric'}).format(n)
 const dataRow=(t,v)=>'<div class="value"><span>'+esc(t)+'</span><b>'+esc(v)+'</b></div>'
 const cardsBar=ids=>'<div class="actions extras">'+ids.map(id=>btn('open:'+id,esc(txt(byId[id]).q),'mini')).join('')+'</div>'
 function calculator(){
