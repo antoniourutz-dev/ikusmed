@@ -1,0 +1,14 @@
+.documentLink{text-align:left;white-space:normal;flex-wrap:wrap;overflow-wrap:anywhere}
+.source.documentLink{background:white}
+.source.documentLink:hover{background:#f2faf9}
+.source.documentLink>span:nth-child(2){flex:1;min-width:145px}
+.readHint{color:#10665e;font-size:.81rem;font-weight:650}
+.source .readHint{margin-left:auto}
+#reader article{overflow-wrap:anywhere;padding:clamp(16px,4vw,32px)}
+#reader h1{font-size:clamp(1.25rem,3vw,1.65rem);margin:.45em 0}
+#reader .guideRef{padding:14px 0;border-top:1px solid #dfe8ec}
+.guideRef summary{cursor:pointer;color:#154e61;font-weight:650}
+.guideRef small{display:block;margin:10px 0;color:#476275}
+.guideRef li{padding-bottom:6px;line-height:1.55}
+#reader .original,#reader .actions{margin-top:20px}
+@media(max-width:560px){.source .readHint{margin-left:0}.source.documentLink>span:nth-child(2){min-width:0;width:100%}}

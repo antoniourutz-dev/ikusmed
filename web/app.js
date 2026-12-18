@@ -31,7 +31,7 @@ const shortSource=k=>({boe:'BOE',bopv:'BOPV',nom:'Nomenclátor',norm:tr('Normati
 const portalBar=()=>'<div class="actions">'+['boe','bopv','norm','far-cima','far-bif','nom','cen4'].map(k=>sourceBtn(k,shortSource(k))).join('')+'</div>'
 const pastEdition=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Madrid'}).format(new Date())>'2026-12-31'
 const freshness=c=>pastEdition()&&['far','ort','pro','ayu'].includes(c.area)?info(tr('Edición de diciembre de 2026. Confirma los requisitos, importes y plazos en la edición actual antes de aplicar esta información.','2026ko abenduko edizioa. Erabili aurretik, egiaztatu indarreko baldintzak, zenbatekoak eta epeak.'),true):''
-const sourceBtn=(id,title='',hash='')=>link(ext(id,hash),icon('book',17)+esc(title||src[id].title),'mini')
+const sourceBtn=(id,title='',hash='')=>referenceLink(id,hash,icon('book',17)+esc(cleanTitle(title||src[id].title)),'mini')
 const input=(id,placeholder,value='',attrs='')=>`<label class="filter">${icon('search')}<input id="${id}" type="search" maxlength="220" autocomplete="off" spellcheck="false" aria-label="${esc(placeholder)}" placeholder="${esc(placeholder)}" value="${esc(value)}" ${attrs}></label>`
 function select(id,options,current='',title=''){return `<label class="select">${title?`<span>${title}</span>`:''}<select id="${id}" aria-label="${esc(title||options[0][1])}">${options.map(([k,t])=>`<option value="${esc(k)}" ${k===current?'selected':''}>${esc(t)}</option>`).join('')}</select></label>`}
 const areaSelect=()=>select('area',[['',tr('Todas las áreas','Arlo guztiak')],...Object.keys(areas).map(k=>[k,label(k)])],area)
@@ -63,7 +63,7 @@ function home(){
 }
 const more=(n)=>n>limit?btn('more',tr('Mostrar más','Erakutsi gehiago')+' ('+(n-limit)+')','mini more'):''
 function sourceItem(s,section='',hash=''){
- return link(ext(s.id,hash),`<span class="kind ${s.kind}">${label(s.kind)}</span><span><b>${esc(s.title)}</b><small>${esc(s.org)}${section?' · '+esc(section):''}</small></span>`,'source')
+ return referenceLink(s.id,hash,`<span class="kind ${s.kind}">${label(s.kind)}</span><span><b>${esc(cleanTitle(s.title))}</b><small>${esc(s.org)}${section?' · '+esc(section):''}</small></span>`,'source')
 }
 function library(){
  const keys=norm(filter).split(' ').filter(Boolean),list=sources.filter(s=>(!kind||s.kind===kind)&&(!area||s.areas.includes(area))&&keys.every(w=>s.search.includes(w)))
@@ -144,6 +144,7 @@ function go(next,options={}){
  render();scrollTo(0,0)
 }
 function route(){
+ if($('#reader').open)$('#reader').close()
  const [k,v,code]=location.hash.slice(1).split('/')
  if(k==='f'&&Object.hasOwn(byId,v)){if(!$('#side').children.length)render();openCard(v,false);return}
  let next=Object.hasOwn(areas,k)||['home','services','dva','saved','sources','tools','review','all','results','calc','guide','lists','dir','catalog','help','aid','live'].includes(k)?k:'home'
@@ -180,6 +181,10 @@ function copyText(s){
 function cardText(c){let v=txt(c);return [v.q,stateText(c),...govRows(c).map(p=>p.join(" · ")),v.a,...v.steps.map((s,i)=>i+1+'. '+s),v.warn,...c.refs.map(([k,t,h])=>src[k].title+' · '+t+' '+ext(k,h)),tr('IkusMed · Piloto sin validar','IkusMed · Balioztatu gabeko proba')+' · '+reviewed(c)].join('\n\n')}
 const reasons=[['Revisar la respuesta','Berrikusi erantzuna'],['Fuente desactualizada','Iturri zaharkitua'],['Falta información','Informazioa falta da'],['Revisar traducción','Berrikusi itzulpena']]
 function dispatch(a,b){
+ if(a==='read')return readDocument(b)
+ if($('#reader').open)$('#reader').close()
+ if(a==='endread')return
+ if(a==='storelist')return go('dir',{tab:'stores',kind:b})
  if(['path','choose','edit','resumecase','casecalc','caselist','resumecheck','newcheck','watch','article','batch','affected','drug','byactive','selectactive','packs'].includes(a))return flowAction(a,b)
  switch(a){
  case 'ix':case 'life':case 'shelf':return catalogAction(a,b)
@@ -221,20 +226,20 @@ document.addEventListener('input',e=>{let {id,value}=e.target;if(id==='cn'){if($
  if(e.target.dataset.num){if($('#verified')){numbers.verified=false;$('#verified').checked=false}numbers[id]=value;updateTool();return}
  if(['query','filter'].includes(id)){flow=null;currentCase='';limit=20;if(id==='query')term=value;else filter=value;refresh()}})
 document.addEventListener('change',e=>{const el=e.target;if(el.id==='substance'){serial++;$('#byactive').replaceChildren();return}if(el.id==='visaFilter'||el.id==='nutri'){if(el.id==='visaFilter')visibility=el.value;else nutriGroup=el.value;limit=20;refresh();return}if(el.id==='family'||el.id==='territory'){if(el.id==='family')productFamily=el.value;else kind=el.value;limit=20;refresh();return}if(el.id==='area'||el.id==='kind'){flow=null;currentCase='';if(el.id==='area')area=el.value;else kind=el.value;limit=20;refresh()}else toolChange(el)})
-document.addEventListener('keydown',e=>{if(e.key==='Escape')document.body.classList.remove('menu');if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'&&!active){e.preventDefault();if(!$('#query'))go('home');$('#query').focus()}})
+document.addEventListener('keydown',e=>{if($('#reader').open)return;if(e.key==='Escape')document.body.classList.remove('menu');if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'&&!active){e.preventDefault();if(!$('#query'))go('home');$('#query').focus()}})
 $('#modal').addEventListener('cancel',e=>{e.preventDefault();closeCard()})
 window.addEventListener('popstate',route)
 async function init(){
  try{
- const files=await Promise.all(['it','far','ort','ayu','cen','ges','viajes','presentaciones'].map(k=>fetch('data/'+k+'.json').then(r=>r.json())))
- meds=files.pop();let group=new Map()
+ const files=await Promise.all(['it','far','ort','ayu','cen','ges','viajes','presentaciones','establecimientos'].map(k=>fetch('data/'+k+'.json').then(r=>r.json())))
+ const directoryData=files.pop();meds=files.pop();let group=new Map()
  for(let f of files){for(let s of f.sources){
  src[s.id]=s
  if(!group.has(s.url))group.set(s.url,{...s,areas:[],search:''})
  const u=group.get(s.url);u.search+=' '+norm(s.title+' '+s.org+' '+s.url)
  if(s.id==='rei6')u.title=s.title
  }
- if(f.stores)stores=f.stores
+ if(f.stores)stores=f.stores.map(o=>({...o,region:'Gipuzkoa'})).concat(directoryData.entries)
  if(f.products)products=f.products.map(idxProduct)
  if(f.index)index=f.index.map(v=>({...v,search:norm([v.term,v.atc,v.pack,v.company,...(v.brands||[])].join(' '))}))
  }

@@ -10,7 +10,16 @@ await init()
 assert.equal(products.length,840)
 assert.equal(products.filter(v=>v.source==='ort1').length,833)
 assert.equal(products.filter(v=>v.local.length).length,815)
-assert.equal(stores.length,69)
+assert.equal(stores.length,241)
+for(const [region,count] of [['Araba',43],['Bizkaia',129],['Gipuzkoa',69]])assert.equal(stores.filter(x=>x.region===region).length,count)
+for(const s of sources.filter(x=>isDocument(x.id))){
+ assert(!sourceItem(s).includes('href='))
+ const html=documentBody(s.id)
+ assert(html.includes(esc(ext(s.id)))&&html.includes('docTitle')&&!html.includes('undefined'),s.id)
+ assert(html.includes('guideRef')||html.includes('primary'),s.id)
+}
+assert(documentBody('far-list','15').includes('SEMAGLUTIDA'))
+assert(documentBody('adapt','21').includes('SRM 040A'))
 assert.equal(contacts.length,24)
 assert.equal(matchContacts("teléfono de ortoprótesis en Gipuzkoa")[0].nums.length,3)
 assert.equal(matchContacts("943 02 30 06")[0].type,'va')
@@ -48,8 +57,8 @@ for(const lang of [false,true]){
   route()
   const html=pageIntro()
   assert(!html.includes('undefined')&&!html.includes('NaN'),h)
-  if(h==='calc/ort/SRM040A')assert(html.includes('pdf#page=21')&&html.includes('258,15'))
-  if(h==='dva')assert(html.includes('943 02 30 06')&&html.includes('Solicitud-copia-DVA.pdf'))
+  if(h==='calc/ort/SRM040A')assert(html.includes('read:adapt~21')&&html.includes('258,15'))
+  if(h==='dva')assert(html.includes('943 02 30 06')&&html.includes('read:va-copy~'))
  }
  for(const name of ['adapt','mi','ms','linf']){
   catalogAction('shelf',name)

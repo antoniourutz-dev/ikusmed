@@ -148,7 +148,7 @@ async function loadCN(){
  }
  let v=r.value
  const table=k==='cima'?[[tr('Registro','Erregistroa'),v.registro],[tr('Principio activo','Printzipio aktiboa'),v.active],[tr('Comercializada','Merkaturatua'),presentBool(v.market)],[tr('Problema de suministro','Hornidura-arazoa'),presentBool(v.supply)]]:[[tr('Nomenclátor','Izendegia'),v.edition],[tr('Estado','Egoera'),v.nomenclature],[tr('Financiación','Finantzaketa'),v.status],[tr('Restricciones','Murrizketak'),v.restricted],[tr('Aportación','Ekarpena'),v.copay]]
- el.innerHTML=checkedAt(r)+'<p>'+esc(v.name)+'</p>'+table.map(([t,d])=>dataRow(t,d||tr('Sin dato','Daturik ez'))).join('')+((v.revoked||v.suspended)?info(tr('Revisa el estado de suspensión o revocación en CIMA.','Egiaztatu etendura edo ezeztapena CIMAn.'),true):'')+(v.url?link(v.url,tr('Ficha técnica','Fitxa teknikoa'),'mini'):'')
+ el.innerHTML=checkedAt(r)+'<p>'+esc(v.name)+'</p>'+table.map(([t,d])=>dataRow(t,d||tr('Sin dato','Daturik ez'))).join('')+((v.revoked||v.suspended)?info(tr('Revisa el estado de suspensión o revocación en CIMA.','Egiaztatu etendura edo ezeztapena CIMAn.'),true):'')+(v.url?originals(link(v.url,tr('Ficha técnica','Fitxa teknikoa')+' · CIMA ↗','mini')):'')
  if(k==='cima'){
  const related=bySubstance(v.active)
  if(related.length)el.innerHTML+='<div class="cross">'+tr('Coincidencias en el índice de visados de Euskadi','Euskadiko bisatuen aurkibideko emaitzak')+related.map(ixLink).join('')+'<small>'+tr('Comprueba indicación, formulación y presentación en el PDF vigente.','Egiaztatu indikazioa, formulazioa eta aurkezpena indarreko PDFan.')+'</small></div>'

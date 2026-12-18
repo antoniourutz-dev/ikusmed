@@ -1,0 +1,1382 @@
+{
+ "source": "storesAll",
+ "edition": "2026-12-09",
+ "entries": [
+  {
+   "town": "AMURRIO",
+   "listing": "ORTOPEDIA AMURRIO FRONTON 4 BAJO",
+   "zip": "01470",
+   "category": "I",
+   "region": "Araba",
+   "page": 1
+  },
+  {
+   "town": "LAUDIO/LLODIO",
+   "listing": "FARMACIA MIREIA FERNÁNDEZ CALLE VIÑA VIEJA, 9",
+   "zip": "01400",
+   "category": "II",
+   "region": "Araba",
+   "page": 1
+  },
+  {
+   "town": "VITORIA-GASTEIZ",
+   "listing": "AK ORTESIS PRÓTESIS CALLE REYES DE NAVARRA 18 BA",
+   "zip": "01013",
+   "category": "I",
+   "region": "Araba",
+   "page": 1
+  },
+  {
+   "town": "VITORIA-GASTEIZ",
+   "listing": "AUDIFONOS VITORIA CALLE SANCHO EL SABIO 27",
+   "zip": "01008",
+   "category": "III AUDIOPRÓTESIS > 10 AÑOS",
+   "region": "Araba",
+   "page": 1
+  },
+  {
+   "town": "VITORIA-GASTEIZ",
+   "listing": "AUDIKA CENTRO AUDITIVO VITORIA CALLE EDUARDO DATO N18",
+   "zip": "01005",
+   "category": "III AUDIOPROTESIS",
+   "region": "Araba",
+   "page": 1
+  },
+  {
+   "town": "VITORIA-GASTEIZ",
+   "listing": "AURAL CALLE FUEROS 18",
+   "zip": "01005",
+   "category": "III AUDIOPRÓTESIS",
+   "region": "Araba",
+   "page": 1
+  },
+  {
+   "town": "VITORIA-GASTEIZ",
+   "listing": "AYUDAS TÉCNICAS ARABA, S.L. AVENIDA GASTEIZ 51 BAJO",
+   "zip": "01008",
+   "category": "II",
+   "region": "Araba",
+   "page": 1
+  },
+  {
+   "town": "VITORIA-GASTEIZ",
+   "listing": "BIBEGI ÓPTICA Y AUDIOLOGÍA CALLE RICARDO BUESA 4",
+   "zip": "01008",
+   "category": "III AUDIOPROT. Y PROT. OCULAR",
+   "region": "Araba",
+   "page": 1
+  },
+  {
+   "town": "VITORIA-GASTEIZ",
+   "listing": "CALZADOS TRICIO SANCHO EL SABIO, 2",
+   "zip": "01008",
+   "category": "III CALZADO ORTOPÉDICO",
+   "region": "Araba",
+   "page": 1
+  },
+  {
+   "town": "VITORIA-GASTEIZ",
+   "listing": "CENTRO AUDITIVO ALAVÉS CALLE ANGULEMA 8",
+   "zip": "01004",
+   "category": "III AUDIOPROTESIS",
+   "region": "Araba",
+   "page": 1
+  },
+  {
+   "town": "VITORIA-GASTEIZ",
+   "listing": "CENTRO AUDITIVO REBECA AYALA C/ INDEPENDENCIA 20 BAJO",
+   "zip": "01005",
+   "category": "III AUDIOPROTESIS",
+   "region": "Araba",
+   "page": 1
+  },
+  {
+   "town": "VITORIA-GASTEIZ",
+   "listing": "CENTRO ORTOPÉDICO TEC S.L. OLAGUIBEL 34",
+   "zip": "01004",
+   "category": "I",
+   "region": "Araba",
+   "page": 1
+  },
+  {
+   "town": "VITORIA-GASTEIZ",
+   "listing": "FARMACIA AMAIA RUIZ DE LA YLLA ALONSO GERNIKAKO ARBOLA 17",
+   "zip": "01010",
+   "category": "II",
+   "region": "Araba",
+   "page": 1
+  },
+  {
+   "town": "VITORIA-GASTEIZ",
+   "listing": "FARMACIA ANA SANZ CALLE CARACAS, S/N",
+   "zip": "01012",
+   "category": "II",
+   "region": "Araba",
+   "page": 1
+  },
+  {
+   "town": "VITORIA-GASTEIZ",
+   "listing": "FARMACIA BELTRAN DE HEREDIA (NACIONES UNIDAS) CALLE NACIONES UNIDAS 17",
+   "zip": "01015",
+   "category": "II",
+   "region": "Araba",
+   "page": 1
+  },
+  {
+   "town": "VITORIA-GASTEIZ",
+   "listing": "FARMACIA CAROLINA LOPEZ DE HEREDIA BULEVAR DE SALBURUA, 5",
+   "zip": "01003",
+   "category": "II",
+   "region": "Araba",
+   "page": 1
+  },
+  {
+   "town": "VITORIA-GASTEIZ",
+   "listing": "FARMACIA CESAR QUIJANO ECHARTE C.B CALLE PUERTO DE AZACETA 2",
+   "zip": "01013",
+   "category": "II",
+   "region": "Araba",
+   "page": 2
+  },
+  {
+   "town": "VITORIA-GASTEIZ",
+   "listing": "FARMACIA DONOSTIA CALLE DONOSTIA 29",
+   "zip": "01010",
+   "category": "II",
+   "region": "Araba",
+   "page": 2
+  },
+  {
+   "town": "VITORIA-GASTEIZ",
+   "listing": "FARMACIA ETCHABERRY ARJIZ CALLE HONDURAS 12",
+   "zip": "01012",
+   "category": "II",
+   "region": "Araba",
+   "page": 2
+  },
+  {
+   "town": "VITORIA-GASTEIZ",
+   "listing": "FARMACIA EVA MALLAGARAY DE BENITO CALLE LOS HERRAN 32",
+   "zip": "01002",
+   "category": "II",
+   "region": "Araba",
+   "page": 2
+  },
+  {
+   "town": "VITORIA-GASTEIZ",
+   "listing": "FARMACIA ISABEL LOPEZ DE HEREDIA ORTIZ DE ZARATE,22",
+   "zip": "01005",
+   "category": "II",
+   "region": "Araba",
+   "page": 2
+  },
+  {
+   "town": "VITORIA-GASTEIZ",
+   "listing": "FARMACIA LAKUABIZKARRA (LDA. Mª JOSÉ GARCÍA-A CALLE PAMPLONA, 17",
+   "zip": "01010",
+   "category": "II",
+   "region": "Araba",
+   "page": 2
+  },
+  {
+   "town": "VITORIA-GASTEIZ",
+   "listing": "FARMACIA Mª CRUZ CARRASCAL PINTOR TOMAS ALFARO, 15",
+   "zip": "01008",
+   "category": "II",
+   "region": "Araba",
+   "page": 2
+  },
+  {
+   "town": "VITORIA-GASTEIZ",
+   "listing": "FARMACIA Mª EUGENIA FERNÁNDEZ DE TROCÓNIZ CALLE REYES DE NAVARRA, 3",
+   "zip": "01013",
+   "category": "II",
+   "region": "Araba",
+   "page": 2
+  },
+  {
+   "town": "VITORIA-GASTEIZ",
+   "listing": "FARMACIA Mª INES GARATE AVENIDA REINA SOFIA 27",
+   "zip": "01015",
+   "category": "II",
+   "region": "Araba",
+   "page": 2
+  },
+  {
+   "town": "VITORIA-GASTEIZ",
+   "listing": "FARMACIA MAITE IBARRA RAFAEL ALBERTI 6 BAJO",
+   "zip": "01010",
+   "category": "II",
+   "region": "Araba",
+   "page": 2
+  },
+  {
+   "town": "VITORIA-GASTEIZ",
+   "listing": "FARMACIA MARTA GAMARRA CALLE PORTAL DE CASTILLA 54",
+   "zip": "01007",
+   "category": "II",
+   "region": "Araba",
+   "page": 2
+  },
+  {
+   "town": "VITORIA-GASTEIZ",
+   "listing": "FARMACIA MONTEAGUDO CALLE ARANA 32",
+   "zip": "01002",
+   "category": "II",
+   "region": "Araba",
+   "page": 2
+  },
+  {
+   "town": "VITORIA-GASTEIZ",
+   "listing": "FARMACIA MONTEAGUDO REYES DE NAVARRA 45",
+   "zip": "01013",
+   "category": "II",
+   "region": "Araba",
+   "page": 2
+  },
+  {
+   "town": "VITORIA-GASTEIZ",
+   "listing": "FARMACIA ORTOPEDIA UNAI BERASATEGUI ASURABA MARTXOAK 8 ETORBIDEA",
+   "zip": "01002",
+   "category": "II",
+   "region": "Araba",
+   "page": 2
+  },
+  {
+   "town": "VITORIA-GASTEIZ",
+   "listing": "FARMACIA PASCUAL ESPINOSA C.B. CALLE PASEO DE ZUMAQUERA, 2",
+   "zip": "01006",
+   "category": "II",
+   "region": "Araba",
+   "page": 2
+  },
+  {
+   "town": "VITORIA-GASTEIZ",
+   "listing": "FARMACIA PEDRO RIVERO NIEVES CANO, 29-C",
+   "zip": "01006",
+   "category": "II",
+   "region": "Araba",
+   "page": 2
+  },
+  {
+   "town": "VITORIA-GASTEIZ",
+   "listing": "FARMACIA VÁZQUEZ CALLE ARIZNAVARRA,3",
+   "zip": "01007",
+   "category": "II",
+   "region": "Araba",
+   "page": 2
+  },
+  {
+   "town": "VITORIA-GASTEIZ",
+   "listing": "FORTI, S.L. URARTEA, 17",
+   "zip": "01010",
+   "category": "I",
+   "region": "Araba",
+   "page": 2
+  },
+  {
+   "town": "VITORIA-GASTEIZ",
+   "listing": "GAES VITORIA LA PAZ CALLE LA PAZ 3",
+   "zip": "01004",
+   "category": "III AUDIOPROTESIS",
+   "region": "Araba",
+   "page": 2
+  },
+  {
+   "town": "VITORIA-GASTEIZ",
+   "listing": "GENERAL OPTICA EDUARDO DATO, 9",
+   "zip": "01005",
+   "category": "III AUDIOPRÓTESIS > 10 AÑOS",
+   "region": "Araba",
+   "page": 2
+  },
+  {
+   "town": "VITORIA-GASTEIZ",
+   "listing": "MEDICAL OPTICA AUDICIÓN C/ LA PAZ, 29",
+   "zip": "01004",
+   "category": "III AUDIOPRÓTESIS > 10 AÑOS",
+   "region": "Araba",
+   "page": 2
+  },
+  {
+   "town": "VITORIA-GASTEIZ",
+   "listing": "ORTHOTECNIA CALLE ADRIANO VI 14 BAJO",
+   "zip": "01008",
+   "category": "I",
+   "region": "Araba",
+   "page": 2
+  },
+  {
+   "town": "VITORIA-GASTEIZ",
+   "listing": "ORTOPEDIA BASOA S.L CALLE BASOA 1 BAJO",
+   "zip": "01012",
+   "category": "I",
+   "region": "Araba",
+   "page": 2
+  },
+  {
+   "town": "VITORIA-GASTEIZ",
+   "listing": "ORTOPEDIA BIDARI SANTIAGO, 3",
+   "zip": "01002",
+   "category": "I",
+   "region": "Araba",
+   "page": 3
+  },
+  {
+   "town": "VITORIA-GASTEIZ",
+   "listing": "ORTOPEDIA FARIÑA S.L. CALLE SAN FRANCISCO N1",
+   "zip": "01001",
+   "category": "I",
+   "region": "Araba",
+   "page": 3
+  },
+  {
+   "town": "VITORIA-GASTEIZ",
+   "listing": "ORTOPEDIA GASTEIZ LOS HERRAN, 46-A",
+   "zip": "01003",
+   "category": "I",
+   "region": "Araba",
+   "page": 3
+  },
+  {
+   "town": "VITORIA-GASTEIZ",
+   "listing": "ORTOPEDIA INDAR CALLE BEATO TOMAS DE ZUMAR",
+   "zip": "01008",
+   "category": "I",
+   "region": "Araba",
+   "page": 3
+  },
+  {
+   "town": "ABADIÑO",
+   "listing": "FARMACIA LOPEZ ANTE Y VITORIA CALLE TRAÑABARREN 15",
+   "zip": "48220",
+   "category": "II",
+   "region": "Bizkaia",
+   "page": 3
+  },
+  {
+   "town": "ABANTOA",
+   "listing": "FARMACIA IBAI CARRAL CAMIRUAGA PLAZA HARITZALDE 6",
+   "zip": "48500",
+   "category": "II",
+   "region": "Bizkaia",
+   "page": 3
+  },
+  {
+   "town": "ALGORTA",
+   "listing": "CENTRO AUDITIVO AUDIOGROUP GETXO CALLE JUAN BAUTISTA ZABALA, 8",
+   "zip": "48991",
+   "category": "III AUDIOPROTESIS",
+   "region": "Bizkaia",
+   "page": 3
+  },
+  {
+   "town": "AMOREBIETA",
+   "listing": "FARMACIA JON RUIZ GOLVANO CALLE BIDE ZAHAR 14",
+   "zip": "48340",
+   "category": "II",
+   "region": "Bizkaia",
+   "page": 3
+  },
+  {
+   "town": "AMOREBIETA",
+   "listing": "FARMACIA ROSA MARÍA MELERO CALLE SAN PEDRO, 31",
+   "zip": "48340",
+   "category": "II",
+   "region": "Bizkaia",
+   "page": 3
+  },
+  {
+   "town": "AMOREBIETA",
+   "listing": "FARMACIA SARASKETA CALLE LUIS URRENGOETXEA Nº5",
+   "zip": "48340",
+   "category": "II",
+   "region": "Bizkaia",
+   "page": 3
+  },
+  {
+   "town": "BALMASEDA",
+   "listing": "FARMACIA ITZIAR AGIRRE BRINGAS PLAZA MARQUES LEGARDA",
+   "zip": "48800",
+   "category": "II",
+   "region": "Bizkaia",
+   "page": 3
+  },
+  {
+   "town": "BALMASEDA",
+   "listing": "FARMACIA TAMARA REDIA MORENO AVENIDA ENCARTACIONES 24",
+   "zip": "48800",
+   "category": "II",
+   "region": "Bizkaia",
+   "page": 3
+  },
+  {
+   "town": "BARAKALDO",
+   "listing": "ALAIN AFFLELOU ÓPTICO Y AUDIÓLOGO HERRIKO PLAZA, 7",
+   "zip": "48901",
+   "category": "III AUDIOPROTESIS",
+   "region": "Bizkaia",
+   "page": 3
+  },
+  {
+   "town": "BARAKALDO",
+   "listing": "AURAL BARAKALDO HERRIKO PLAZA, 12",
+   "zip": "48901",
+   "category": "III AUDIOPRÓTESIS > 10 AÑOS",
+   "region": "Bizkaia",
+   "page": 3
+  },
+  {
+   "town": "BARAKALDO",
+   "listing": "CENTRO AUDITIVO AUDIOGROUP CALLE ELCANO, 8",
+   "zip": "48901",
+   "category": "III AUDIOPROTESIS",
+   "region": "Bizkaia",
+   "page": 3
+  },
+  {
+   "town": "BARAKALDO",
+   "listing": "CENTRO VISIÓN-AUDICIÓN CRUCES CALLE PLAZA DE CRUCES 14 BAJ",
+   "zip": "48903",
+   "category": "III AUDIOPROTESIS > 10 A Y P.OCU",
+   "region": "Bizkaia",
+   "page": 3
+  },
+  {
+   "town": "BARAKALDO",
+   "listing": "CUES CENTRO AUDITIVO JUAN SEBASTIAN ELKANO, 19",
+   "zip": "48901",
+   "category": "III AUDIOPRÓTESIS > 10 AÑOS",
+   "region": "Bizkaia",
+   "page": 3
+  },
+  {
+   "town": "BARAKALDO",
+   "listing": "FARMACIA ARGOTE MUSGO AVENIDA LIBERTAD, 36",
+   "zip": "48901",
+   "category": "II",
+   "region": "Bizkaia",
+   "page": 3
+  },
+  {
+   "town": "BARAKALDO",
+   "listing": "FARMACIA JONE REGIL PAGAI CALLE RONDA AZKUE N12",
+   "zip": "48902",
+   "category": "II",
+   "region": "Bizkaia",
+   "page": 3
+  },
+  {
+   "town": "BARAKALDO",
+   "listing": "FARMACIA LA FLORIDA CALLE FLORIDA/CALLE ASTURIAS",
+   "zip": "48902",
+   "category": "II",
+   "region": "Bizkaia",
+   "page": 3
+  },
+  {
+   "town": "BARAKALDO",
+   "listing": "FARMACIA LEIRE ANDRACA CALLE LA PAZ, 1",
+   "zip": "48903",
+   "category": "II",
+   "region": "Bizkaia",
+   "page": 3
+  },
+  {
+   "town": "BARAKALDO",
+   "listing": "FARMACIA LEONARDO GONZÁLEZ ÁLVAREZ ALTOS HORNOS DE BIZKAIA, 12",
+   "zip": "48901",
+   "category": "II",
+   "region": "Bizkaia",
+   "page": 3
+  },
+  {
+   "town": "BARAKALDO",
+   "listing": "FARMACIA LLANO BARRON CALLE VISTA ALEGRE, 4",
+   "zip": "48903",
+   "category": "II",
+   "region": "Bizkaia",
+   "page": 4
+  },
+  {
+   "town": "BARAKALDO",
+   "listing": "GENERAL ÓPTICA, S.A. PZA. BIDE ONERA, 8",
+   "zip": "48902",
+   "category": "III AUDIOPRÓTESIS > 10 AÑOS",
+   "region": "Bizkaia",
+   "page": 4
+  },
+  {
+   "town": "BARAKALDO",
+   "listing": "ORTONORTE PLAZA AUZOLAN, 3",
+   "zip": "48901",
+   "category": "I",
+   "region": "Bizkaia",
+   "page": 4
+  },
+  {
+   "town": "BARAKALDO",
+   "listing": "ORTOPEDIA NERVIÓN VELÁZQUEZ, 9",
+   "zip": "48902",
+   "category": "I",
+   "region": "Bizkaia",
+   "page": 4
+  },
+  {
+   "town": "BARAKALDO",
+   "listing": "ORTOPEDIA TÉCNICA CRUCES CALLE EUSKALDUNA, 6",
+   "zip": "48903",
+   "category": "II",
+   "region": "Bizkaia",
+   "page": 4
+  },
+  {
+   "town": "BASAURI",
+   "listing": "ALAIN AFFLELOU ÓPTICO Y AUDIÓLOGO C.C.BILBONDO, LOCAL 28, BARRI",
+   "zip": "48970",
+   "category": "III AUDIOPROTESIS",
+   "region": "Bizkaia",
+   "page": 4
+  },
+  {
+   "town": "BASAURI",
+   "listing": "FARMACIA MARÍA DEL CARMEN DEL PRADO CALLE CATALUÑA, 52",
+   "zip": "48970",
+   "category": "II",
+   "region": "Bizkaia",
+   "page": 4
+  },
+  {
+   "town": "BASAURI",
+   "listing": "FARMACIA ORTOPEDIA JON CARRAL LEHENDAKARI AGIRRE, 67",
+   "zip": "48970",
+   "category": "II",
+   "region": "Bizkaia",
+   "page": 4
+  },
+  {
+   "town": "BASAURI",
+   "listing": "FARMACIA SANTIAGO RON LUÑO-MARTIN RON LUÑO CALLE KAREAGA GOIKOA Nº16",
+   "zip": "48970",
+   "category": "II",
+   "region": "Bizkaia",
+   "page": 4
+  },
+  {
+   "town": "BASAURI",
+   "listing": "ORTOPEDIA GASTEIZ-BASAURI DR. JOSE GARAY, 6 BAJO",
+   "zip": "48970",
+   "category": "I",
+   "region": "Bizkaia",
+   "page": 4
+  },
+  {
+   "town": "BASAURI",
+   "listing": "ORTOPEDIA LAGUNTZAK CALLE NAGUSIA 20",
+   "zip": "48970",
+   "category": "II",
+   "region": "Bizkaia",
+   "page": 4
+  },
+  {
+   "town": "BERANGO",
+   "listing": "SILVIA MAESO DE LA FUENTE C/JESÚS MARÍA LEIZAOLA 5 BAJO",
+   "zip": "48640",
+   "category": "II",
+   "region": "Bizkaia",
+   "page": 4
+  },
+  {
+   "town": "BERMEO",
+   "listing": "ORTOITURRI CALLE PANTZISKOKO 13",
+   "zip": "48370",
+   "category": "II",
+   "region": "Bizkaia",
+   "page": 4
+  },
+  {
+   "town": "BILBAO",
+   "listing": "LENCERIA ZUBIRI 1908 ALAMEDA RECALDE 35B",
+   "zip": "48011",
+   "category": "III CORSETERIA",
+   "region": "Bizkaia",
+   "page": 4
+  },
+  {
+   "town": "BILBAO",
+   "listing": "ABUELO ACTUAL INDAUTXU Mª DÍAZ DE HARO 26",
+   "zip": "48010",
+   "category": "II",
+   "region": "Bizkaia",
+   "page": 4
+  },
+  {
+   "town": "BILBAO",
+   "listing": "ALAIN AFFLELOU ÓPTICO Y AUDIÓLOGO CALLE CORREO, 19",
+   "zip": "48005",
+   "category": "III AUDIOPROTESIS",
+   "region": "Bizkaia",
+   "page": 4
+  },
+  {
+   "town": "BILBAO",
+   "listing": "AUDIKA CENTROS AUDITIVOS BILBAO CALLE NAVARRA N6",
+   "zip": "48001",
+   "category": "III AUDIOPROTESIS",
+   "region": "Bizkaia",
+   "page": 4
+  },
+  {
+   "town": "BILBAO",
+   "listing": "AUDIOGROUP CALLE JULIAN BOLIVAR ELORDUY",
+   "zip": "48004",
+   "category": "III AUDIOPRÓTESIS > 10 AÑOS",
+   "region": "Bizkaia",
+   "page": 4
+  },
+  {
+   "town": "BILBAO",
+   "listing": "AUDIOLOGÍA MARPER S.L. (BILBAO AUDICIÓN) LEHENDAKARI AGUIRRE 131",
+   "zip": "48015",
+   "category": "III AUDIOPROTESIS",
+   "region": "Bizkaia",
+   "page": 4
+  },
+  {
+   "town": "BILBAO",
+   "listing": "BAZAR MÉDICO BILBAO ORTOPEDIA S.L HURTADO DE AMEZAGA,14",
+   "zip": "48008",
+   "category": "I",
+   "region": "Bizkaia",
+   "page": 4
+  },
+  {
+   "town": "BILBAO",
+   "listing": "CENTRO AUDITIVO AUDIOGROUP REKALDE ALAMEDA RECALDE, 14",
+   "zip": "48009",
+   "category": "III AUDIOPROTESIS",
+   "region": "Bizkaia",
+   "page": 4
+  },
+  {
+   "town": "BILBAO",
+   "listing": "CENTRO AUDITIVO AURAL BILBAO S.L (Aural Widex) CALLE MÁXIMO AGUIRRE 19",
+   "zip": "48011",
+   "category": "III AUDIOPRÓTESIS",
+   "region": "Bizkaia",
+   "page": 4
+  },
+  {
+   "town": "BILBAO",
+   "listing": "CENTRO AUDITIVO GAUDI CALLE FELIPE ALCALDE UHAGÓN",
+   "zip": "48010",
+   "category": "III AUDIOPRÓTESIS",
+   "region": "Bizkaia",
+   "page": 4
+  },
+  {
+   "town": "BILBAO",
+   "listing": "CENTRO YEPES OCULARISTA ERCILLA 42 - 1º",
+   "zip": "48011",
+   "category": "III EPÍTESIS Y P. OCULARES",
+   "region": "Bizkaia",
+   "page": 5
+  },
+  {
+   "town": "BILBAO",
+   "listing": "CLINICA DAMBORENEA GRAN VIA, 46",
+   "zip": "48011",
+   "category": "III EPÍTESIS Y P. OCULARES",
+   "region": "Bizkaia",
+   "page": 5
+  },
+  {
+   "town": "BILBAO",
+   "listing": "CLINICA EUSKADI CENTRO AUDITIVO CALLE SANTA CLARA 12",
+   "zip": "48006",
+   "category": "III AUDIOPROTESIS",
+   "region": "Bizkaia",
+   "page": 5
+  },
+  {
+   "town": "BILBAO",
+   "listing": "CODA AUDIOLOGÍA CLÍNICA SL CALLE GORDÓNIZ 9",
+   "zip": "48010",
+   "category": "III AUDIOPRÓTESIS > 10 AÑOS",
+   "region": "Bizkaia",
+   "page": 5
+  },
+  {
+   "town": "BILBAO",
+   "listing": "FARMACIA ADRIANA ORUETA CALLE SANTA ANA DE BOLUETA,",
+   "zip": "48004",
+   "category": "II",
+   "region": "Bizkaia",
+   "page": 5
+  },
+  {
+   "town": "BILBAO",
+   "listing": "FARMACIA BEITIA COBO CALLE ERRONDOKO S/N",
+   "zip": "48015",
+   "category": "II",
+   "region": "Bizkaia",
+   "page": 5
+  },
+  {
+   "town": "BILBAO",
+   "listing": "FARMACIA ECHARRI GARCÍA CALLE HUERTAS DE LA VILLA 12",
+   "zip": "48007",
+   "category": "II",
+   "region": "Bizkaia",
+   "page": 5
+  },
+  {
+   "town": "BILBAO",
+   "listing": "FARMACIA ELENA RIVAS DIEZ AVDA. SAN ADRIAN 25",
+   "zip": "48003",
+   "category": "II",
+   "region": "Bizkaia",
+   "page": 5
+  },
+  {
+   "town": "BILBAO",
+   "listing": "FARMACIA GARMENDIA CALLE ÁNGEL ORTIZ ALFAU, 1",
+   "zip": "48003",
+   "category": "II",
+   "region": "Bizkaia",
+   "page": 5
+  },
+  {
+   "town": "BILBAO",
+   "listing": "FARMACIA GARMENDIA PURROY CALLE FIKA 65",
+   "zip": "48006",
+   "category": "II",
+   "region": "Bizkaia",
+   "page": 5
+  },
+  {
+   "town": "BILBAO",
+   "listing": "FARMACIA LDA. M.A. LINAZA PEÑA HELIODORO DE LA TORRE, 11",
+   "zip": "48014",
+   "category": "II",
+   "region": "Bizkaia",
+   "page": 5
+  },
+  {
+   "town": "BILBAO",
+   "listing": "FARMACIA LINAZA GARCÍA LEHENDAKARI AGUIRRE, 159",
+   "zip": "48015",
+   "category": "II",
+   "region": "Bizkaia",
+   "page": 5
+  },
+  {
+   "town": "BILBAO",
+   "listing": "FARMACIA LUCÍA PINILLA CALLE PABLO PICASSO, 15",
+   "zip": "48012",
+   "category": "II",
+   "region": "Bizkaia",
+   "page": 5
+  },
+  {
+   "town": "BILBAO",
+   "listing": "FARMACIA Mª ANGELES ARRUZA LARRASKITU, 1-B",
+   "zip": "48002",
+   "category": "II",
+   "region": "Bizkaia",
+   "page": 5
+  },
+  {
+   "town": "BILBAO",
+   "listing": "FARMACIA MARÍA ARCOCHA CALLE BUENOS AIRES, 11",
+   "zip": "48001",
+   "category": "II",
+   "region": "Bizkaia",
+   "page": 5
+  },
+  {
+   "town": "BILBAO",
+   "listing": "FARMACIA MARÍA GONZÁLEZ CAVIA CALLE SABINO ARANA, 6 BAJO",
+   "zip": "48013",
+   "category": "II",
+   "region": "Bizkaia",
+   "page": 5
+  },
+  {
+   "town": "BILBAO",
+   "listing": "FARMACIA RUEDA PERROT CALLE ZURBARANBARRI, 11",
+   "zip": "48007",
+   "category": "II",
+   "region": "Bizkaia",
+   "page": 5
+  },
+  {
+   "town": "BILBAO",
+   "listing": "FARMACIA RUIZ GOLVANO (PAULA RUIZ-IGNACIO SAN AVENIDA PAU CASALS, 1",
+   "zip": "48004",
+   "category": "II",
+   "region": "Bizkaia",
+   "page": 5
+  },
+  {
+   "town": "BILBAO",
+   "listing": "GAES ALAMEDA DR. AREILZA ALAMEDA DR AREILZA 5",
+   "zip": "48011",
+   "category": "III AUDIOPROTESIS",
+   "region": "Bizkaia",
+   "page": 5
+  },
+  {
+   "town": "BILBAO",
+   "listing": "GAES AMPLIFON BILBAO-AREILZA ALAMEDA DR. AREILZA 5",
+   "zip": "48011",
+   "category": "III AUDIOPROTESIS > 10 AÑOS",
+   "region": "Bizkaia",
+   "page": 5
+  },
+  {
+   "town": "BILBAO",
+   "listing": "GEES BILBAO ERCILLA CALLE ERCILLA n 29",
+   "zip": "48011",
+   "category": "III AUDIOPROTESIS",
+   "region": "Bizkaia",
+   "page": 5
+  },
+  {
+   "town": "BILBAO",
+   "listing": "GENERAL OPTICA GRAN VÍA, 6",
+   "zip": "48011",
+   "category": "III AUDIOPRÓTESIS > 10 AÑOS",
+   "region": "Bizkaia",
+   "page": 5
+  },
+  {
+   "town": "BILBAO",
+   "listing": "GENERAL OPTICA, S.A. ERCILLA, 30",
+   "zip": "48011",
+   "category": "III P. OCULARES",
+   "region": "Bizkaia",
+   "page": 5
+  },
+  {
+   "town": "BILBAO",
+   "listing": "ORTO MISSA, S.L. FERNANDEZ DEL CAMPO, 8",
+   "zip": "48010",
+   "category": "I",
+   "region": "Bizkaia",
+   "page": 6
+  },
+  {
+   "town": "BILBAO",
+   "listing": "ORTOPEDIA BILBAO CALLE PÉREZ GALDÓS, 30",
+   "zip": "48010",
+   "category": "I",
+   "region": "Bizkaia",
+   "page": 6
+  },
+  {
+   "town": "BILBAO",
+   "listing": "ORTOPEDIA BIORTEK S. L. ALAMEDA URKIJO, 71",
+   "zip": "48013",
+   "category": "I",
+   "region": "Bizkaia",
+   "page": 6
+  },
+  {
+   "town": "BILBAO",
+   "listing": "ORTOPEDIA BOLUETA GRUPO SAGARMINIAGA BLOQUE",
+   "zip": "48004",
+   "category": "I",
+   "region": "Bizkaia",
+   "page": 6
+  },
+  {
+   "town": "BILBAO",
+   "listing": "ORTOPEDIA DEUSTO AVENIDA MADARIAGA,1",
+   "zip": "48014",
+   "category": "I",
+   "region": "Bizkaia",
+   "page": 6
+  },
+  {
+   "town": "BILBAO",
+   "listing": "ORTOPEDIA GALDAKAO, S.L. DR. AREILZA, 50",
+   "zip": "48010",
+   "category": "I",
+   "region": "Bizkaia",
+   "page": 6
+  },
+  {
+   "town": "BILBAO",
+   "listing": "ORTOPEDIA NERVION S.A. LUIS POWER, 20",
+   "zip": "48014",
+   "category": "I",
+   "region": "Bizkaia",
+   "page": 6
+  },
+  {
+   "town": "BILBAO",
+   "listing": "ORTOPEDIA NERVION, S.A. HEROS, 19",
+   "zip": "48009",
+   "category": "I",
+   "region": "Bizkaia",
+   "page": 6
+  },
+  {
+   "town": "BILBAO",
+   "listing": "ORTOPEDIA ORTO SPORT C.B. LICENCIADO POZA, 6",
+   "zip": "48008",
+   "category": "II",
+   "region": "Bizkaia",
+   "page": 6
+  },
+  {
+   "town": "BILBAO",
+   "listing": "ORTOPEDIA ORTOKA CALLE DR. AREILZA 4",
+   "zip": "48011",
+   "category": "I",
+   "region": "Bizkaia",
+   "page": 6
+  },
+  {
+   "town": "BILBAO",
+   "listing": "PITXUFLITOS ORTOPEDIA INFANTIL Mar Mediterráneo S/N-Bajo",
+   "zip": "48015",
+   "category": "I",
+   "region": "Bizkaia",
+   "page": 6
+  },
+  {
+   "town": "BILBAO",
+   "listing": "PROSORD AURELIANO VALLE, 3",
+   "zip": "48010",
+   "category": "III AUDIOPRÓTESIS",
+   "region": "Bizkaia",
+   "page": 6
+  },
+  {
+   "town": "BILBAO",
+   "listing": "VIDA INDEPENDIENTE BIZITZA Ada. Gregorio Revilla, 37",
+   "zip": "48010",
+   "category": "II",
+   "region": "Bizkaia",
+   "page": 6
+  },
+  {
+   "town": "DURANGO",
+   "listing": "FARMACIA ORTOPEDIA AMAIA IRIGOYEN BALENCIAGA PLAZA EZKURDI Nº8",
+   "zip": "48200",
+   "category": "II",
+   "region": "Bizkaia",
+   "page": 6
+  },
+  {
+   "town": "DURANGO",
+   "listing": "FARMACIA UNAMUNZAGA MURUETA TORRE, 2 C",
+   "zip": "48200",
+   "category": "II",
+   "region": "Bizkaia",
+   "page": 6
+  },
+  {
+   "town": "DURANGO",
+   "listing": "MEDICAL OPTICA-AUDICION Plaza Magdalena esquina calle Ermo",
+   "zip": "48200",
+   "category": "III AUDIOPRÓTESIS > 10 AÑOS",
+   "region": "Bizkaia",
+   "page": 6
+  },
+  {
+   "town": "DURANGO",
+   "listing": "OPTICALIA DURANGO PLAZA EZKURDI 1",
+   "zip": "48200",
+   "category": "III AUDIOPROTESIS",
+   "region": "Bizkaia",
+   "page": 6
+  },
+  {
+   "town": "DURANGO",
+   "listing": "ORTOPEDIA NERVION FRAY JUAN DE ZUMARRAGA, 11",
+   "zip": "48200",
+   "category": "I",
+   "region": "Bizkaia",
+   "page": 6
+  },
+  {
+   "town": "ERANDIO",
+   "listing": "FARMACIA RUTH LUCÍA DÍAZ RAMÓN ETXEGORRI, 3",
+   "zip": "48950",
+   "category": "II",
+   "region": "Bizkaia",
+   "page": 6
+  },
+  {
+   "town": "ETXEBARRI",
+   "listing": "FARMACIA ZÁRRAGA SUÁREZ CALLE METACAL, 6",
+   "zip": "48450",
+   "category": "II",
+   "region": "Bizkaia",
+   "page": 6
+  },
+  {
+   "town": "GALDAKAO",
+   "listing": "CENTRO AUDITIVO AUDIOGROUP GALDAKAO CALLE JUAN BAUTISTA URIARTE,",
+   "zip": "48960",
+   "category": "III AUDIOPROTESIS",
+   "region": "Bizkaia",
+   "page": 6
+  },
+  {
+   "town": "GALDAKAO",
+   "listing": "FARMACIA Mª CRUZ BALANZATEGUI BERNARDINO LOIOLAKO INAZIO, 14",
+   "zip": "48960",
+   "category": "II",
+   "region": "Bizkaia",
+   "page": 6
+  },
+  {
+   "town": "GALDAKAO",
+   "listing": "ORTOPEDIA ARRATIA CALLE EUSKADI 11",
+   "zip": "48960",
+   "category": "I",
+   "region": "Bizkaia",
+   "page": 6
+  },
+  {
+   "town": "GERNIKA",
+   "listing": "FARMACIA MORENO IZAGUIRRE CALLE MESTIKABASO, 19",
+   "zip": "48300",
+   "category": "II",
+   "region": "Bizkaia",
+   "page": 7
+  },
+  {
+   "town": "GERNIKA",
+   "listing": "ORTOPEDIA FARMACIA BOYRA ARTEKALE, 1",
+   "zip": "48300",
+   "category": "II",
+   "region": "Bizkaia",
+   "page": 7
+  },
+  {
+   "town": "GERNIKA",
+   "listing": "ORTOPEDIA UGALDE C.B. SAN JUAN, 3",
+   "zip": "48300",
+   "category": "I",
+   "region": "Bizkaia",
+   "page": 7
+  },
+  {
+   "town": "GETXO",
+   "listing": "FARMACIA M. LÓPEZ-LINARES LARRUCEA KASUNE, 10",
+   "zip": "48990",
+   "category": "II",
+   "region": "Bizkaia",
+   "page": 7
+  },
+  {
+   "town": "GETXO",
+   "listing": "FARMACIA AMAIA MONASTERIO CALLE GORBEA, 2",
+   "zip": "48930",
+   "category": "II",
+   "region": "Bizkaia",
+   "page": 7
+  },
+  {
+   "town": "GETXO",
+   "listing": "FARMACIA AMELIA JIMÉNEZ SESMA ILLETAS, 12",
+   "zip": "48990",
+   "category": "II",
+   "region": "Bizkaia",
+   "page": 7
+  },
+  {
+   "town": "GETXO",
+   "listing": "FARMACIA ANA ELOSUA GARCÍA CALLE IBAIONDO, 9",
+   "zip": "48930",
+   "category": "II",
+   "region": "Bizkaia",
+   "page": 7
+  },
+  {
+   "town": "GETXO",
+   "listing": "FARMACIA CRISTINA ESQUISABEL AVDA. DE ALGORTA 32",
+   "zip": "48992",
+   "category": "II",
+   "region": "Bizkaia",
+   "page": 7
+  },
+  {
+   "town": "GETXO",
+   "listing": "FARMACIA MONASTERIO CANTABRANA CALLE VILLA DE PLENCIA, 4",
+   "zip": "48930",
+   "category": "II",
+   "region": "Bizkaia",
+   "page": 7
+  },
+  {
+   "town": "GETXO",
+   "listing": "FARMACIA SOFÍA EZQUERRA GALARZA AVDA. DEL ANGEL, 2",
+   "zip": "48993",
+   "category": "II",
+   "region": "Bizkaia",
+   "page": 7
+  },
+  {
+   "town": "GETXO",
+   "listing": "GENERAL OPTICA S. A. MAYOR, 10",
+   "zip": "48930",
+   "category": "III AUDIOPRÓTESIS > 10 AÑOS",
+   "region": "Bizkaia",
+   "page": 7
+  },
+  {
+   "town": "GETXO",
+   "listing": "GETXO OPTICOS S.L.(ALAIN AFFLElOU OPTICO Y AUDI C/LAS MERCEDES Nº17",
+   "zip": "48930",
+   "category": "III AUDIOPROTESIS > 10 A",
+   "region": "Bizkaia",
+   "page": 7
+  },
+  {
+   "town": "GETXO",
+   "listing": "ORTOPEDIA IRAITXA IBAIBIDE, 30 BAJO",
+   "zip": "48930",
+   "category": "I",
+   "region": "Bizkaia",
+   "page": 7
+  },
+  {
+   "town": "GETXO",
+   "listing": "ORTOPEDIA TECNICA SASOIA TELLETXE, 17 BAJO",
+   "zip": "48990",
+   "category": "I",
+   "region": "Bizkaia",
+   "page": 7
+  },
+  {
+   "town": "IURRETA",
+   "listing": "FARMACIA MARTINA IRIGOYEN BALENCIAGA Y RAFAE BIXENTE KAPANAGA, 3",
+   "zip": "48215",
+   "category": "II",
+   "region": "Bizkaia",
+   "page": 7
+  },
+  {
+   "town": "LEIOA",
+   "listing": "FARMACIA CRISTINA TIEMBLO CALLE SABINO ARANA, 89",
+   "zip": "48940",
+   "category": "II",
+   "region": "Bizkaia",
+   "page": 7
+  },
+  {
+   "town": "LEIOA",
+   "listing": "FARMACIA MARÍA GARCÍA ORTIZ CALLE MAIATZAREN BATA, 4",
+   "zip": "48940",
+   "category": "II",
+   "region": "Bizkaia",
+   "page": 7
+  },
+  {
+   "town": "LEIOA",
+   "listing": "FARMACIA MARTA NARDIZ CIRARDA Calle Mendibile, 1",
+   "zip": "48940",
+   "category": "II",
+   "region": "Bizkaia",
+   "page": 7
+  },
+  {
+   "town": "LEMOA",
+   "listing": "FARMACIA ANDREA LAVÍN ABADÍA CALLE ATUTXA SAILBURUA, 1",
+   "zip": "49330",
+   "category": "II",
+   "region": "Bizkaia",
+   "page": 7
+  },
+  {
+   "town": "MALLABIA",
+   "listing": "FARMACIA ARRONATEGUI CALLE MALLE-AZPI, S/N",
+   "zip": "48269",
+   "category": "II",
+   "region": "Bizkaia",
+   "page": 7
+  },
+  {
+   "town": "MUNGIA",
+   "listing": "ORTOPEDIA MUNGIA CALLE LAUAXETA OLERKARI, 27 B",
+   "zip": "48100",
+   "category": "I",
+   "region": "Bizkaia",
+   "page": 7
+  },
+  {
+   "town": "MUNGUIA",
+   "listing": "FARMACIA CARLOS AGUIRRE MORÁN CONCORDIA ALKARTASUNA, 8",
+   "zip": "48100",
+   "category": "II",
+   "region": "Bizkaia",
+   "page": 7
+  },
+  {
+   "town": "MUNGUIA",
+   "listing": "FARMACIA CRISTINA GUMUZIO AITA ELORRIAGA, 16",
+   "zip": "48100",
+   "category": "II",
+   "region": "Bizkaia",
+   "page": 7
+  },
+  {
+   "town": "MUNGUIA",
+   "listing": "FARMACIA GOLZARRI CALLE LAUAXETA, 12",
+   "zip": "48100",
+   "category": "II",
+   "region": "Bizkaia",
+   "page": 8
+  },
+  {
+   "town": "PORTUGALETE",
+   "listing": "ELÍAS AUDICIÓN CALLE GENERAL CASTAÑOS, 49",
+   "zip": "48920",
+   "category": "III AUDIOPROTESIS",
+   "region": "Bizkaia",
+   "page": 8
+  },
+  {
+   "town": "PORTUGALETE",
+   "listing": "FARMACIA ANGELA ANGOITIA SIMON BOLIVAR, 9-11",
+   "zip": "48920",
+   "category": "II",
+   "region": "Bizkaia",
+   "page": 8
+  },
+  {
+   "town": "PORTUGALETE",
+   "listing": "FARMACIA ESTEBANEZ CALLE GENERAL CASTAÑOS 50",
+   "zip": "48920",
+   "category": "II",
+   "region": "Bizkaia",
+   "page": 8
+  },
+  {
+   "town": "PORTUGALETE",
+   "listing": "FARMACIA JAVIER FERNÁNDEZ GIL C/ABATXOLO, 19",
+   "zip": "48920",
+   "category": "II",
+   "region": "Bizkaia",
+   "page": 8
+  },
+  {
+   "town": "PORTUGALETE",
+   "listing": "FARMACIA JUAN DEL CARRE LOPEZ CALLE BARRENGOITIA S/N",
+   "zip": "48920",
+   "category": "II",
+   "region": "Bizkaia",
+   "page": 8
+  },
+  {
+   "town": "PORTUGALETE",
+   "listing": "FARMACIA LEIRE AZCONA CALLE VICTOR CHÁVARRI, 29",
+   "zip": "48930",
+   "category": "II",
+   "region": "Bizkaia",
+   "page": 8
+  },
+  {
+   "town": "PORTUGALETE",
+   "listing": "FARMACIA MARTA CARAMÉS ESTEFANÍA CALLE MUGAKOA S/N",
+   "zip": "48920",
+   "category": "II",
+   "region": "Bizkaia",
+   "page": 8
+  },
+  {
+   "town": "PORTUGALETE",
+   "listing": "GENERAL OPTICA, S. A. AVDA ABARO, 2",
+   "zip": "48920",
+   "category": "III AUDIOPRÓTESIS > 10 AÑOS",
+   "region": "Bizkaia",
+   "page": 8
+  },
+  {
+   "town": "SANTURTZI",
+   "listing": "ELÍAS VISIÓN-AUDICIÓN CALLE JUAN XXIII, 9",
+   "zip": "48980",
+   "category": "III AUDIOPROTESIS",
+   "region": "Bizkaia",
+   "page": 8
+  },
+  {
+   "town": "SANTURTZI",
+   "listing": "FARMACIA ALONSO-ESPARZA C.B. J.M BARANDIARAN, 18",
+   "zip": "48980",
+   "category": "II",
+   "region": "Bizkaia",
+   "page": 8
+  },
+  {
+   "town": "SANTURTZI",
+   "listing": "FARMACIA LORENA SIERRA VADILLO AVENIDA MURRIETA, 36",
+   "zip": "48980",
+   "category": "II",
+   "region": "Bizkaia",
+   "page": 8
+  },
+  {
+   "town": "SANTURTZI",
+   "listing": "FARMACIA ORTOPEDIA ORAA JOSE MIGUEL DE BARANDIARAN,",
+   "zip": "48980",
+   "category": "II",
+   "region": "Bizkaia",
+   "page": 8
+  },
+  {
+   "town": "SESTAO",
+   "listing": "A-B ORTOPEDIA TECNICA SESTAO BUENAVISTA, 18",
+   "zip": "48910",
+   "category": "I",
+   "region": "Bizkaia",
+   "page": 8
+  },
+  {
+   "town": "SESTAO",
+   "listing": "FARMACIA IÑIGO EGUSKIZA SÁNCHEZ GRAN VÍA, 39",
+   "zip": "48910",
+   "category": "II",
+   "region": "Bizkaia",
+   "page": 8
+  },
+  {
+   "town": "SOPELANA",
+   "listing": "FARMACIA GONZALO SALDAÑA URRUTIA CALLE SABINO ARANA, 28",
+   "zip": "48600",
+   "category": "II",
+   "region": "Bizkaia",
+   "page": 8
+  },
+  {
+   "town": "TRAPAGARAN",
+   "listing": "FARMACIA MARÍA GARCÍA VIVANCO CALLE RAMÓN DURAÑONA, 18",
+   "zip": "45510",
+   "category": "II",
+   "region": "Bizkaia",
+   "page": 8
+  },
+  {
+   "town": "TRAPAGARAN",
+   "listing": "FARMACIA MONICA REY MAYOR Y BEATRIZ REY MAYO PINTOR NIETO ULIBARRI, 2",
+   "zip": "48510",
+   "category": "II",
+   "region": "Bizkaia",
+   "page": 8
+  },
+  {
+   "town": "USANSOLO",
+   "listing": "FARMACIA MARTA DÍAZ CAMPO CALLE OLETXE, 23",
+   "zip": "48960",
+   "category": "II",
+   "region": "Bizkaia",
+   "page": 8
+  }
+ ]
+}

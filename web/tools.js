@@ -80,7 +80,7 @@ function toolView(){
  case 'tools':return '<div class="toolgrid">'+toolsPanel()+'</div>'+heading(tr('Accesos directos','Lasterbideak'))+'<div class="actions">'+btn('go:aid',tr('Comprobar copago 2026','Egiaztatu 2026ko koordainketa'),'mini')+['it6','far-cima','far-bif','rei4','cen4'].map(id=>sourceBtn(id)).join('')+'</div>'
  case 'guide':return flow?flowView():quickPaths()+guide()
  case 'live':return connectionPage()
- case 'dir':return tabnav()+'<div class="controls">'+input('filter',tab==='offices'?tr('Servicio, municipio o teléfono público','Zerbitzua, udalerria edo telefono publikoa'):tr('Establecimiento o municipio','Establezimendua edo udalerria'),filter)+(tab==='offices'?dirControls():'')+'</div><div id="out">'+directory()+'</div>'
+ case 'dir':return tabnav()+'<div class="controls">'+input('filter',tab==='offices'?tr('Servicio, municipio o teléfono público','Zerbitzua, udalerria edo telefono publikoa'):tr('Establecimiento o municipio','Establezimendua edo udalerria'),filter)+(tab==='offices'?dirControls():select('territory',[['',tr('Todos los territorios','Lurralde guztiak')],['Araba','Araba / Álava'],['Bizkaia','Bizkaia'],['Gipuzkoa','Gipuzkoa']],kind))+'</div><div id="out">'+directory()+'</div>'
  case 'catalog':return tabnav()+(catalogItem?catalogEntry():catalogHeader()+'<div id="out">'+catalog()+'</div>')
  case 'calc':return tabnav()+(tab==='aid'?aid():calculator())
  case 'aid':return aid()
@@ -99,12 +99,16 @@ function guide(){
  return h+heading(tr('Selecciona tu duda','Hautatu zure zalantza'))+rows(ids.map(id=>byId[id]))+(guideArea==='ayu'&&routeKey==='0'?btn('go:aid',tr('Revisar requisitos','Berrikusi baldintzak'),'primary more'):'')
 }
 const office=([town,osi,address,phone,mail])=>`<div class="box office"><div><strong>${esc(town)}</strong><small>${esc(osi)} · ${esc(address)}</small></div><div>${phone.split(' / ').map(t=>'<a href="tel:+34'+t.replaceAll(' ','')+'">'+icon('tel',16)+t+'</a>').join(' · ')}${mail?'<small>'+mail+'@euskadi.eus</small>':''}</div></div>`
-const storeRow=o=>'<div class="box office"><div><strong>'+esc(o.name)+'</strong><small>'+esc(o.town+' · '+o.address+' · '+o.zip)+'</small></div><b>'+esc(o.category)+'</b></div>'
+const storeRow=o=>'<div class="box office"><div><strong>'+esc(o.name||o.listing)+'</strong><small>'+esc([o.address,o.zip,o.town,o.region].filter(Boolean).join(' · '))+'</small></div><b>'+esc(o.category)+'</b></div>'
 function directory(){
  if(tab==='offices')return phones()
  if(sensitive(filter))return block()
- const q=norm(filter).replace(/renteria/,'errenteria').replace('eerrenteria','errenteria').replace('guipuzcoa','gipuzkoa'),list=stores.filter(x=>q.split(' ').every(w=>norm(Object.values(x).join(' ')).includes(w)))
- return links([['ort3','Gipuzkoa · PDF'],['storesAll','Euskadi · PDF'],['storesA','Araba · PDF'],['storesB','Bizkaia · PDF']])+info(tr('El buscador cubre Gipuzkoa. Confirma la vigencia del convenio y la categoría autorizada en el listado oficial.','Bilatzaileak Gipuzkoa hartzen du. Egiaztatu hitzarmenaren indarraldia eta baimendutako kategoria zerrenda ofizialean.'))+heading('Gipuzkoa · '+list.length,quickCard('ort-convenio',tr('Categorías','Kategoriak')))+(list.length?list.slice(0,limit).map(storeRow).join('')+more(list.length):noResult())
+ const q=norm(filter).replace(/\brenteria\b/g,'errenteria').replace('guipuzcoa','gipuzkoa').replace('alava','araba').replace('vizcaya','bizkaia')
+ const list=stores.filter(x=>(!kind||x.region===kind)&&q.split(' ').every(w=>norm([x.town,x.name,x.address,x.listing,x.zip,x.category,x.region].join(' ')).includes(w)))
+ return heading((kind||'Euskadi')+' · '+list.length,quickCard('ort-convenio',tr('Categorías','Kategoriak')))+
+ '<p class="meta">'+tr('Listado del 09/12/2026. Confirma la vigencia del convenio y la categoría autorizada.','2026/12/09ko zerrenda. Egiaztatu hitzarmenaren indarraldia eta baimendutako kategoria.')+'</p>'+
+ (list.length?list.slice(0,limit).map(storeRow).join('')+more(list.length):noResult())+
+ originals(Object.keys(storeSources).map(id=>link(ext(id),esc(storeSources[id]||'Euskadi')+' · PDF ↗','mini')).join(''))
 }
 const cur=v=>v==null?tr('Sin precisar','Zehaztu gabe'):new Intl.NumberFormat('es-ES',{style:'currency',currency:'EUR'}).format(v)
 const pname=v=>eu?v.eu:v.name

@@ -86,7 +86,7 @@ function vaPage(){
 }
 function servicePage(){
  const groups=[
- [tr('Asistencia sanitaria y desplazamientos','Osasun laguntza eta joan-etorriak'),jump('rei','rei')+sourceBtn('rei2',tr('Autorización previa','Aurretiko baimena'))+sourceBtn('rei3',tr('Reintegro','Itzulketa'))+sourceBtn('rei4',tr('Formulario · PDF','Inprimakia · PDF'))+sourceBtn('rei5',tr('Directriz 1/2026','1/2026 Jarraibidea'))],
+ [tr('Asistencia sanitaria y desplazamientos','Osasun laguntza eta joan-etorriak'),jump('rei','rei')+sourceBtn('rei2',tr('Autorización previa','Aurretiko baimena'))+sourceBtn('rei3',tr('Reintegro','Itzulketa'))+sourceBtn('rei4',tr('Solicitud de prestación','Prestazio eskaera'))+sourceBtn('rei5',tr('Directriz 1/2026','1/2026 Jarraibidea'))],
  [label('ort'),toOrth()+jump('ort','ort',tr('Criterios y visado','Irizpideak eta bisatua'))+btn('storetown:',tr('Establecimientos con convenio','Itunpeko establezimenduak'),'mini')],
  [tr('Incapacidad temporal y permanente','Aldi baterako ezintasuna eta ezintasun iraunkorra'),jump('it','it')+btn('calc:it',label('calc'),'mini')+jump('dir','tel')],
  [tr('Visado farmacéutico','Farmazia bisatua'),jump('far','far')+sourceBtn('pf',tr('Prestaciones farmacéuticas','Farmazia prestazioak'))+jump('live','live')],
