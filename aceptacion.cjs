@@ -3,7 +3,7 @@ const assert=require('node:assert/strict')
 const core=require('./web/core.js')
 Object.assign(global,core)
 const {classify,decide,questions}=require('./web/rules.js')
-const files=['it','far','ort','ayu','cen','ges','viajes'].map(k=>require('./web/data/'+k+'.json'))
+const files=['it','far','ort','ayu','cen','ges','viajes','derechos'].map(k=>require('./web/data/'+k+'.json'))
 const ids=new Set(files.flatMap(x=>x.cards).map(x=>x.id))
 const sources=new Set(files.flatMap(x=>x.sources).map(x=>x.id))
 const tests=[

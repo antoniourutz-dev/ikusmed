@@ -104,10 +104,11 @@ function block(raw,part){
 function basque(body,key){
  const text=flatten(body)
  const date=text.match(/(?:[úu]ltima modificaci[oó]n|actualizaci[oó]n)\s*:?\s*(\d{2}\/\d{2}\/20\d\d)/i)?.[1]
- assertResult(/euskadi/i.test(text)&&date&&({dva:/voluntades anticipadas/i,med:/visado/i,ins:/inspecci[oó]n m[eé]dica/i,aid:/copago|adherencia/i,calendar:/inh[áa]biles/i})[key].test(text))
- return {updated:date.split('/').reverse().join('-'),edition:[...new Set([...body.matchAll(/href\s*=\s*["']([^"'<>]+\.(?:pdf|docx))(?:[?#][^"']*)?["']/ig)].map(m=>m[1].split('/').pop()).filter(s=>/visado|dieteticos|directriz|establecimientos|protesis-m[is]|presoterapia|adaptacion-nuevo-catalogo|dva|modificacion-de-datos|adherencia/i.test(s)))].sort().slice(0,18)}
+ assertResult((key==='wait'?/osakidetza/i:/euskadi/i).test(text)&&date&&({wait:/listas de espera/i,dva:/voluntades anticipadas/i,med:/visado/i,ins:/inspecci[oó]n m[eé]dica/i,aid:/copago|adherencia/i,calendar:/inh[áa]biles/i})[key].test(text))
+ return {updated:date.split('/').reverse().join('-'),edition:[...new Set([...body.matchAll(/href\s*=\s*["']([^"'<>]+\.(?:pdf|docx))(?:[?#][^"']*)?["']/ig)].map(m=>m[1].split('/').pop()).filter(s=>/listas-de-espera|visado|dieteticos|directriz|establecimientos|protesis-m[is]|presoterapia|adaptacion-nuevo-catalogo|dva|modificacion-de-datos|adherencia/i.test(s)))].sort().slice(0,18)}
 }
 const pages={
+ wait:'https://www.osakidetza.euskadi.eus/listas-de-espera/webosk00-oskcon/es/',
  dva:'https://www.euskadi.eus/informacion/voluntades-anticipadas-va/web01-a2inform/es/',
  med:'https://www.euskadi.eus/informacion/medicamentos-de-visado/web01-a2farma/es/',
  ins:'https://www.euskadi.eus/informacion/inspeccion-medica/web01-a2inform/es/',

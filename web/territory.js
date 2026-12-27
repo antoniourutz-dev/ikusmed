@@ -2,7 +2,7 @@
 // Public service directory. Only an exact public number can bypass the personal-data filter.
 const isVA=c=>c.id==='ayu-voluntades'||c.id.startsWith('dva-')
 const edition=c=>c.edition||2
-const reviewed=c=>edition(c)===3?'18/12/2026':'17/12/2026'
+const reviewed=c=>edition(c)===4?'27/12/2026':edition(c)===3?'18/12/2026':'17/12/2026'
 const official=()=>link(ext(eu?'insEU':'dir'),icon('book',17)+tr('Inspección médica · Euskadi.eus','Ikuskaritza medikoa · Euskadi.eus')+' ↗','official')
 const jump=(k,i,t)=>btn('go:'+k,icon(i,17)+(t||label(k)),'mini')
 const toOrth=()=>btn('cat:ort',icon('ort',18)+tr('Catálogo ortoprotésico','Ortoprotesien katalogoa'),'mini')

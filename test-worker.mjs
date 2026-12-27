@@ -8,7 +8,7 @@ let requests=[],responder,lookups=0,files=0
 global.fetch=async (url,options)=>{
  const u=new URL(url)
  assert.equal(u.protocol,'https:')
- assert(['www.euskadi.eus','www.boe.es','cima.aemps.es','www.sanidad.gob.es'].includes(u.hostname))
+ assert(['www.euskadi.eus','www.osakidetza.euskadi.eus','www.boe.es','cima.aemps.es','www.sanidad.gob.es'].includes(u.hostname))
  assert.deepEqual(Object.keys(options.headers),u.hostname==='www.sanidad.gob.es'?['Accept','User-Agent','Accept-Language']:['Accept']);assert.equal(options.redirect,'manual')
  requests.push(u)
  return responder(u)
@@ -72,6 +72,12 @@ for(let [k,label] of Object.entries({dva:'Voluntades anticipadas',med:'Visados',
  assert.equal(gv.updated,'2026-11-30')
  assert.deepEqual(gv.edition,['20260605-DVA-CAS.docx','Protesis-MS-2022-.pdf','visado.pdf'])
 }
+responder=u=>html('<h1>Osakidetza Euskadi · Listas de espera</h1><a href="/docs/Listas-de-espera-a-29-de-noviembre-de-2026.pdf">PDF</a>Fecha de última modificación: 01/12/2026')
+const wait=(await get('gv/wait')).value
+assert.deepEqual(wait,{updated:'2026-12-01',edition:['Listas-de-espera-a-29-de-noviembre-de-2026.pdf']})
+responder=u=>html('<bloque id="a1-6"><version fecha_publicacion="20181206"><p>Artículo 14</p></version></bloque>')
+assert.equal((await get('art/lopd/a1-6')).value.versions[0].text,'Artículo 14')
+await get('art/lopd/a14',400)
 const ix=JSON.parse(file('web/data/far.json')).index.findIndex(x=>x.term==='SEMAGLUTIDA')
 responder=u=>u.pathname.endsWith('maestras')?Response.json({resultados:[{nombre:'SEMAGLUTIDA',id:111}]}):Response.json({pagina:1,totalFilas:1,tamanioPagina:25,resultados:[{cn:123456,nombre:'Prueba',comerc:true,pactivos:'SEMAGLUTIDA'}]})
 const matched=(await get('active/'+ix+'/1')).value

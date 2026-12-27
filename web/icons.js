@@ -1,4 +1,9 @@
 const paths={
+der:'M12 3v18M6 21h12M3 6h18M5 6l-4 9h8L5 6M19 6l-4 9h8l-4-9M1 15q4 5 8 0M15 15q4 5 8 0',
+espera:'M3 3v18h18M7 16v-5m6 5V5m6 11V8',
+mapa:'M3 4h6v6H3zM15 14h6v6h-6zM9 7h9v7M6 10v7h9',
+normas:'M12 5Q8 2 2 4v15q6-2 10 1 4-3 10-1V4q-6-2-10 1v15',
+conciertos:'M4 20V4h10v16M14 9h6v11H2M7 9h4M9 7v4M8 20v-5h2v5',
 services:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
 dva:'M5 3h14v18H5zM8 7h8M8 11h6M9 16l2 2 5-5',
 

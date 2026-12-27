@@ -20,6 +20,7 @@ const allControls=()=>[...new Set([...primaryControls,...Object.keys(src).filter
 const checksFor=c=>{
  let routes=c.refs.filter(([id])=>boeId(id)).map(([id])=>'boe/'+canonical(id))
  if(['far','pro'].includes(c.area))routes.push('gv/med')
+ if(c.id==='ges-demoras')routes.push('gv/wait')
  if(isVA(c))routes.push('gv/dva')
  if(c.area==='ort'||c.area==='rei'||c.id==='ges-dir')routes.push('gv/ins')
  if(c.area==='ayu'&&c.id!=='ayu-tarjeta'&&!isVA(c))routes.push('gv/aid')
@@ -32,10 +33,10 @@ function govRows(c){
  return [[tr('Revisión técnica','Berrikuspen teknikoa'),tr('Pendiente','Egiteke')],[tr('Revisión lingüística','Hizkuntza-berrikuspena'),tr('Pendiente','Egiteke')],[tr('Responsable','Arduraduna'),tr('Sin asignar','Esleitu gabe')],[tr('Fecha de consulta','Kontsulta-data'),reviewed(c)],[tr('Redacción o periodo','Idazkera edo epea'),versionFor(c)],[tr('Revisar antes del fin de','Berrikuspen-muga'),fmt(dateVal(calendarLimit(c)))],[tr('Versión documental','Dokumentu-bertsioa'),edition(c)+' · '+c.id]]
 }
 function governance(c){return '<details><summary>'+tr('Vigencia y revisión de esta ficha','Fitxaren indarraldia eta berrikuspena')+'</summary><div class="results">'+govRows(c).map(p=>dataRow(...p)).join('')+'</div><p class="meta">'+tr('La fecha de revisión es una alerta editorial del piloto. Las fechas normativas corresponden a los apartados citados y deben contrastarse con el hecho causante.','Berrikuspen-data probaren barne-oharra da. Arauen datak aipatutako atalei dagozkie. Egiaztatu gertakariarekin.')+'</p></details>'}
-const checkInfo={'gv/dva':['ayu6','Voluntades anticipadas y formularios','Aurretiazko borondateak eta inprimakiak'],'gv/med':['far-gv','Visados y dietéticos','Bisatuak eta dietetikoak'],'gv/ins':['dir','Inspección y ortopedias','Ikuskaritza eta ortopediak'],'gv/aid':['ayu2','Convocatoria de copago','Koordainketaren deialdia'],'gv/calendar':['cal','Calendario de la sede','Egoitzako egutegia']}
+const checkInfo={'gv/wait':['wait','Listas de espera · Osakidetza','Itxarote-zerrendak · Osakidetza'],'gv/dva':['ayu6','Voluntades anticipadas y formularios','Aurretiazko borondateak eta inprimakiak'],'gv/med':['far-gv','Visados y dietéticos','Bisatuak eta dietetikoak'],'gv/ins':['dir','Inspección y ortopedias','Ikuskaritza eta ortopediak'],'gv/aid':['ayu2','Convocatoria de copago','Koordainketaren deialdia'],'gv/calendar':['cal','Calendario de la sede','Egoitzako egutegia']}
 const controlName=k=>k.startsWith('boe/')?src[k.slice(4)].title:tr(...checkInfo[k].slice(1))
 const controlRef=k=>k.startsWith('boe/')?k.slice(4):checkInfo[k][0]
-const primaryControls=['boe/it1','boe/it2','boe/it3','boe/ort1','gv/med','gv/ins','gv/dva','gv/aid','gv/calendar']
+const primaryControls=['boe/it1','boe/it2','boe/it3','boe/ort1','gv/med','gv/ins','gv/dva','gv/aid','gv/calendar','gv/wait']
 const stamp=d=>new Intl.DateTimeFormat(eu?'eu-ES':'es-ES',{dateStyle:'short',timeStyle:'short',timeZone:'Europe/Madrid'}).format(new Date(d))
 const busy=()=>'<small class="loading" role="status">'+tr('Consultando el servicio oficial…','Zerbitzu ofiziala kontsultatzen…')+'</small>'
 function checkedAt(r){return '<small>'+tr('Lectura','Irakurketa')+' · '+stamp(r.checkedAt)+(r.cached?tr(' · Caché, máximo 15 min',' · Cachea, gehienez 15 min'):'')+'</small>'}
@@ -81,10 +82,10 @@ function controlLine(k){
 }
 function remoteArticle(id,h){
  let k=id+'/'+h.slice(1)
- return '<div class="articleResult">'+btn('article:'+k,icon('book',16)+'BOE · '+boeId(id)+' · '+h.slice(1)+' · '+tr('Consultar texto','Kontsultatu testua'),'mini')+'<div data-art="'+k+'" aria-live="polite"></div></div>'
+ return '<div class="articleResult">'+btn('article:'+k,icon('book',16)+'BOE · '+boeId(id)+' · Art. '+(id==='lopd'&&h==='#a1-6'?'14':h.slice(2))+' · '+tr('Consultar texto','Kontsultatu testua'),'mini')+'<div data-art="'+k+'" aria-live="polite"></div></div>'
 }
 function remoteFor(c){
- const ks=checksFor(c),arts=c.refs.filter(([id,t,h])=>boeId(id)&&/^#a\d+$/i.test(h))
+ const ks=checksFor(c),arts=c.refs.filter(([id,t,h])=>boeId(id)&&/^#a\d+(?:-\d+)?$/.test(h))
  if(!ks.length&&!arts.length)return ''
  return '<details class="noprint"><summary>'+tr('Consultar servicios oficiales','Kontsultatu zerbitzu ofizialak')+'</summary>'+ks.map(controlLine).join('')+arts.map(([id,,h])=>remoteArticle(id,h)).join('')+'</details>'
 }
@@ -97,7 +98,7 @@ async function checkRemote(k){
  if(res.error)statusMap[k]={...prev,failure:res}
  else{
  const {updated,edition,repealed,expired,annulled}=res.value,signal=[updated,...(edition||[]),repealed||'',expired||'',annulled||''].join('|')
- const changed=!!(prev.changed||prev.signal&&prev.signal!==signal||updated>cutOff||[repealed,expired,annulled].includes('S'))
+ const changed=!!(prev.changed||prev.signal&&prev.signal!==signal||updated>(k==='gv/wait'?'2026-12-01':cutOff)||[repealed,expired,annulled].includes('S'))
  statusMap[k]={updated,edition,signal,changed,checkedAt:res.checkedAt,cached:res.cached}
  if(prev.signal!==signal)statusLog=[{k,when:res.checkedAt,updated,changed},...statusLog].slice(0,200)
  storage.set('history',statusLog)
@@ -159,7 +160,7 @@ async function loadCN(){
 }
 function connectionPage(){
  return '<div class="box pad">'+cnPanel()+substancePanel()+'</div>'+heading(tr('Control de fuentes','Iturrien kontrola'),btn('batch',tr('Comprobar principales','Egiaztatu nagusiak'),'primary'))+
- '<p class="meta">'+tr('Consulta a demanda. Cada lectura se compara con el corte documental de 17/12/2026 y con la anterior de este navegador. La actualización de una norma puede afectar a otros artículos. Las fichas no se reescriben automáticamente.','Eskatu ahala kontsultatzen da. Irakurketak 2026/12/17ko bildumarekin eta nabigatzaile honetako aurrekoarekin alderatzen dira. Aldaketek beste artikulu batzuei eragin diezaiekete. Fitxak ez dira automatikoki aldatzen.')+'</p><div id="batchout" role="status"></div><div class="box station">'+primaryControls.map(controlLine).join('')+'</div><div id="impacts"></div><details><summary>'+tr('Otras disposiciones del BOE','BOEko beste xedapen batzuk')+' · '+(allControls().length-primaryControls.length)+'</summary>'+allControls().filter(k=>!primaryControls.includes(k)).map(controlLine).join('')+'</details>'+
+ '<p class="meta">'+tr('Consulta a demanda. Cada lectura se compara con una fecha de referencia (01/12/2026 para listas de espera y 17/12/2026 para el resto) y con la anterior de este navegador. La actualización de una norma puede afectar a otros artículos. Las fichas no se reescriben automáticamente.','Eskatu ahala kontsultatzen da. Irakurketak erreferentzia-datarekin (2026/12/01 itxarote-zerrendetarako eta 2026/12/17 gainerakoetarako) eta nabigatzaile honetako aurrekoarekin alderatzen dira. Aldaketek beste artikulu batzuei eragin diezaiekete. Fitxak ez dira automatikoki aldatzen.')+'</p><div id="batchout" role="status"></div><div class="box station">'+primaryControls.map(controlLine).join('')+'</div><div id="impacts"></div><details><summary>'+tr('Otras disposiciones del BOE','BOEko beste xedapen batzuk')+' · '+(allControls().length-primaryControls.length)+'</summary>'+allControls().filter(k=>!primaryControls.includes(k)).map(controlLine).join('')+'</details>'+
  '<details><summary>'+tr('Historial de cambios en este navegador','Nabigatzaile honetako aldaketen historia')+'</summary><div id="controlhistory">'+historyPanel()+'</div></details>'+heading(label('sources'))+portalBar()
 }
 function historyPanel(){return statusLog.length?statusLog.map(x=>dataRow(controlName(x.k)+' · '+stamp(x.when),x.updated+(x.changed?tr(' · Revisar',' · Berrikusi'):''))).join(''):tr('Aún no hay lecturas registradas.','Ez dago irakurketarik erregistratuta.')}
@@ -239,16 +240,16 @@ async function loadIngredient(page=1){
 function lawLinks(q){
  let n=norm(q),m=n.match(/\b(?:articulo|art|artikulua) (\d{1,3})\b|\b(\d{1,3}) artikulu/)
  if(!m)return ''
- let aliases={it1:'lgss seguridad social',it4:'lrjs',proc:'lpac lpacap',cen8:'lpac lpacap',hc:'autonomia',cen6:'autonomia'}
+ let aliases={it1:'lgss seguridad social',it4:'lrjs',lopd:'lopdgdd',proc:'lpac lpacap',cen8:'lpac lpacap',hc:'autonomia',cen6:'autonomia'}
  let h='#a'+(m[1]||m[2]),found=new Map()
  for(let c of cards)for(let [k,t,r] of c.refs){
- if(r!==h||!boeId(k))continue
+ if(!boeId(k)||(r!==h&&!(k==='lopd'&&h==='#a14'&&r==='#a1-6')))continue
  let name=src[k].title,words=norm(name+' '+(aliases[k]||'')).split(' ')
  let priority=n.split(' ').filter(x=>x.length>2&&words.includes(x)).length
  let doc=boeId(k)
- if(!found.has(doc))found.set(doc,{name,priority,k,cards:new Set()})
+ if(!found.has(doc))found.set(doc,{name,priority,k,r,cards:new Set()})
  found.get(doc).cards.add(c)
  }
  if(!found.size)return ''
- return heading(tr('Artículos citados','Aipatutako artikuluak'))+[...found.values()].sort((a,b)=>b.priority-a.priority).map(x=>'<div class="box pad lawmatch">'+sourceBtn(x.k,x.name+' · Art. '+h.slice(2),h)+remoteArticle(x.k,h)+'<details><summary>'+tr('Fichas vinculadas','Lotutako fitxak')+' · '+x.cards.size+'</summary>'+rows([...x.cards])+'</details></div>').join('')
+ return heading(tr('Artículos citados','Aipatutako artikuluak'))+[...found.values()].sort((a,b)=>b.priority-a.priority).map(x=>'<div class="box pad lawmatch">'+sourceBtn(x.k,x.name+' · Art. '+h.slice(2),x.r)+remoteArticle(x.k,x.r)+'<details><summary>'+tr('Fichas vinculadas','Lotutako fitxak')+' · '+x.cards.size+'</summary>'+rows([...x.cards])+'</details></div>').join('')
 }

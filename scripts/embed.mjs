@@ -27,7 +27,7 @@ for(let d of JSON.parse(fs.readFileSync('web/data/presentaciones.json'))){
 console.log('Principios del índice local con contraste en CIMA:',new Set(Object.values(substances)).size)
 for(let s of all){
  const id=s.url.match(/www\.boe\.es\/buscar\/act\.php\?id=(BOE-A-\d+-\d+)/)?.[1]
- if(id)acts[s.id]={id,parts:[...new Set(cards.flatMap(c=>c.refs).filter(([k,t,h])=>k===s.id&&/^#a\d+$/i.test(h)).map(r=>r[2].slice(1)))]}
+ if(id)acts[s.id]={id,parts:[...new Set(cards.flatMap(c=>c.refs).filter(([k,t,h])=>k===s.id&&/^#a\d+(?:-\d+)?$/.test(h)).map(r=>r[2].slice(1)))]}
 }
 console.log('Referencias BOE:',new Set(Object.values(acts).map(x=>x.id)).size,'disposiciones,',new Set(Object.values(acts).flatMap(x=>x.parts.map(v=>x.id+v))).size,'artículos')
 const service=fs.readFileSync('worker/service.mjs','utf8')+'\nconst knownCodes='+JSON.stringify(knownCodes)+';\nconst substances='+JSON.stringify(substances)+';\nconst acts='+JSON.stringify(acts)+';\n'

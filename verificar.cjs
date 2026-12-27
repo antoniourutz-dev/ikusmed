@@ -1,5 +1,5 @@
 const assert=require('node:assert/strict')
-const files=['it','far','ort','ayu','cen','ges','viajes'].map(k=>require('./web/data/'+k+'.json'))
+const files=['it','far','ort','ayu','cen','ges','viajes','derechos'].map(k=>require('./web/data/'+k+'.json'))
 const cards=files.flatMap(x=>x.cards),sources=files.flatMap(x=>x.sources)
 const {prepare,rank,sensitive,deadline,dateVal,keyDate,addMonths}=require('./web/core.js')
 const src=Object.fromEntries(sources.map(x=>[x.id,x]))

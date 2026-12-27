@@ -109,9 +109,48 @@ for(const v of products){
 }
 assert.deepEqual(Array.from(variants(products.find(x=>x.code==='PIT 000A')),x=>[x.old,x.level,x.amounts[2]]),[['605',1,4187.72],['606',2,5243.95],['607',3,7105.85]])
 assert(variants(products.find(x=>x.code==='PSA 020A')).some(r=>r.check&&!r.amounts.length))
+assert.equal(waitingSeries.length,4)
+let points=0
+for(const [i,s] of waitingSeries.entries()){
+ assert(src[s.id].url.endsWith('.pdf'))
+ assert.equal(s.parts.length,7)
+ for(const [t,list] of s.parts.entries()){
+  assert.equal(list[0][0],'Osakidetza')
+  assert.equal(new Set(list.map(r=>r[0])).size,list.length)
+  for(const [name,n,v] of list)assert(name&&Number.isInteger(n)&&n>=0&&Number.isFinite(v)&&v>=0)
+  assert.equal(waitDiff(s,t),i===3?[0,2582,0,0,0,2,3377][t]:0)
+  points+=list.length
+ }
+}
+assert.equal(localDays.length,96)
+assert.equal(new Set(localDays.map(t=>t[0])).size,96)
+for(const [name,d,e] of localDays){
+ assert(Number.isFinite(dateVal('2026-'+d)))
+ assert(name==='Elduain'?e===null:Number.isFinite(dateVal('2027-'+e)))
+}
+const townIndex=name=>localDays.findIndex(t=>t[0].startsWith(name))
+const calcLocal=(a,n,places,u='work')=>calendarTrace(dateVal(a),n,u,places?'local':'sede',places?.map(townIndex)||[])
+assert.equal(keyDate(calcLocal('2027-01-19',1,['Donostia','Irun']).result),'2027-01-21')
+assert.equal(keyDate(calcLocal('2027-01-19',1).result),'2027-01-20')
+assert.equal(keyDate(calcLocal('2027-05-26',1,['Anoeta','Irun']).result),'2027-05-28')
+assert.equal(keyDate(calcLocal('2027-02-05',1,['Anoeta','Irun']).result),'2027-02-08')
+assert.equal(keyDate(calcLocal('2026-07-30',1,['Irun','Irun']).result),'2026-08-03')
+assert.equal(keyDate(calcLocal('2027-01-31',1,null,'months').result),'2027-03-01')
+assert.equal(keyDate(calcLocal('2026-12-06',1,null,'months').result),'2027-01-07')
+assert.equal(calcLocal('2027-01-03',1,['Elduain','Eibar']).error,'conflict')
+assert.equal(calcLocal('2027-01-03',1,['Zaldibia','Eibar']).error,'duplicate')
+assert.equal(calcLocal('2027-12-31',1).error,'range')
+assert.equal(calcLocal('2026-02-29',1).error,'input')
+assert.equal(calendarTrace(dateVal('2027-01-03'),1,'work','local',['','']).error,'town')
+assert(lawLinks('artículo 14 lopdgdd').includes('art'+'icle:lopd/a1-6'))
+assert.equal(shortcuts('DNI 00000000T lista de espera'),'')
+for(const [q,id] of [['copia de mi historia clínica','der-copia'],['historia klinikoaren kopia','der-copia'],['recurso de alzada','ges-alzada'],['queja suspende plazos','der-queja'],['consentimiento informado','der-consentimiento'],['festivos locales','ges-fiestas']]){
+ assert.equal(rank(cards,q)[0].id,id)
+}
+console.log('Datos de espera y pruebas de calendario',points,localDays.length)
 for(const lang of [false,true]){
  eu=lang
- for(const h of ['home','conciertos','conciertos/afasia','normas','services','dir','dir/stores','dva','ort','catalog/ort','catalog/far','live','calc/ort/SRM040A','sources','ayu','tools','guide']){
+ for(const h of ['home','der','mapa','espera','espera/consultas','espera/pruebas','calc/local','conciertos','conciertos/afasia','normas','services','dir','dir/stores','dva','ort','catalog/ort','catalog/far','live','calc/ort/SRM040A','sources','ayu','tools','guide']){
   location.hash='#'+h
   route()
   const html=pageIntro()
@@ -119,6 +158,22 @@ for(const lang of [false,true]){
   if(h==='calc/ort/SRM040A')assert(html.includes('read:adapt~21')&&html.includes('258,15'))
   if(h==='dva')assert(html.includes('943 02 30 06')&&html.includes('read:va-copy~'))
  }
+ for(const [i,section] of waitTabs.entries())for(const t of waitTables[i])for(let n=0;n<4;n++){
+  resetWait(section,String(t))
+  waitState.period=n
+  assert(waitPage().includes('#page='+waitPages[t]))
+  if(t===waitTables[i][0]){
+   waitState.scope='gip'
+   assert.equal(waitRows().length,[5,6,5][i])
+  }
+ }
+ go('mapa',{filter:'DNI 00000000T'})
+ assert.equal(indexNorms(),block())
+ go('mapa',{filter:'Ley 39/2015'})
+ assert(indexNorms().includes('open:ges-alzada'))
+ go('calc',{tab:'local'})
+ numbers={start:'2027-01-19',channel:'local',homeTown:String(townIndex('Irun')),officeTown:String(townIndex('Donostia')),amount:1}
+ assert(localResult().includes(fmt(dateVal('2027-01-21'))))
  for(const name of ['adapt','mi','ms','linf']){
   catalogAction('shelf',name)
   assert.equal(kind,name)

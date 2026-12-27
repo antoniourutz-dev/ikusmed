@@ -52,3 +52,21 @@ La selección de 01/12/2026 se conserva en `web/visados.json`. La fuente far-lis
 Al cambiar la edición, revisar encabezamientos, filas partidas, celdas compartidas y valores con superíndices. Verificar los grupos de anticoagulantes, la discrepancia de semaglutida, las autovacunas de la página 106 y el colector de la 102. No deducir requisitos de una celda vacía. Actualizar conjuntamente índice, fichas, páginas, edición y pruebas.
 
 El acceso a CEXSIL es un enlace externo de intranet. Gestionar las credenciales exclusivamente en el entorno corporativo autorizado. IkusMed no almacena ni transmite contraseñas.
+
+## Ampliación del 27 de diciembre de 2026
+
+La edición 4 añade 17 fichas ES/EU en web/data/derechos.json. La fecha es la de consulta documental. La validación profesional y lingüística sigue pendiente. La fecha de revisión de las fichas anteriores se conserva. El índice #mapa agrupa las referencias normativas de las fichas por URL, admite términos y área y permite consultar bloques seleccionados del BOE. Los identificadores de bloque distinguen mayúsculas de minúsculas. El artículo 14 de la LO 3/2018 usa a1-6 y el bloque A10 del anexo VI del RD 1030/2006 no es el artículo 10.
+
+### Listas de espera
+
+En #espera, #espera/consultas y #espera/pruebas se pueden consultar cuatro informes publicados por Osakidetza en https://www.osakidetza.euskadi.eus/listas-de-espera/webosk00-oskcon/es/. Los enlaces le0 a le3 identifican los PDF de 31/05/2025, 29/11/2025, 23/05/2026 y 29/11/2026, en orden cronológico. Los 410 registros de web/series.js incluyen los totales repetidos de las siete tablas por informe. Cada fila guarda la denominación de la fuente, el volumen y la demora media en días. Las columnas over son pacientes de cirugía con más de 180 días, oncológicos con más de 30 y cardíacos con más de 90.
+
+La comparación usa la misma tabla y etiqueta. No se cruzan organizaciones y especialidades ni se suman personas y citas. Las etiquetas de origen se mantienen en castellano. La selección de Gipuzkoa filtra organizaciones y no calcula una media territorial. Los indicadores y el CSV avisan si las filas del informe completo no suman el total. En el PDF de noviembre de 2026 la diferencia es de 2.582 pacientes en cirugía por servicio (p. 4), 2 citas en pruebas por organización y 3.377 citas en pruebas por tipo (p. 7). Se han comprobado contra las tablas visibles y no se han redistribuido.
+
+Para actualizar, añade una fuente y la referencia a ges-demoras, conserva las etiquetas de cada tabla y comprueba su paginación, desglose y sumas. Revisa los cambios de nombre y las agrupaciones residuales. El control manual gv/wait señala posibles cambios en la página, sin descargar el contenido de los PDF. Revisar la fecha de referencia del control, actualmente 01/12/2026, tras cotejar cada edición. Actualizar las pruebas y el texto que indica la cobertura.
+
+### Calendarios
+
+La ruta #calc/local aplica el cómputo orientativo de los artículos 30 y 31 de la Ley 39/2015. Exige elegir registro electrónico del Gobierno Vasco o sede y residencia en Gipuzkoa. web/municipios.js guarda 96 entradas por localidad o barrio. Los días comunes se derivan de calendarGV de web/core.js sustituyendo los festivos de Vitoria-Gasteiz por los de Gipuzkoa cuando corresponde. Contrastar las resoluciones del BOG enlazadas en ges-fiestas y las correcciones antes de ampliar años. La copia de 2027 está alojada en Mutualia y la rectificación del BOG 200 se enlaza en reproducción de Iberley. Anoeta se corrige al 27/05/2027. Se detiene el cálculo de 2027 en Elduain por discordancia ES/EU y en Zaldibia por coincidencia con el 7 de octubre común. Las fechas y municipios se manejan en memoria sin enviarlos al servidor. No usar para fijar plazos judiciales ni de Seguridad Social.
+
+Los casos nuevos de pruebas-territorio.cjs comprueban las siete tablas por edición e idioma, los avisos, las opciones territoriales y los límites del calendario. test-worker.mjs simula las respuestas oficiales y comprueba los destinos permitidos.

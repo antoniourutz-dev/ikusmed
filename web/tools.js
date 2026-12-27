@@ -22,10 +22,11 @@ const routes={
  seg:[['Acceso y solicitud','Sarbidea eta eskaera',['seg-supuestos','seg-solicitud','seg-centro']],['Plazos y resultado','Epeak eta emaitza',['seg-plazo','seg-silencio','seg-pruebas','seg-resultado','seg-espera']]],
  cen:[['Autorización y registro','Baimena eta erregistroa',['cen-apertura','cen-registro','cen-profesionales','cen-renovacion','cen-comunicacion','cen-cambios','cen-cierre']],['Inspección y seguridad','Ikuskaritza eta segurtasuna',['cen-aviso','cen-visita','cen-acta','cen-evaluacion','cen-riesgo','cen-seguridad','cen-comite','cen-historia']]],
  pro:[['Dietoterapia','Dietoterapia',['pro-dieta','pro-enteral','pro-espesante','pro-metabolico']],['Efectos y accesorios','Efektuak eta osagarriak',['pro-absorbentes','pro-camara','pro-bolsa']]],
- ges:[['Tramitación','Izapideak',['ges-dir','ges-plazo','ges-reg','ges-subsanar']],['Derechos','Eskubideak',['ges-sapu','ges-historia']]]
+ der:[['Historia clínica','Historia klinikoa',['der-copia','der-representacion','der-fallecido','der-rectificar','der-rgpd','der-conservar','cen-historia']],['Información y consentimiento','Informazioa eta baimena',['der-consentimiento','der-revocar','ayu-voluntades']],['Quejas y reclamaciones','Kexak eta erreklamazioak',['ges-sapu','der-queja','der-patrimonial']]],
+ ges:[['Listas de espera','Itxarote-zerrendak',['ges-demoras','ges-cirugia','ges-espera','ges-cardio','ges-cita']],['Plazos y notificaciones','Epeak eta jakinarazpenak',['ges-plazo','ges-fiestas','ges-meses','ges-aviso','ges-reg']],['Audiencia y recursos','Entzunaldia eta errekurtsoak',['ges-audiencia','ges-alzada','ges-reposicion','der-queja']],['Tramitación','Izapideak',['ges-dir','ges-plazo','ges-reg','ges-subsanar']],['Derechos','Eskubideak',['ges-sapu','ges-historia']]]
 }
 const sections=()=>({
- calc:[['it',label('it')],['deadline',tr('Plazos administrativos','Administrazio-epeak')],['ort',label('ort')],['aid',tr('Copago 2026','Koordainketa 2026')]],
+ calc:[['it',label('it')],['local',tr('Plazos y festivos','Epeak eta jaiegunak')],['deadline',tr('Contar días','Egunak zenbatu')],['ort',label('ort')],['aid',tr('Copago 2026','Koordainketa 2026')]],
  dir:[['offices',tr('Inspección médica','Ikuskaritza medikoa')],['stores',tr('Ortopedias conveniadas','Itunpeko ortopediak')]],
  catalog:[['ort',label('ort')],['far',tr('Visados','Bisatuak')],['pro',tr('Dietéticos','Dietetikoak')]]
 })
@@ -61,6 +62,13 @@ function toolAction(a,b){
 }
 function toolChange(el){
  const {id,value}=el
+ if(['period','channel','homeTown','officeTown'].includes(id)){
+  if(id==='period')delete numbers.amount
+  numbers[id]=value
+  render()
+  $('#'+id).focus({preventScroll:true})
+  return
+ }
  if(id==='listarea'){guideArea=value;task='';currentCase='';flow=null;confirmList='';render()}
  if(id==='listid'){task=value;confirmList=checked[task]?.length?task:'';flow=null;currentCase=task;calcMemo={};render()}
  if(id==='prod'){product=value;history.replaceState(null,'','#calc/ort/'+value.replace(' ',''));render()}
@@ -73,7 +81,7 @@ function toolChange(el){
 function updateTool(){
  if(page==='dir')$('#out').innerHTML=directory()
  if(page==='catalog')$('#out').innerHTML=catalog()
- if(page==='calc'&&tab!=='aid')$('#out').innerHTML=calcResult()
+ if(page==='calc'&&tab!=='aid')$('#out').innerHTML=tab==='local'?localResult():calcResult()
 }
 function toolView(){
  switch(page){
@@ -82,7 +90,7 @@ function toolView(){
  case 'live':return connectionPage()
  case 'dir':return tabnav()+'<div class="controls">'+input('filter',tab==='offices'?tr('Servicio, municipio o teléfono público','Zerbitzua, udalerria edo telefono publikoa'):tr('Establecimiento o municipio','Establezimendua edo udalerria'),filter)+(tab==='offices'?dirControls():select('territory',[['',tr('Todos los territorios','Lurralde guztiak')],['Araba','Araba / Álava'],['Bizkaia','Bizkaia'],['Gipuzkoa','Gipuzkoa']],kind))+'</div><div id="out">'+directory()+'</div>'
  case 'catalog':return tabnav()+(catalogItem?catalogEntry():catalogHeader()+'<div id="out">'+catalog()+'</div>')
- case 'calc':return tabnav()+(tab==='aid'?aid():calculator())
+ case 'calc':return tabnav()+(tab==='local'?localCalendar():tab==='aid'?aid():calculator())
  case 'aid':return aid()
  case 'lists':return checklist()
  case 'review':return reviews()
@@ -154,7 +162,7 @@ function calcResult(){
  if(currentCase.startsWith('it-')&&(!numbers.unit||numbers.unit==='gv'))return info(tr('El calendario de la sede de Euskadi no determina los plazos del INSS. Usa el régimen aplicable y verifica sus festivos.','Euskadiko egoitzaren egutegiak ez ditu INSSren epeak zehazten. Egiaztatu araubidea eta jaiegunak.'),true)
  if(numbers.unit==='custom'&&!numbers.verified)return info(tr('Falta confirmar los festivos. El calendario manual solo excluye fines de semana y las fechas añadidas.','Jaiegunak baieztatu behar dira. Eskuzko egutegiak asteburuak eta gehitutako datak soilik kentzen ditu.'),true)
  let result=deadline(start,+(numbers.days??5),numbers.unit||'gv',extraDays)
- return result===null?info(tr('El plazo sale del calendario de la sede electrónica del Gobierno Vasco (2026–2027). No se calcula el vencimiento.','Epea Eusko Jaurlaritzaren egoitzako 2026–2027ko egutegitik kanpo dago.'),true):'<div class="results">'+dataRow(tr('Inicio del cómputo','Zenbaketaren hasiera'),fmt(start+day))+dataRow(tr('Fecha orientativa','Gutxi gorabeherako data'),fmt(result))+(numbers.unit==='days'?'':dataRow(tr('Festivos excluidos','Baztertutako jaiegunak'),(numbers.unit==='custom'?extraDays:holidays).filter(d=>dateVal(d)>start&&dateVal(d)<=result).map(d=>fmt(dateVal(d))).join(' · ')||'—'))+'</div>'
+ return result===null?info(tr('El plazo sale del calendario de la sede electrónica del Gobierno Vasco (2026–2027). No se calcula el vencimiento.','Epea Eusko Jaurlaritzaren egoitzako 2026–2027ko egutegitik kanpo dago.'),true):'<div class="results">'+dataRow(tr('Primer día contado','Zenbatutako lehen eguna'),fmt(deadline(start,1,numbers.unit||'gv',extraDays)))+dataRow(tr('Fecha orientativa','Gutxi gorabeherako data'),fmt(result))+(numbers.unit==='days'?'':dataRow(tr('Festivos excluidos','Baztertutako jaiegunak'),(numbers.unit==='custom'?extraDays:holidays).filter(d=>dateVal(d)>start&&dateVal(d)<=result).map(d=>fmt(dateVal(d))).join(' · ')||'—'))+'</div>'
 }
 function aid(){
  const opts=(id,t,choices)=>select(id,[['',tr('Por comprobar','Egiaztatzeko')],...choices.map(([v,s,b])=>[v,tr(s,b)])],answers[id]||'',t)
@@ -215,7 +223,7 @@ function reviews(){
 function help(){
  return `<div class="box pad prose"><h2>${tr('Consultor de inspección de Gipuzkoa','Gipuzkoako ikuskaritza-tresna')}</h2><p>${tr('IkusMed es un piloto privado e independiente. Usa búsqueda local y reglas fijas, sin IA generativa. Las fichas y la traducción al euskera están pendientes de revisión profesional. No emite decisiones ni representa al Departamento de Salud.','IkusMed proba pribatu eta independentea da. Bilaketa lokala eta arau finkoak erabiltzen ditu, AA sortzailerik gabe. Fitxak eta euskarazko itzulpena profesionalek berrikusteko daude. Ez du erabakirik hartzen eta ez da Osasun Sailaren ordezkaria.')}</p>
  <h2>${tr('Cómo buscar','Nola bilatu')}</h2><p>${tr('Usa Ctrl + K para enfocar el buscador. Busca por materia, trámite o código. Por ejemplo, «propuesta de alta de mutua», «semaglutida», «503425» o «SRM 040A». Abre la ficha y pulsa en cada fuente para contrastar su alcance.','Erabili Ctrl + K bilatzailera joateko. Bilatu gaia, izapidea edo kodea. Adibidez, «mutuaren alta-proposamena», «semaglutida», «503425» edo «SRM 040A». Ireki fitxa eta sakatu iturriak egiaztatzeko.')}</p>
- <h2>${tr('Cobertura y vigencia','Estaldura eta indarraldia')}</h2><p>${tr('Selección de','Hautaketa ·')} ${cards.length} ${tr('fichas y','fitxa eta')} ${sources.length} ${tr('fuentes públicas, consultadas el 17 y 18/12/2026. Sin actualización automática ni acceso a protocolos internos. Datos oficiales permite contrastar códigos en CIMA y BIFIMED y revisar cambios del BOE y de Euskadi. La selección de ortoprótesis es parcial. Verifica siempre la versión vigente y deriva cualquier discrepancia.','iturri publiko, 2026/12/17an eta 18an kontsultatuta. Ez dago eguneratze automatikorik edo barne-protokoloetarako sarbiderik. Datu ofizialetan CIMAko eta BIFIMEDeko kodeak eta BOEko eta Euskadiko aldaketak egiazta daitezke. Ortoprotesien hautaketa partziala da. Egiaztatu indarreko bertsioa eta bideratu desadostasunak.')}</p>
+ <h2>${tr('Cobertura y vigencia','Estaldura eta indarraldia')}</h2><p>${tr('Selección de','Hautaketa ·')} ${cards.length} ${tr('fichas y','fitxa eta')} ${sources.length} ${tr('fuentes públicas, consultadas el 17, 18 y 27/12/2026. Sin actualización automática ni acceso a protocolos internos. Datos oficiales permite contrastar códigos en CIMA y BIFIMED y revisar cambios del BOE y de Euskadi. La selección de ortoprótesis es parcial. Verifica siempre la versión vigente y deriva cualquier discrepancia.','iturri publiko, 2026/12/17an, 18an eta 27an kontsultatuta. Ez dago eguneratze automatikorik edo barne-protokoloetarako sarbiderik. Datu ofizialetan CIMAko eta BIFIMEDeko kodeak eta BOEko eta Euskadiko aldaketak egiazta daitezke. Ortoprotesien hautaketa partziala da. Egiaztatu indarreko bertsioa eta bideratu desadostasunak.')}</p>
  <h2>${tr('Privacidad','Pribatutasuna')}</h2><p>${tr('Usa únicamente supuestos generales. No pegues informes ni datos de pacientes. El filtro detecta algunos identificadores, pero no anonimiza textos. La búsqueda libre y los cálculos se procesan en la página. Solo al pedir una lectura se consulta el código de producto, principio activo seleccionado o identificador documental con el servicio oficial a través del servidor. Se conserva localmente el historial de versiones de fuentes. Los marcadores, el idioma y las tareas se guardan en este navegador. Las fichas abiertas pueden aparecer en el historial del navegador. Los sitios externos tienen sus propias condiciones.','Erabili kasu orokorrak soilik. Ez itsatsi txostenik edo pazienteen daturik. Iragazkiak identifikatzaile batzuk antzematen ditu, baina ez du testua anonimizatzen. Bilaketa librea eta kalkuluak orrian egiten dira. Eskatuta soilik, zerbitzariak produktuaren edo agiriaren kodea kontsultatzen du iturri ofizialean. Iturrien bertsioak nabigatzailean gordetzen dira. Laster-markak, hizkuntza eta zereginak nabigatzailean gordetzen dira. Irekitako fitxak nabigatzailearen historian ager daitezke. Kanpoko guneek baldintza propioak dituzte.')}</p>
  <div class="actions">${btn('go:dir',label('dir'),'mini')}${btn('go:review',label('review'),'mini')}${btn('wipe',tr('Borrar datos locales','Ezabatu datu lokalak'),'mini')}</div></div>`
 }

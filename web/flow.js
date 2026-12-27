@@ -89,12 +89,12 @@ function flowAction(a,b){
 }
 const counts={'it-mutua':['custom',5],'it-revision':['custom',10],'it-disconformidad':['days',4],'seg-plazo':['custom',10],'ges-subsanar':['custom',10]}
 function workflowActions(c){
- return (['it','ort','seg','ges'].includes(c.area)&&c.id!=='it-silencio'?btn('casecalc:'+c.id,icon('calc',17)+tr('Calcular','Kalkulatu'),'mini'):'')+btn('caselist:'+c.id,icon('lists',17)+tr('Comprobar','Egiaztatu'),'mini')
+ return ((['it','ort','seg'].includes(c.area)&&c.id!=='it-silencio'||counts[c.id])?btn('casecalc:'+c.id,icon('calc',17)+tr('Calcular','Kalkulatu'),'mini'):'')+btn('caselist:'+c.id,icon('lists',17)+tr('Comprobar','Egiaztatu'),'mini')
 }
 function contextBar(){
  if(!currentCase||!byId[currentCase]||!['calc','lists'].includes(page))return ''
  const c=byId[currentCase]
- return '<div class="box context"><b>'+esc(txt(c).q)+'</b><div class="actions">'+(flow?btn('resumecase',tr('Volver al supuesto','Itzuli kasura'),'mini'):'')+btn('open:'+c.id,label('sources'),'mini')+(page==='calc'?btn('caselist:'+c.id,label('lists'),'mini'):['it','ort','seg','ges'].includes(c.area)&&c.id!=='it-silencio'?btn('casecalc:'+c.id,label('calc'),'mini'):'')+'</div></div>'
+ return '<div class="box context"><b>'+esc(txt(c).q)+'</b><div class="actions">'+(flow?btn('resumecase',tr('Volver al supuesto','Itzuli kasura'),'mini'):'')+btn('open:'+c.id,label('sources'),'mini')+(page==='calc'?btn('caselist:'+c.id,label('lists'),'mini'):(['it','ort','seg'].includes(c.area)&&c.id!=='it-silencio'||counts[c.id])?btn('casecalc:'+c.id,label('calc'),'mini'):'')+'</div></div>'
 }
 const keyFacts={
  'it-mutua':[['Inspección del servicio público de salud','Osasun-zerbitzu publikoko ikuskaritza'],['Comunicación a mutua e INSS','Mutuari eta INSSri jakinarazi'],['5 días hábiles desde el día siguiente a la recepción','Jaso eta hurrengo egunetik 5 egun baliodun']],

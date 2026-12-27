@@ -1,0 +1,759 @@
+{
+  "sources": [
+    {
+      "id": "wait",
+      "org": "Osakidetza",
+      "kind": "guia",
+      "title": "Listas de espera · Informes de actividad",
+      "url": "https://www.osakidetza.euskadi.eus/listas-de-espera/webosk00-oskcon/es/"
+    },
+    {
+      "id": "le0",
+      "org": "Osakidetza",
+      "kind": "guia",
+      "title": "Listas de espera · 31/05/2025",
+      "url": "https://www.osakidetza.euskadi.eus/contenidos/informacion/osk_corp_listas_espera/es_def/adjuntos/Situacion-de-listas-de-espera-de-Osakidetza-31-de-mayo-de-2025-.pdf"
+    },
+    {
+      "id": "le1",
+      "org": "Osakidetza",
+      "kind": "guia",
+      "title": "Listas de espera · 29/11/2025",
+      "url": "https://www.osakidetza.euskadi.eus/contenidos/informacion/osk_corp_listas_espera/es_def/adjuntos/Situacion-de-listas-de-espera-de-Osakidetza-29-de-noviembre-.pdf"
+    },
+    {
+      "id": "le2",
+      "org": "Osakidetza",
+      "kind": "guia",
+      "title": "Listas de espera · 23/05/2026",
+      "url": "https://www.osakidetza.euskadi.eus/contenidos/informacion/osk_corp_listas_espera/es_def/adjuntos/Listas-de-espera-a-23-de-mayo-de-2026.pdf"
+    },
+    {
+      "id": "le3",
+      "org": "Osakidetza",
+      "kind": "guia",
+      "title": "Listas de espera · 29/11/2026",
+      "url": "https://www.osakidetza.euskadi.eus/contenidos/informacion/osk_corp_listas_espera/es_def/adjuntos/Listas-de-espera-a-29-de-noviembre-de-2026.pdf"
+    },
+    {
+      "id": "derechos",
+      "org": "Osakidetza",
+      "title": "Decreto 147/2015 · Derechos y deberes en el sistema sanitario de Euskadi",
+      "url": "https://www.osakidetza.euskadi.eus/contenidos/informacion/derechos_deberes_presentacion/es_def/adjuntos/texto_consolidado_decreto_derechos_y_deberes.pdf",
+      "kind": "norma"
+    },
+    {
+      "id": "lopd",
+      "org": "BOE",
+      "title": "LO 3/2018 · Protección de datos personales y garantía de los derechos digitales",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2018-16673",
+      "kind": "norma"
+    },
+    {
+      "id": "rgpd",
+      "org": "EUR-Lex",
+      "title": "Reglamento (UE) 2016/679 · Protección de datos (RGPD)",
+      "url": "https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:32016R0679",
+      "kind": "norma"
+    },
+    {
+      "id": "aepd",
+      "org": "AEPD",
+      "title": "Acceso y copia de la historia clínica",
+      "url": "https://www.aepd.es/preguntas-frecuentes/16-salud/1-usuarios-sanidad/FAQ-1623-puedo-solicitar-una-copia-de-mi-historia-clinica",
+      "kind": "guia"
+    },
+    {
+      "id": "gip26",
+      "org": "BOG · Euskadi.eus",
+      "title": "Festivos locales de Gipuzkoa 2026 · Resolución de 01/09/2025",
+      "url": "https://www.euskadi.eus/contenidos/informacion/5907/es_2296/Calendario-Laboral-2026-de-Gipuzkoa.pdf",
+      "kind": "norma"
+    },
+    {
+      "id": "gip27",
+      "org": "BOG 187 · Copia en Mutualia",
+      "title": "Festivos locales de Gipuzkoa 2027 · Resolución de 21/09/2026, con rectificación posterior",
+      "url": "https://www.mutualia.eus/wp-content/uploads/2026/10/2026.10.01-Calendario-Fiestas-Locales-Gipuzkoa-2027.pdf",
+      "kind": "norma"
+    },
+    {
+      "id": "anoeta",
+      "org": "BOG 200 · Reproducción en Iberley",
+      "title": "Rectificación del festivo de Anoeta · 20/10/2026",
+      "url": "https://www.iberley.es/legislacion/resolucion-rectificacion-gipuzkoa-calendario-las-fiestas-locales-gipuzkoa-2027-127287803",
+      "kind": "norma"
+    },
+    {
+      "id": "eae27",
+      "org": "BOPV",
+      "title": "Decreto 90/2026 · Calendario laboral de Euskadi 2027",
+      "url": "https://www.euskadi.eus/bopv2/datos/2026/07/2603215a.shtml",
+      "kind": "norma"
+    }
+  ],
+  "cards": [
+    {
+      "id": "der-copia",
+      "area": "der",
+      "edition": 4,
+      "keys": "copia historia clínica historial acceso solicitud documentos informes plazo entrega kopia eskatu osasun historia",
+      "q": "¿Cómo se pide una copia de la historia clínica en Euskadi?",
+      "a": "La persona paciente puede dirigirse al responsable del centro o a Atención al Paciente. El decreto vasco prevé la entrega en menos de 30 días desde la solicitud.",
+      "steps": [
+        "Identifica el episodio y los documentos solicitados por el canal oficial. Conserva el resguardo.",
+        "Comprueba que se deja constancia de la entrega. El acceso incluye papel y soporte electrónico. La primera copia es, en principio, gratuita."
+      ],
+      "warn": "Distingue el plazo vasco de entrega del plazo general de respuesta del RGPD. Revisa los límites por confidencialidad de terceros y anotaciones subjetivas.",
+      "eu": {
+        "q": "Nola eskatu historia klinikoaren kopia Euskadin?",
+        "a": "Pazienteak zentroko arduradunarengana edo pazientearen arretarako zerbitzura jo dezake. Euskal dekretuaren arabera, eskaera egin eta 30 egun bete baino lehen eman behar zaio kopia.",
+        "steps": [
+          "Adierazi zer arreta-gertakari eta agiri eskatzen diren, bide ofizialaren bidez. Gorde egiaztagiria.",
+          "Egiaztatu entrega jasota geratu dela. Papereko eta euskarri elektronikoko agiriak eskuratu daitezke. Lehen kopia, oro har, doakoa da."
+        ],
+        "warn": "Bereizi entregatzeko epea eta DBEOren erantzuteko epe orokorra. Kontuan hartu hirugarrenen konfidentzialtasuna eta ohar subjektiboak."
+      },
+      "refs": [
+        [
+          "cen7",
+          "Art. 12.1, 6 y 7",
+          "#page=12"
+        ],
+        [
+          "hc",
+          "Art. 18",
+          "#a18"
+        ],
+        [
+          "aepd",
+          "Acceso y copia"
+        ],
+        [
+          "rgpd",
+          "Arts. 12 y 15"
+        ]
+      ]
+    },
+    {
+      "id": "der-representacion",
+      "area": "der",
+      "edition": 4,
+      "keys": "representante autorización familiar historia clínica poder ordezkaria baimena",
+      "q": "¿Puede otra persona recoger la historia clínica de un adulto por encargo suyo?",
+      "a": "En la representación voluntaria hay que acreditar la representación y aportar autorización firmada que delimite con precisión el acceso.",
+      "steps": [
+        "Comprueba quién autoriza, a quién y qué información abarca la autorización.",
+        "Restringe la entrega a su alcance y deja constancia mediante el procedimiento del centro."
+      ],
+      "warn": "El parentesco por sí solo no acredita el encargo. Los supuestos de menores, apoyos y personas fallecidas requieren otra comprobación.",
+      "eu": {
+        "q": "Beste norbaitek jaso al dezake heldu baten historia klinikoa, hark eskatuta?",
+        "a": "Borondatezko ordezkaritzan, ordezkaritza egiaztatu eta sarbidearen irismena zehazten duen baimen sinatua aurkeztu behar da.",
+        "steps": [
+          "Egiaztatu nork nori ematen dion baimena eta zein informazio hartzen duen barne.",
+          "Baimendutako agiriak soilik eman eta utzi horren berri zentroko prozeduraren arabera."
+        ],
+        "warn": "Ahaidetasunak berez ez du mandatua egiaztatzen. Adingabeen, laguntza-neurrien eta hildakoen kasuak bereiz aztertu."
+      },
+      "refs": [
+        [
+          "cen7",
+          "Art. 12.3 y 6",
+          "#page=12"
+        ],
+        [
+          "hc",
+          "Art. 18.2 y 3",
+          "#a18"
+        ]
+      ]
+    },
+    {
+      "id": "der-fallecido",
+      "area": "der",
+      "edition": 4,
+      "keys": "fallecido fallecida familiar difunto documentación historia clínica hildako senide",
+      "q": "¿Qué se comprueba al solicitar la historia de una persona fallecida?",
+      "a": "La Ley 41/2002 contempla el vínculo familiar o de hecho y la prohibición expresa acreditada. El decreto vasco menciona además la justificación de un riesgo para la salud de quien solicita el acceso.",
+      "steps": [
+        "Identifica el vínculo, el motivo y la base jurídica con el responsable del centro. Si hay dudas sobre el alcance, consulta a protección de datos.",
+        "Para un riesgo propio, limita el acceso a la información pertinente. Protege la intimidad de la persona fallecida, las anotaciones subjetivas y a terceros."
+      ],
+      "warn": "Evita conceder o denegar automáticamente el acceso por el mero parentesco. Contrasta ambos textos y la normativa posterior.",
+      "eu": {
+        "q": "Zer egiaztatu behar da hildako baten historia eskatzen denean?",
+        "a": "41/2002 Legeak familia-lotura edo izatezko lotura eta egiaztatutako berariazko debekua jasotzen ditu. Euskal dekretuak eskatzailearen osasunerako arriskua justifikatzea ere aipatzen du.",
+        "steps": [
+          "Aztertu lotura, arrazoia eta oinarri juridikoa zentroko arduradunarekin. Zalantzarik izanez gero, jo datuak babesteko ordezkariarengana.",
+          "Norberaren arriskua bada, mugatu sarbidea beharrezko informaziora. Babestu hildakoaren intimitatea, ohar subjektiboak eta hirugarrenak."
+        ],
+        "warn": "Ez eman edo ukatu sarbidea automatikoki ahaidetasunagatik bakarrik. Alderatu bi testuak eta ondorengo araudia."
+      },
+      "refs": [
+        [
+          "hc",
+          "Art. 18.4",
+          "#a18"
+        ],
+        [
+          "cen7",
+          "Art. 14.3",
+          "#page=13"
+        ]
+      ]
+    },
+    {
+      "id": "der-rectificar",
+      "area": "der",
+      "edition": 4,
+      "keys": "rectificación corregir error historia clínica inexactitud datos incorrectos zuzendu akatsa",
+      "q": "¿Cómo se solicita la rectificación de un dato clínico inexacto?",
+      "a": "Dirige al responsable una petición que identifique el dato inexacto o incompleto y la corrección solicitada, con la justificación pertinente.",
+      "steps": [
+        "Distingue un error objetivo de una discrepancia con el criterio de un profesional. Traslada esta última para valoración asistencial.",
+        "Registra la fecha de recepción y comprueba la respuesta por el canal de derechos de protección de datos."
+      ],
+      "warn": "La petición no implica borrar el episodio ni sustituir automáticamente una valoración profesional.",
+      "eu": {
+        "q": "Nola eskatu historia klinikoko datu oker bat zuzentzeko?",
+        "a": "Adierazi arduradunari zein datu den okerra edo osatugabea eta zer zuzenketa eskatzen den. Erantsi dagozkion egiaztagiriak.",
+        "steps": [
+          "Bereizi akats objektiboa eta profesionalaren irizpidearekiko desadostasuna. Bideratu azken hori osasun-arloko baloraziora.",
+          "Jaso eskaeraren sarrera-data eta egiaztatu erantzuna datuen babeseko eskubideak gauzatzeko bidean."
+        ],
+        "warn": "Eskaerak ez dakar gertakaria ezabatzea edo iritzi profesional bat automatikoki ordeztea."
+      },
+      "refs": [
+        [
+          "lopd",
+          "Art. 14",
+          "#a1-6"
+        ],
+        [
+          "rgpd",
+          "Arts. 12 y 16"
+        ],
+        [
+          "cen7",
+          "Art. 27.1",
+          "#page=21"
+        ]
+      ]
+    },
+    {
+      "id": "der-rgpd",
+      "area": "der",
+      "edition": 4,
+      "keys": "rgpd plazo un mes protección de datos extensión prórroga respuesta datuen babesa db eo",
+      "q": "¿Cuánto tiempo hay para responder al ejercicio de derechos del RGPD?",
+      "a": "El responsable debe informar de la actuación sin dilación indebida y, como máximo ordinario, en un mes desde la recepción.",
+      "steps": [
+        "Si es necesario por la complejidad o el número de solicitudes, la prórroga puede alcanzar otros dos meses. Debe comunicarse y motivarse dentro del primer mes.",
+        "Si no se actúa, comprueba los motivos y la información sobre reclamación y acciones judiciales dentro de plazo."
+      ],
+      "warn": "Un mes no equivale siempre a 30 días. No uses la ampliación general para posponer sin más la entrega de historia clínica regulada en Euskadi.",
+      "eu": {
+        "q": "Zenbat denbora dago DBEOko eskubideen eskaerari erantzuteko?",
+        "a": "Arduradunak atzerapen bidegaberik gabe eman behar du egindakoaren berri, oro har eskaera jaso eta hilabeteko epean gehienez.",
+        "steps": [
+          "Konplexutasunak edo eskaera kopuruak hala eskatuz gero, beste bi hilabetez luzatu daiteke epea. Lehen hilabetean jakinarazi eta arrazoitu behar da.",
+          "Neurririk hartu ezean, egiaztatu epe barruan arrazoiak eta erreklamatzeko nahiz epaitegietara jotzeko aukerak jakinarazi direla."
+        ],
+        "warn": "Hilabeteak ez ditu beti 30 egun. Luzapen orokorrak ez du berez Euskadin historia klinikoa emateko epea atzeratzen."
+      },
+      "refs": [
+        [
+          "rgpd",
+          "Arts. 12.3 y 12.4"
+        ],
+        [
+          "aepd",
+          "Acceso a la documentación clínica"
+        ],
+        [
+          "cen7",
+          "Art. 12.7",
+          "#page=12"
+        ]
+      ]
+    },
+    {
+      "id": "der-consentimiento",
+      "area": "der",
+      "edition": 4,
+      "keys": "consentimiento informado escrito verbal cirugía 24 horas baimen informatua ebakuntza",
+      "q": "¿Cuándo debe constar por escrito el consentimiento informado?",
+      "a": "La regla general es verbal. Se exige forma escrita en cirugía, procedimientos invasivos y actuaciones con riesgos de repercusión negativa notoria y previsible.",
+      "steps": [
+        "En Euskadi, comprueba la información previa con antelación suficiente, al menos 24 horas antes en actuaciones no urgentes, y su constancia clínica.",
+        "Revisa finalidad, beneficios, consecuencias, riesgos personales y habituales, contraindicaciones y alternativas."
+      ],
+      "warn": "La firma sola no acredita el proceso informativo. Comprueba excepciones, urgencia y representación en el supuesto concreto.",
+      "eu": {
+        "q": "Noiz eman behar da baimen informatua idatziz?",
+        "a": "Oro har ahoz ematen da. Kirurgian, prozedura inbaditzaileetan eta aurreikus daitezkeen ondorio kaltegarri nabarmenak dituzten jarduketetan idatziz eman behar da.",
+        "steps": [
+          "Euskadin, egiaztatu informazioa behar besteko aurrerapenaz eman dela, presazkoa ez bada gutxienez 24 ordu lehenago, eta historian jaso dela.",
+          "Berrikusi helburua, onurak, ondorioak, arrisku pertsonalak eta ohikoak, kontraindikazioak eta aukerak."
+        ],
+        "warn": "Sinadurak bakarrik ez du informazio-prozesua egiaztatzen. Aztertu salbuespenak, premia eta ordezkaritza."
+      },
+      "refs": [
+        [
+          "cen7",
+          "Art. 25.1–4",
+          "#page=20"
+        ],
+        [
+          "hc",
+          "Art. 8",
+          "#a8"
+        ],
+        [
+          "hc",
+          "Art. 9",
+          "#a9"
+        ],
+        [
+          "hc",
+          "Art. 10",
+          "#a10"
+        ]
+      ]
+    },
+    {
+      "id": "der-revocar",
+      "area": "der",
+      "edition": 4,
+      "keys": "retirar revocación consentimiento informado desistir copia baimena ezeztatu",
+      "q": "¿Se puede revocar un consentimiento ya firmado?",
+      "a": "Sí. La persona puede retirarlo en cualquier momento sin expresar el motivo. La revocación debe quedar por escrito en la historia clínica.",
+      "steps": [
+        "Comprueba a qué actuación afecta y comunícalo al equipo responsable mediante el canal asistencial.",
+        "Comprueba el registro de la revocación y el derecho a obtener copia del consentimiento escrito."
+      ],
+      "warn": "Distingue la retirada del consentimiento para una intervención de la modificación de un documento de voluntades anticipadas.",
+      "eu": {
+        "q": "Sinatutako baimena ezezta al daiteke?",
+        "a": "Bai. Edonoiz ezezta daiteke arrazoirik eman gabe. Ezeztapena idatziz jaso behar da historia klinikoan.",
+        "steps": [
+          "Egiaztatu zein jarduketari dagokion eta jakinarazi talde arduradunari arreta-bidearen bidez.",
+          "Egiaztatu ezeztapena jaso dela eta idatzizko baimenaren kopia lortzeko eskubidea errespetatu dela."
+        ],
+        "warn": "Bereizi esku-hartze baterako baimena ezeztatzea eta aurretiazko borondateen agiria aldatzea."
+      },
+      "refs": [
+        [
+          "cen7",
+          "Art. 25.5",
+          "#page=21"
+        ],
+        [
+          "hc",
+          "Art. 8.5",
+          "#a8"
+        ]
+      ]
+    },
+    {
+      "id": "der-conservar",
+      "area": "der",
+      "edition": 4,
+      "keys": "conservación expurgo destruir documentos archivos clínica cinco años custodia gorde suntsitu historia",
+      "q": "¿Se puede destruir una historia clínica a los cinco años?",
+      "a": "El mínimo general se cuenta desde el alta de cada episodio. Cumplir cinco años no autoriza la destrucción indiscriminada.",
+      "steps": [
+        "Revisa plazos especiales superiores, conservación por motivos judiciales y necesidades asistenciales. Comprueba la lista de documentos exceptuados del expurgo ordinario.",
+        "Verifica el procedimiento de expurgo, la integridad de las copias y quién mantiene la custodia y el acceso si la actividad cesa."
+      ],
+      "warn": "No programes borrados por antigüedad basándote en esta ficha. Requiere revisión documental y jurídica del centro.",
+      "eu": {
+        "q": "Historia klinikoa bost urteren buruan suntsitu al daiteke?",
+        "a": "Gutxieneko epe orokorra gertakari bakoitzaren altatik zenbatzen da. Bost urte betetzeak ez du edozein agiri suntsitzeko baimenik ematen.",
+        "steps": [
+          "Egiaztatu epe berezi luzeagoak, auzibideak eta arreta-beharrak. Begiratu ohiko garbiketatik kanpo geratzen diren agirien zerrenda.",
+          "Berrikusi agiriak hautatzeko prozedura, kopien osotasuna eta jarduera amaitzean nork bermatzen dituen zaintza eta sarbidea."
+        ],
+        "warn": "Ez programatu ezabaketarik antzinatasunagatik fitxa honetan oinarrituta. Zentroaren dokumentazio- eta lege-azterketa behar da."
+      },
+      "refs": [
+        [
+          "cen7",
+          "Arts. 19 a 21",
+          "#page=16"
+        ],
+        [
+          "hc",
+          "Art. 17",
+          "#a17"
+        ]
+      ]
+    },
+    {
+      "id": "der-queja",
+      "area": "der",
+      "edition": 4,
+      "keys": "queja reclamación SAPU recurso interrumpir suspende plazo sugerencia kexa erreklamazioa epea",
+      "q": "¿Una reclamación ante el SAPU suspende otros plazos?",
+      "a": "No. El art. 21 del Decreto 147/2015 mantiene el cómputo de los plazos para otras vías de reclamación sobre los mismos hechos.",
+      "steps": [
+        "Distingue una queja de una reclamación escrita con petición de respuesta. Comprueba identidad o representación en el canal oficial.",
+        "Revisa por separado el pie de recursos de cualquier resolución y conserva la constancia de presentación de cada escrito."
+      ],
+      "warn": "Si se pretende impugnar un acto o pedir indemnización, identifica la vía aplicable sin esperar la respuesta del SAPU.",
+      "eu": {
+        "q": "Pazientearen arretarako zerbitzuan erreklamatzeak beste epeak eteten al ditu?",
+        "a": "Ez. 147/2015 Dekretuaren 21. artikuluaren arabera, egitate berengatik beste bide batzuetatik erreklamatzeko epeak aurrera jarraitzen du.",
+        "steps": [
+          "Bereizi kexa eta erantzuna eskatzen duen idatzizko erreklamazioa. Egiaztatu nortasuna edo ordezkaritza bide ofizialean.",
+          "Aztertu ebazpenaren errekurtsoei buruzko atala bereiz eta gorde idazki bakoitzaren aurkezpen-agiria."
+        ],
+        "warn": "Egintza bati aurka egin edo kalte-ordaina eskatu nahi bada, identifikatu dagokion bidea zerbitzuaren erantzunaren zain egon gabe."
+      },
+      "refs": [
+        [
+          "derechos",
+          "Arts. 19 y 21",
+          "#page=15"
+        ],
+        [
+          "sapu",
+          "Canales y acreditación"
+        ],
+        [
+          "proc",
+          "Art. 40",
+          "#a40"
+        ]
+      ]
+    },
+    {
+      "id": "der-patrimonial",
+      "area": "der",
+      "edition": 4,
+      "keys": "indemnización negligencia daño sanitario responsabilidad patrimonial secuelas prescripción kalte ordaina ondare erantzukizuna",
+      "q": "¿Qué revisar en una reclamación de responsabilidad patrimonial sanitaria?",
+      "a": "La Ley 39/2015 establece un año de prescripción como regla general. En daño físico o psíquico el inicio se vincula a la curación o a la determinación del alcance de las secuelas.",
+      "steps": [
+        "Identifica el servicio, las lesiones, el momento del daño y la relación causal alegada. Recoge la valoración económica si es posible.",
+        "Revisa documentación y propuesta de prueba. Confirma la administración competente y la existencia de circunstancias que afecten al cómputo."
+      ],
+      "warn": "La fecha del alta por sí sola puede ser insuficiente. No calcules la prescripción con un contador genérico ni esperes al resultado de una queja.",
+      "eu": {
+        "q": "Zer berrikusi osasun-arloko ondare-erantzukizuna erreklamatzean?",
+        "a": "39/2015 Legeak urtebeteko preskripzio-epe orokorra ezartzen du. Kalte fisiko edo psikikoetan, sendatzearekin edo sekuelen irismena zehaztearekin lotuta dago hasiera.",
+        "steps": [
+          "Identifikatu zerbitzua, lesioak, kaltearen unea eta alegatutako kausa-lotura. Jaso balorazio ekonomikoa ahal bada.",
+          "Berrikusi agiriak eta froga-proposamena. Egiaztatu administrazio eskuduna eta zenbaketari eragin diezaioketen inguruabarrak."
+        ],
+        "warn": "Baliteke alta-data bakarrik nahikoa ez izatea. Ez erabili kalkulagailu orokorra preskripzioa zehazteko eta ez itxaron kexaren erantzunari."
+      },
+      "refs": [
+        [
+          "proc",
+          "Art. 67",
+          "#a67"
+        ],
+        [
+          "derechos",
+          "Art. 21",
+          "#page=15"
+        ]
+      ]
+    },
+    {
+      "id": "ges-aviso",
+      "area": "ges",
+      "edition": 4,
+      "keys": "aviso sms email notificación electrónica rechazo puesta a disposición diez días naturales sede jakinarazpen elektroniko abisua",
+      "q": "¿Qué ocurre si no se abre una notificación electrónica?",
+      "a": "Si el canal es obligatorio o se eligió expresamente, transcurridos diez días naturales desde la puesta a disposición sin acceder al contenido se entiende rechazada.",
+      "steps": [
+        "Comprueba el régimen del trámite, la puesta a disposición y el justificante de acceso. El acceso al contenido marca la práctica de la notificación electrónica.",
+        "Diferencia el aviso por correo o móvil de la notificación. La falta de aviso por sí sola no invalida la notificación."
+      ],
+      "warn": "No apliques esta regla a cualquier mensaje ni uses la fecha del aviso como inicio del recurso.",
+      "eu": {
+        "q": "Zer gertatzen da jakinarazpen elektronikoa ireki ezean?",
+        "a": "Bidea nahitaezkoa bada edo berariaz aukeratu bada, jakinarazpena eskuragarri jarri eta hamar egun natural edukira sartu gabe igarotzean, ezetsitzat jotzen da.",
+        "steps": [
+          "Egiaztatu izapidearen araubidea, eskuragarri jarri zen unea eta sarbidearen egiaztagiria. Edukira sartzean gauzatzen da jakinarazpena.",
+          "Bereizi posta edo mugikorreko abisua eta jakinarazpena. Abisurik ezak berez ez du jakinarazpena baliogabetzen."
+        ],
+        "warn": "Ez erabili arau hau edozein mezutarako eta ez hartu abisuaren data errekurtsoaren hasieratzat."
+      },
+      "refs": [
+        [
+          "proc",
+          "Art. 41.6",
+          "#a41"
+        ],
+        [
+          "proc",
+          "Art. 43",
+          "#a43"
+        ]
+      ]
+    },
+    {
+      "id": "ges-alzada",
+      "area": "ges",
+      "edition": 4,
+      "keys": "recurso alzada fin vía administrativa plazo resolver superior jerárquico gora jotzeko errekurtsoa",
+      "q": "¿Cuándo procede el recurso de alzada y qué plazo tiene?",
+      "a": "Para actos recurribles que no agotan la vía administrativa. Si el acto es expreso, el plazo general de interposición es un mes. Resuelve el superior jerárquico.",
+      "steps": [
+        "Lee el pie de recursos y confirma que se aplica el régimen común. Puede presentarse ante el órgano que dictó el acto o el competente para resolver.",
+        "Para actos presuntos, revisa cuándo surte efectos el silencio. El plazo máximo general para resolver y notificar la alzada es de tres meses."
+      ],
+      "warn": "No traslades este plazo a la revisión de altas médicas ni a procedimientos especiales de Seguridad Social.",
+      "eu": {
+        "q": "Noiz dagokio gora jotzeko errekurtsoa eta zer epe du?",
+        "a": "Administrazio-bidea amaitzen ez duten egintza errekurrigarriei dagokie. Egintza esanbidezkoa bada, oro har hilabete dago aurkezteko. Goragoko organoak ebazten du.",
+        "steps": [
+          "Irakurri errekurtsoei buruzko atala eta baieztatu araubide erkidea dagokiola. Egintza eman duen organoan edo ebazteko eskumena duenean aurkez daiteke.",
+          "Ustezko egintzetan egiaztatu isiltasunaren ondorioen hasiera. Ebazteko eta jakinarazteko gehieneko epe orokorra hiru hilabetekoa da."
+        ],
+        "warn": "Ez aplikatu epe hori alta medikoen berrikuspenean edo Gizarte Segurantzako prozedura berezietan."
+      },
+      "refs": [
+        [
+          "proc",
+          "Art. 121",
+          "#a121"
+        ],
+        [
+          "proc",
+          "Art. 122",
+          "#a122"
+        ],
+        [
+          "proc",
+          "Art. 40.2",
+          "#a40"
+        ]
+      ]
+    },
+    {
+      "id": "ges-reposicion",
+      "area": "ges",
+      "edition": 4,
+      "keys": "recurso potestativo reposición fin vía administrativa contencioso berraztertzeko errekurtsoa",
+      "q": "¿Cuándo cabe la reposición potestativa?",
+      "a": "En el régimen común, ante el mismo órgano que dictó el acto que pone fin a la vía administrativa. Para un acto expreso hay un mes para interponerla.",
+      "steps": [
+        "Contrasta el pie de recursos y la alternativa de acudir directamente a la jurisdicción contencioso-administrativa. En actos presuntos comprueba el régimen de silencio.",
+        "Si se interpone reposición, hay que esperar su resolución o desestimación presunta para acudir al contencioso. El máximo para resolver y notificar es un mes."
+      ],
+      "warn": "No confundas el plazo administrativo con el judicial. Verifica si existe una vía especial.",
+      "eu": {
+        "q": "Noiz aurkez daiteke aukerako berraztertzeko errekurtsoa?",
+        "a": "Araubide erkidean, administrazio-bidea amaitzen duen egintza eman duen organo beraren aurrean. Esanbidezko egintzetan hilabete dago aurkezteko.",
+        "steps": [
+          "Egiaztatu errekurtsoei buruzko atala eta administrazioarekiko auzien jurisdikziora zuzenean jotzeko aukera. Ustezko egintzetan aztertu isiltasunaren araubidea.",
+          "Berraztertzea eskatuz gero, ebazpenaren edo ustezko ezespenaren zain egon behar da auzibidera jotzeko. Ebazteko eta jakinarazteko gehieneko epea hilabetekoa da."
+        ],
+        "warn": "Bereizi administrazio-epea eta epe judiziala. Egiaztatu bide berezirik dagoen."
+      },
+      "refs": [
+        [
+          "proc",
+          "Art. 123",
+          "#a123"
+        ],
+        [
+          "proc",
+          "Art. 124",
+          "#a124"
+        ],
+        [
+          "proc",
+          "Art. 40.2",
+          "#a40"
+        ]
+      ]
+    },
+    {
+      "id": "ges-audiencia",
+      "area": "ges",
+      "edition": 4,
+      "keys": "trámite audiencia alegaciones expediente vista plazo diez quince días entzunaldia alegazioak",
+      "q": "¿Qué plazo tiene el trámite de audiencia?",
+      "a": "En el procedimiento común, entre 10 y 15 días para formular alegaciones y presentar documentos o justificaciones. Comprueba el número concreto indicado en el trámite.",
+      "steps": [
+        "Verifica que se ha puesto de manifiesto el expediente antes de la propuesta de resolución, con los límites de acceso aplicables.",
+        "Revisa la fecha de notificación, el calendario y si concurre un supuesto legal para prescindir de la audiencia."
+      ],
+      "warn": "No lo confundas con el requerimiento para subsanar una solicitud.",
+      "eu": {
+        "q": "Zein da entzunaldiaren epea?",
+        "a": "Prozedura erkidean 10 eta 15 egun artean daude alegazioak, agiriak edo egiaztagiriak aurkezteko. Begiratu izapidean zehaztutako kopurua.",
+        "steps": [
+          "Egiaztatu espedientea ebazpen-proposamenaren aurretik erakutsi dela, sarbideari dagozkion mugak errespetatuz.",
+          "Berrikusi jakinarazpen-data, egutegia eta entzunaldia ez egiteko legezko kasurik dagoen."
+        ],
+        "warn": "Bereizi entzunaldia eta eskabidea zuzentzeko errekerimendua."
+      },
+      "refs": [
+        [
+          "proc",
+          "Art. 82",
+          "#a82"
+        ],
+        [
+          "proc",
+          "Art. 30",
+          "#a30"
+        ]
+      ]
+    },
+    {
+      "id": "ges-meses",
+      "area": "ges",
+      "edition": 4,
+      "keys": "plazo por meses mes fin de mes vencimiento inhábil febrero 31 hilabete epea azken eguna",
+      "q": "¿Cómo se cuenta un mes si el vencimiento cae en festivo o no hay día equivalente?",
+      "a": "En el régimen del art. 30 se toma el mismo ordinal de la notificación en el mes de vencimiento, o el último día de ese mes si no existe el equivalente.",
+      "steps": [
+        "Cuenta desde el día siguiente sin sumar un día extra al ordinal final. Si se notificó el 31 de enero, comprueba el último día de febrero.",
+        "Si el último día es inhábil, pasa al primer hábil siguiente. Comprueba el calendario de la vía usada, especialmente en registro electrónico."
+      ],
+      "warn": "Un plazo de un mes no es un plazo de treinta días naturales. Verifica siempre la regla especial.",
+      "eu": {
+        "q": "Nola zenbatu hilabetea azken eguna jaieguna bada edo egun baliokiderik ez badago?",
+        "a": "30. artikuluaren arabera, jakinarazpenaren egun-zenbaki bera hartzen da amaierako hilabetean. Halakorik ez badago, hileko azken eguna hartzen da.",
+        "steps": [
+          "Hurrengo egunetik zenbatu, amaierako zenbakiari egun bat gehitu gabe. Urtarrilaren 31n jakinarazi bada, begiratu otsaileko azken eguna.",
+          "Azken eguna baliogabea bada, hurrengo lehen egun baliodunera pasatu. Egiaztatu erabilitako bidearen egutegia, bereziki erregistro elektronikoan."
+        ],
+        "warn": "Hilabetea ez da beti hogeita hamar egun naturaleko epea. Egiaztatu arau berezia."
+      },
+      "refs": [
+        [
+          "proc",
+          "Art. 30.4–6",
+          "#a30"
+        ],
+        [
+          "proc",
+          "Art. 31.3",
+          "#a31"
+        ],
+        [
+          "cal",
+          "Sede electrónica"
+        ]
+      ]
+    },
+    {
+      "id": "ges-fiestas",
+      "area": "ges",
+      "edition": 4,
+      "keys": "festivos locales calendario Gipuzkoa inhábiles Anoeta Elduain San Ignacio Donostia jai egunak jaiegunak",
+      "q": "¿Qué festivos locales se aplican en Gipuzkoa?",
+      "a": "En el cómputo común del art. 30.6 revisa el municipio de residencia y la sede del órgano. Para el registro electrónico, el art. 31.3 remite al calendario de su propia sede electrónica.",
+      "steps": [
+        "Comprueba qué administración tramita y si corresponde usar la sede electrónica. No apliques por defecto el calendario vasco al INSS.",
+        "En el calendario laboral de Gipuzkoa figuran el 31 de julio y fiestas locales, a veces por barrio. Para Anoeta en 2027 consulta la rectificación del 27 de mayo."
+      ],
+      "warn": "El BOG de 2027 discrepa en Elduain entre julio y septiembre. Confirma con la autoridad competente las diferencias y cualquier rectificación antes de contar.",
+      "eu": {
+        "q": "Zein tokiko jaiegun hartu kontuan Gipuzkoan?",
+        "a": "30.6 artikuluko zenbaketa arruntean aztertu bizilekuko udalerria eta organoaren egoitza. Erregistro elektronikoan, 31.3 artikuluak egoitza elektronikoaren egutegira jotzen du.",
+        "steps": [
+          "Egiaztatu administrazioa eta egoitza elektronikoa erabili behar den. Ez aplikatu automatikoki euskal egutegia GSINi.",
+          "Gipuzkoako lan-egutegian uztailaren 31 eta tokiko jaiak ageri dira, batzuetan auzoka. Anoetan, 2027rako, begiratu maiatzaren 27ko jaia ezarri zuen zuzenketa."
+        ],
+        "warn": "2027ko GAOn Elduainerako uztaila eta iraila ageri dira, bertsioaren arabera. Egiaztatu desadostasunak eta zuzenketak organo eskudunarekin zenbatu aurretik."
+      },
+      "refs": [
+        [
+          "proc",
+          "Art. 30.6",
+          "#a30"
+        ],
+        [
+          "proc",
+          "Art. 31.3",
+          "#a31"
+        ],
+        [
+          "gip26",
+          "Gipuzkoa 2026"
+        ],
+        [
+          "gip27",
+          "Gipuzkoa 2027"
+        ],
+        [
+          "anoeta",
+          "BOG 200 · 6579"
+        ],
+        [
+          "eae27",
+          "Art. 1"
+        ],
+        [
+          "cal",
+          "Sede electrónica"
+        ]
+      ]
+    },
+    {
+      "id": "ges-demoras",
+      "area": "ges",
+      "edition": 4,
+      "keys": "datos listas de espera demora media pacientes citas Osakidetza evolución itxaron zerrendak batez besteko atzerapena",
+      "q": "¿La demora media indica si se ha superado una garantía de espera?",
+      "a": "Los informes agregan pacientes en cirugía y citas en consultas o pruebas. No permiten determinar el vencimiento de una garantía individual.",
+      "steps": [
+        "Compara la misma lista, unidad y fecha de corte. Las tablas por organización y por especialidad son desgloses independientes.",
+        "Para una garantía, identifica la prestación incluida, el documento de inicio, las exclusiones y las suspensiones. Comprueba la autorización antes de acudir a otro centro."
+      ],
+      "warn": "No sumes citas y personas ni deduzcas un derecho al reintegro de una media publicada.",
+      "eu": {
+        "q": "Batez besteko atzerapenak erakusten al du itxaronaldiaren bermea gainditu den?",
+        "a": "Txostenek kirurgiako pazienteak eta kontsultetako edo probetako hitzorduak zenbatzen dituzte. Ezin da banakako bermearen amaiera zehaztu datu horiekin.",
+        "steps": [
+          "Alderatu zerrenda, unitate eta erreferentzia-data berak. Erakundeen eta espezialitateen taulak bereizita daude.",
+          "Bermea aztertzeko, identifikatu prestazioa, hasierako agiria, salbuespenak eta etenak. Egiaztatu baimena beste zentro batera jo aurretik."
+        ],
+        "warn": "Ez batu hitzorduak eta pertsonak, eta ez ondorioztatu gastuak itzultzeko eskubiderik batezbesteko batetik."
+      },
+      "refs": [
+        [
+          "wait",
+          "Listas de espera"
+        ],
+        [
+          "le3",
+          "29/11/2026 · pp. 3–7",
+          "#page=3"
+        ],
+        [
+          "le2",
+          "23/05/2026 · pp. 3–7"
+        ],
+        [
+          "le1",
+          "29/11/2025 · pp. 3–7"
+        ],
+        [
+          "le0",
+          "31/05/2025 · pp. 3–7"
+        ],
+        [
+          "qx",
+          "Arts. 3–6",
+          "#page=2"
+        ],
+        [
+          "dx",
+          "Arts. 2–5",
+          "#page=2"
+        ]
+      ]
+    }
+  ]
+}

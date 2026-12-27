@@ -5,6 +5,21 @@ const missingYear=q=>/(copago|adhere|dirulaguntza|ayuda.*farmac|koordainketa|atx
 const ortho=q=>/(andador|muleta|baston|audifono|silla.*ruedas|ortoprotes|ortesis|protesi|rodillera|plantilla.*ortoped|taka taka|makulu|gurpil aulki)/.test(q)
 function specific(q){
  if(outside(q)||missingYear(q))return ''
+ if(/historia clinica|historial|historia kliniko/.test(q)){
+  if(/fallecid|difunt|hildako/.test(q))return 'der-fallecido'
+  if(/rectifi|corregir|zuzend/.test(q))return 'der-rectificar'
+  if(/expurgo|destrui|conserva|borrar|suntsitu/.test(q))return 'der-conservar'
+  if(/representa|encargo|ordezkari/.test(q))return 'der-representacion'
+  if(/copia|solicitar|kopia|eskatu/.test(q)&&!/inspecc|ikuskar/.test(q))return 'der-copia'
+ }
+ if(/consentimiento|baimen informat/.test(q))return /revoc|retirar|ezezt/.test(q)?'der-revocar':'der-consentimiento'
+ if(/recurso de alzada|gora jotzeko/.test(q))return 'ges-alzada'
+ if(/recurso.*reposicion|berraztertzeko errekurtso/.test(q))return 'ges-reposicion'
+ if(/patrimonial|ondare erantzukizun/.test(q))return 'der-patrimonial'
+ if(/sapu|queja|kexa/.test(q)&&/suspend|plazo|interrump|eten|epe/.test(q))return 'der-queja'
+ if(/notificacion electronica|jakinarazpen elektroniko/.test(q))return 'ges-aviso'
+ if(/festivo|jaiegun/.test(q))return 'ges-fiestas'
+ if(/demora media|datos.*lista.*espera|itxaron.*zerrend/.test(q))return 'ges-demoras'
  if(/voluntades|\bdva\b|testamento vital|instrucciones previas|aurretiazko borondate/.test(q)){
   if(/testig|lekuko|hermano|familiar|parentesco/.test(q))return 'dva-testigos'
   if(/revoc|modif|sustit|anular|cambiar|ezezt|aldat/.test(q))return 'dva-cambios'
