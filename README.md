@@ -84,3 +84,11 @@ En #labor/accidentes se comparan las 19 comunidades y ciudades autónomas del av
 En #labor/sospecha se distinguen los circuitos de Osakidetza y prevención. La lista se basa en los artículos 3 y 5 del RD 1299/2006 y la documentación pública de Osalan. Comprobar el procedimiento corporativo vigente. El marcado es local y temporal. No se remite documentación. Se mantiene la condición de piloto pendiente de revisión profesional y lingüística.
 
 Las pruebas de pruebas-territorio.cjs recorren el menú, los límites del cálculo, ambos idiomas, los filtros, el CSV, los totales provinciales, autonómicos y estatales y el reinicio de la lista.
+
+## Médicos colegiados · 27/12/2026
+
+La ruta `#colegiados` enlaza las consultas individuales de Álava, Gipuzkoa y Bizkaia, el CGCOM y el Registro Vasco de Profesionales Sanitarios. La persona usuaria introduce los apellidos en el registro elegido. La lectura de los dos prefijos del número de nueve cifras se basa en [ICOMA](https://icoma.eus/ciudadanos-as/numero-de-colegiacion/) y en los [códigos provinciales del INE](https://www.ine.es/daco/daco42/codmun/cod_provincia.htm). Solo identifica el destino de consulta. La comprobación de la identidad y de la habilitación debe hacerse en origen.
+
+La opción Mi lista procesa localmente dos columnas de uso autorizado con nombre y número. Admite pegar desde una hoja de cálculo o seleccionar CSV o TSV en UTF-8 de hasta 4 MB. Se conserva el cero inicial si el dato original es texto. Los nombres repetidos con números diferentes siguen visibles. Si un mismo número tiene nombres distintos, se excluye y se contabiliza el conflicto. La lista se descarta al cambiar de sección o abandonar la página. Los enlaces no contienen los valores de la consulta. La copia explícita del número usa el portapapeles del dispositivo.
+
+No se incorpora un censo personal al repositorio, al servidor ni al almacenamiento del navegador. Las pruebas utilizan datos sintéticos.

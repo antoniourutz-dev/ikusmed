@@ -4,6 +4,7 @@ const calendarIds=['ges-meses','ges-fiestas','ges-alzada','ges-reposicion','ges-
 const waitLink=()=>jump('espera','espera')
 const calendarLink=()=>btn('territorial',icon('calendar',17)+tr('Plazos y festivos','Epeak eta jaiegunak'),'mini')
 function crossLinks(c){
+ if(['cen-profesionales','cen-evaluacion'].includes(c.id))return jump('colegiados','colegiados')
  if(cardWaitIds.includes(c.id))return waitLink()
  if(calendarIds.includes(c.id))return calendarLink()
  if(c.area==='der')return jump('der','der')
@@ -13,6 +14,7 @@ function shortcuts(q){
  if(!q||outside(q)||missingYear(q)||sensitive(q))return ''
  const n=norm(q)
  let actions=''
+ if(/colegia|colegio.*medic|registro.*profesional|buscar.*medic|medik.*bilatu|elkargo|icoma|cgcom|comgi|\bcmb\b/.test(n))actions+=jump('colegiados','colegiados')
  if((!area||area==='it')&&/calcula.*(baja|incapacidad| it)|dias de baja|baja medica|baja laboral|partes? de confirmacion|baja.*(kalkul|egun)|berrespen agiri/.test(n))actions+=btn('calc:it',icon('calc',17)+tr('Calcular una baja','Baja kalkulatu'),'mini')
  if((!area||area==='it')&&/cepross|osalan|salud laboral|enfermedad(es)? profesional|sospecha.*laboral|accidentes? (de trabajo|laboral)|laneko (osasun|istripu|gaixotasun)|lanbide gaixotasun/.test(n))actions+=btn('labor:'+(/accidente|istripu/.test(n)?'accidentes':/sospecha|susmo/.test(n)?'sospecha':'partes'),icon('it',17)+label('labor'),'mini')
  if((!area||area==='ges')&&/listas? (de )?espera|demora|itxaron|atzerapen|espera.*(cirug|consulta|prueba)|espera quirurg/.test(n))actions+=waitLink()
@@ -33,6 +35,7 @@ function homeBody(){
  (recents.length?heading(tr('Vistas en esta sesión','Saio honetan ikusitakoak'),btn('clear',tr('Limpiar','Garbitu'),'textbtn'))+rows(recents.slice(0,4).map(k=>byId[k])):'')+
  heading(tr('Guías por tema','Gaiaren araberako gidak'))+quickPaths()+'</section>'+
  '<div>'+waitTeaser()+heading(tr('Revisión de fuentes','Iturrien berrikuspena'))+'<div class="box source-status">'+
+ btn('go:colegiados',icon('colegiados',21)+'<span><b>'+label('colegiados')+'</b><small>'+tr('Nombre y número de colegiación','Izena eta elkargokide-zenbakia')+'</small></span>›')+
  btn('go:live',icon('live',21)+'<span><b>'+tr('Contrastar con el organismo','Erakundearekin egiaztatu')+'</b><small>BOE · Euskadi · CIMA · BIFIMED</small></span>›')+
  btn('go:mapa',icon('normas',21)+'<span><b>'+label('mapa')+'</b><small>'+tr('De cada norma a sus fichas','Arau bakoitzetik fitxetara')+'</small></span>›')+
  (changes.length?btn('go:live',icon('flag',20)+changes.length+tr(' fichas con posible cambio',' fitxa, balizko aldaketekin'),'urgent'):'')+

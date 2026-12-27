@@ -3,12 +3,12 @@ const essential=['home','guide','calc','saved']
 const sectionsNav=[
  ['it','Bajas y ayudas','Bajak eta laguntzak',['it','ayu','rei']],
  ['der','Derechos y trámites','Eskubideak eta izapideak',['der','seg','dva','ges','lists','all']],
- ['services','Centros y productos','Zentroak eta produktuak',['dir','services','cen','conciertos','catalog','far','ort','pro']],
+ ['services','Centros y productos','Zentroak eta produktuak',['dir','colegiados','services','cen','conciertos','catalog','far','ort','pro']],
  ['espera','Datos de salud','Osasun-datuak',['labor','espera','live']],
  ['book','Normas y recursos','Arauak eta baliabideak',['mapa','normas','sources','tools','review']]
 ]
 const menuNames={it:['Bajas y altas médicas','Bajak eta altak'],ayu:['Ayudas y copago','Laguntzak eta koordainketa'],live:['Verificar fuentes','Iturriak egiaztatu'],dir:['Teléfonos y oficinas','Telefonoak eta bulegoak'],review:['Fichas para revisar','Berrikusteko fitxak'],lists:['Qué documentos pedir','Eskatu beharreko agiriak']}
-const tags={it:'it abe recaida inss mutua partes confirmacion',calc:'baja fecha it epe baja alta plazo dia dias calendarios festivos jaiegun copago contar',der:'historia queja kexa reclamacion consentimiento',labor:'partes accidentes trabajo enfermedades profesionales istripu lanbide gaixotasun cepross osalan estadistica',mapa:'boe ley legislacion articulos lege',far:'farmacia receta bisatu',dir:'telefono contacto ortopedia direccion oficinas helbidea',conciertos:'derivaciones',espera:'demora cirugia itxaron citas',saved:'favoritos gogokoak',guide:'duda como empiezo paso a paso laguntza',catalog:'visado productos dieteticos ortoprotesis',lists:'lista requisitos papeles agiriak',ges:'recurso alzada administracion'}
+const tags={colegiados:'colegio colegiacion colegiada colegiadas medica numero nombre apellido registro profesionales habilitacion icoma cgcom comgi cmb elkargokide elkargoa medikua zenbakia izena abizena araba alava bizkaia gipuzkoa',it:'it abe recaida inss mutua partes confirmacion',calc:'baja fecha it epe baja alta plazo dia dias calendarios festivos jaiegun copago contar',der:'historia queja kexa reclamacion consentimiento',labor:'partes accidentes trabajo enfermedades profesionales istripu lanbide gaixotasun cepross osalan estadistica',mapa:'boe ley legislacion articulos lege',far:'farmacia receta bisatu',dir:'telefono contacto ortopedia direccion oficinas helbidea',conciertos:'derivaciones',espera:'demora cirugia itxaron citas',saved:'favoritos gogokoak',guide:'duda como empiezo paso a paso laguntza',catalog:'visado productos dieteticos ortoprotesis',lists:'lista requisitos papeles agiriak',ges:'recurso alzada administracion'}
 function menuMatches(q){
  const words=searchWords(q)
  return [...essential,...sectionsNav.flatMap(g=>g[3])].filter(k=>{

@@ -7,11 +7,75 @@ const env=vm.createContext({document:dom,window:surface,innerWidth:1350,location
 for(const [,f] of fs.readFileSync('web/index.html','utf8').matchAll(/<script defer src="([^"?]+)/g))vm.runInContext(fs.readFileSync('web/'+f,'utf8'),env,{filename:f})
 vm.runInContext(`(async()=>{
 await init()
+for(const q of ['médicos','colegiada','elkargokidea','cgcom'])assert(menuMatches(q).includes('colegiados'),q)
+assert.equal(doctorProvinces.length,53)
+for(const [input,now,first] of [['010199999','01','01'],['48-01-99999','48','01'],['20 48 99999','20','48'],['28.20.99999','28','20']]){
+ const d=doctorCode(input)
+ assert.equal(d.now,now)
+ assert.equal(d.first,first)
+ assert.equal(d.number,now+first+'99999')
+ assert(doctorHint(input).includes(doctorPlace(now)))
+ assert(doctorHint(input).includes(doctorPlace(first)))
+ assert(!doctorSite(now).includes(d.number))
+}
+assert.equal(doctorSite('28'),doctorNational)
+for(const bad of ['10199999','000199999','480099999','535399999','20a0199999','20 019 9999','4801999990','<b>010199999</b>'])assert.equal(doctorCode(bad),null)
+const localTest=doctorParse([
+ 'Nombre y apellidos;Nº de colegiado',
+ 'Ejemplo Ámbar;01 01 99999',
+ '010199999;Ejemplo Ámbar',
+ 'Ejemplo Ámbar\\t480199999',
+ '200199999,"Prueba, Dos"',
+ '200199998;Prueba',
+ '200199998;Otro',
+ '<img src=x>;010199993',
+ '=formula;010199994',
+ 'Ejemplo;010199995;extra'
+].join('\\n'))
+assert.equal(localTest.rows.length,3)
+assert.equal(localTest.duplicates,1)
+assert.equal(localTest.skipped,3)
+assert.equal(localTest.conflicts,1)
+assert.equal(doctorMatches(localTest.rows,'ambar ejem','').length,2)
+assert.equal(doctorMatches(localTest.rows,'ambar','48').length,1)
+assert.equal(doctorMatches(localTest.rows,'01-01-99999','')[0].name,'Ejemplo Ámbar')
+assert.equal(doctorMatches(localTest.rows,'prueba dos','20')[0].name,'Prueba, Dos')
+for(eu of [false,true]){
+ location.hash='#colegiados'
+ route()
+ assert(pageIntro().includes(doctorNational))
+ for(const site of ['icoma.eus','comgi.eus','cmb.eus','euskadi.eus'])assert(pageIntro().includes(site))
+ assert(shortcuts('colegiado').includes('go:colegiados'))
+ assert(searchBlock('010199999').includes('go:colegiados'))
+ assert(!searchBlock('010199999').includes('010199999'))
+ assert(crossLinks(byId['cen-profesionales']).includes('go:colegiados'))
+ await doctorAction('number')
+ assert(pageIntro().includes('docNumber'))
+ await doctorAction('local')
+ assert(pageIntro().includes('docPaste'))
+ doctorData=localTest
+ assert(pageIntro().includes('Ejemplo Ámbar'))
+ assert(!pageIntro().includes('<img src=x>'))
+ assert.equal(location.hash,'#colegiados')
+ await doctorAction('clear')
+ assert.equal(doctorData,null)
+ doctorData=localTest
+ go('dir')
+ assert(pageIntro().includes('go:colegiados'))
+ assert.equal(doctorData,null)
+ go('colegiados')
+ doctorData=localTest
+ location.hash='#home'
+ route()
+ assert.equal(doctorData,null)
+}
+eu=false
+console.log('Colegiados ES/EU, números, listas temporales, duplicados, conflictos y limpieza verificados')
 const fullNav=menuMatches('')
 assert.equal(new Set(fullNav).size,fullNav.length)
 assert.equal(essential.length,4)
 assert.equal(sectionsNav.length,5)
-for (const k of [...Object.keys(areas),'home','guide','calc','saved','espera','services','conciertos','catalog','dir','dva','mapa','normas','sources','live','tools','review','lists','all','labor'])assert(fullNav.includes(k),k)
+for (const k of [...Object.keys(areas),'home','guide','calc','saved','espera','services','conciertos','catalog','dir','dva','mapa','normas','sources','live','tools','review','lists','all','labor','colegiados'])assert(fullNav.includes(k),k)
 for(const [q,k] of [['baja','calc'],['inss','it'],['telefono','dir'],['cepross','labor'],['jaiegun','calc'],['eskubide','der']])assert(menuMatches(q).includes(k),q)
 const caseIT=more=>sickClock({start:'2024-01-01',asOf:'2024-01-01',...more})
 assert.equal(writtenDate(''),'')

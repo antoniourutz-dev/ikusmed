@@ -99,7 +99,7 @@ function toolView(){
  case 'tools':return '<div class="toolgrid">'+toolsPanel()+'</div>'+heading(tr('Accesos directos','Lasterbideak'))+'<div class="actions">'+btn('go:aid',tr('Comprobar copago 2026','Egiaztatu 2026ko koordainketa'),'mini')+['it6','far-cima','far-bif','rei4','cen4'].map(id=>sourceBtn(id)).join('')+'</div>'
  case 'guide':return flow?flowView():quickPaths()+guide()
  case 'live':return connectionPage()
- case 'dir':return tabnav()+'<div class="controls">'+input('filter',tab==='offices'?tr('Servicio, municipio o teléfono público','Zerbitzua, udalerria edo telefono publikoa'):tr('Establecimiento o municipio','Establezimendua edo udalerria'),filter)+(tab==='offices'?dirControls():select('territory',[['',tr('Todos los territorios','Lurralde guztiak')],['Araba','Araba / Álava'],['Bizkaia','Bizkaia'],['Gipuzkoa','Gipuzkoa']],kind))+'</div><div id="out">'+directory()+'</div>'
+ case 'dir':return tabnav()+jump('colegiados','colegiados')+'<div class="controls">'+input('filter',tab==='offices'?tr('Servicio, municipio o teléfono público','Zerbitzua, udalerria edo telefono publikoa'):tr('Establecimiento o municipio','Establezimendua edo udalerria'),filter)+(tab==='offices'?dirControls():select('territory',[['',tr('Todos los territorios','Lurralde guztiak')],['Araba','Araba / Álava'],['Bizkaia','Bizkaia'],['Gipuzkoa','Gipuzkoa']],kind))+'</div><div id="out">'+directory()+'</div>'
  case 'catalog':return tabnav()+(catalogItem?catalogEntry():catalogHeader()+'<div id="out">'+catalog()+'</div>')
  case 'calc':return tabnav()+(tab==='local'?localCalendar():tab==='aid'?aid():calculator())
  case 'aid':return aid()

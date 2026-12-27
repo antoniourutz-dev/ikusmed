@@ -1,4 +1,5 @@
 const paths={
+colegiados:'M2 5h20v14H2zM11 10a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0M5 16c.4-3.8 6.6-3.8 7 0M15 10h4M15 14h3',
 der:'M12 3v18M6 21h12M3 6h18M5 6l-4 9h8L5 6M19 6l-4 9h8l-4-9M1 15q4 5 8 0M15 15q4 5 8 0',
 espera:'M3 3v18h18M7 16v-5m6 5V5m6 11V8',
 mapa:'M3 4h6v6H3zM15 14h6v6h-6zM9 7h9v7M6 10v7h9',

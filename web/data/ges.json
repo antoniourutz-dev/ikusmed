@@ -473,7 +473,7 @@
         "Distingue la inscripción del centro de la de los profesionales que trabajan en él.",
         "En primera autorización de funcionamiento o cambio de titularidad, comprueba cuándo se obtuvo la autorización y accede al trámite específico desde la página de Salud."
       ],
-      "warn": "Utiliza el registro oficial. No escribas nombres ni datos de colegiación en el consultor.",
+      "warn": "Abre Médicos colegiados para comprobar la colegiación. Evita nombres y números personales en la búsqueda general.",
       "eu": {
         "q": "Nork eguneratzen du zentroko profesionalen erregistroa?",
         "a": "Zentro edo establezimenduaren titular den pertsona fisiko edo juridikoak sartu eta eguneratu behar ditu osasun-langileen datuak profesionalen euskal erregistroan.",
@@ -481,7 +481,7 @@
           "Bereizi zentroaren inskripzioa eta bertan diharduten profesionalena.",
           "Lehen funtzionamendu-baimenean edo titulartasuna aldatzean, egiaztatu baimenaren data eta jo Osasunaren orriko izapide zehatzera."
         ],
-        "warn": "Erabili erregistro ofiziala. Ez idatzi izenik edo elkargokide-daturik hemen."
+        "warn": "Ireki Mediku elkargokideak atala elkargokidetza egiaztatzeko. Ez idatzi izenik edo zenbaki pertsonalik bilatzaile orokorrean."
       }
     }
   ]
