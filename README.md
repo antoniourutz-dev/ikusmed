@@ -70,3 +70,17 @@ Para actualizar, añade una fuente y la referencia a ges-demoras, conserva las e
 La ruta #calc/local aplica el cómputo orientativo de los artículos 30 y 31 de la Ley 39/2015. Exige elegir registro electrónico del Gobierno Vasco o sede y residencia en Gipuzkoa. web/municipios.js guarda 96 entradas por localidad o barrio. Los días comunes se derivan de calendarGV de web/core.js sustituyendo los festivos de Vitoria-Gasteiz por los de Gipuzkoa cuando corresponde. Contrastar las resoluciones del BOG enlazadas en ges-fiestas y las correcciones antes de ampliar años. La copia de 2027 está alojada en Mutualia y la rectificación del BOG 200 se enlaza en reproducción de Iberley. Anoeta se corrige al 27/05/2027. Se detiene el cálculo de 2027 en Elduain por discordancia ES/EU y en Zaldibia por coincidencia con el 7 de octubre común. Las fechas y municipios se manejan en memoria sin enviarlos al servidor. No usar para fijar plazos judiciales ni de Seguridad Social.
 
 Los casos nuevos de pruebas-territorio.cjs comprueban las siete tablas por edición e idioma, los avisos, las opciones territoriales y los límites del calendario. test-worker.mjs simula las respuestas oficiales y comprueba los destinos permitidos.
+
+## Uso diario y salud laboral
+
+La navegación se ordena en cuatro entradas frecuentes y cinco grupos. El filtro del menú usa los títulos de ambos idiomas y sinónimos cotidianos. Las direcciones anteriores siguen funcionando. Se han añadido accesos directos en la portada, el área de bajas y la búsqueda.
+
+En #calc/it se suman los días naturales hasta la fecha elegida, incluida la baja. El punto de partida es un proceso ordinario continuo. Introducir exclusivamente días previos ya reconocidos. La fecha civil por defecto es la de Madrid y las operaciones se realizan en UTC. Los intervalos son máximos de revisión conforme al RD 625/2014 y la Orden ESS/1187/2015. No se simulan partes intermedios ni se genera un alta. Se detiene la previsión de partes al alcanzar el traspaso de control. Las fechas no se envían al servidor ni se escriben en URL o almacenamiento persistente.
+
+En #labor se muestran las tablas 13, 14, 15, 16 y 18 de CEPROSS, enero a noviembre de 2026. Para cada fila de la tabla vasca se guardan las columnas con baja de hombres y mujeres, y después las dos columnas sin baja. Las celdas vacías de edad y grupo que completan los totales se han cotejado por diferencia. No se cruzan los desgloses entre sí. Las referencias enlazan con las tablas oficiales. Guardar la nueva edición y revisar totales y categorías antes de sustituir la selección.
+
+En #labor/accidentes se comparan las 19 comunidades y ciudades autónomas del avance ATR de enero a octubre de 2026, páginas 6 y 10. Los recuentos en jornada y las tasas mensuales por 100.000 se trasladan por separado. Los mortales no se suman a las bajas. No mezclar con accidentes in itinere ni con los partes CEPROSS. El CSV conserva el indicador, periodo y fuente. Las dos series se actualizan manualmente.
+
+En #labor/sospecha se distinguen los circuitos de Osakidetza y prevención. La lista se basa en los artículos 3 y 5 del RD 1299/2006 y la documentación pública de Osalan. Comprobar el procedimiento corporativo vigente. El marcado es local y temporal. No se remite documentación. Se mantiene la condición de piloto pendiente de revisión profesional y lingüística.
+
+Las pruebas de pruebas-territorio.cjs recorren el menú, los límites del cálculo, ambos idiomas, los filtros, el CSV, los totales provinciales, autonómicos y estatales y el reinicio de la lista.

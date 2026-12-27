@@ -7,6 +7,89 @@ const env=vm.createContext({document:dom,window:surface,innerWidth:1350,location
 for(const [,f] of fs.readFileSync('web/index.html','utf8').matchAll(/<script defer src="([^"?]+)/g))vm.runInContext(fs.readFileSync('web/'+f,'utf8'),env,{filename:f})
 vm.runInContext(`(async()=>{
 await init()
+const fullNav=menuMatches('')
+assert.equal(new Set(fullNav).size,fullNav.length)
+assert.equal(essential.length,4)
+assert.equal(sectionsNav.length,5)
+for (const k of [...Object.keys(areas),'home','guide','calc','saved','espera','services','conciertos','catalog','dir','dva','mapa','normas','sources','live','tools','review','lists','all','labor'])assert(fullNav.includes(k),k)
+for(const [q,k] of [['baja','calc'],['inss','it'],['telefono','dir'],['cepross','labor'],['jaiegun','calc'],['eskubide','der']])assert(menuMatches(q).includes(k),q)
+const caseIT=more=>sickClock({start:'2024-01-01',asOf:'2024-01-01',...more})
+assert.equal(caseIT().total,1)
+assert.equal(keyDate(caseIT().initial),'2024-12-30')
+assert.equal(keyDate(caseIT().maximum),'2025-06-28')
+assert.equal(caseIT({asOf:'2024-03-01'}).total,61)
+assert.equal(caseIT({asOf:'2024-12-30'}).total,365)
+assert.equal(caseIT({asOf:'2024-12-31'}).total,366)
+assert.equal(caseIT({asOf:'2025-06-28'}).total,545)
+assert.equal(caseIT({asOf:'2025-06-29'}).total,546)
+assert.equal(caseIT({previous:365}).initial,null)
+assert.equal(keyDate(caseIT({previous:544}).maximum),'2024-01-01')
+assert.equal(caseIT({previous:358,duration:'short'}).transfer,true)
+assert.equal(caseIT({previous:364,duration:'long'}).due,undefined)
+assert.equal(caseIT({duration:'tiny'}).tiny,true)
+assert.equal(caseIT({asOf:'2023-12-31'}).error,'before')
+assert.equal(caseIT({start:'2023-02-29'}).error,'date')
+for(const x of ['','2.3',-1,545])assert.equal(caseIT({previous:x}).error,'prior')
+for(const [duration,a,b] of [['short','2024-01-08','2024-01-18'],['medium','2024-01-08','2024-02-01'],['long','2024-01-15','2024-02-08']]){
+ assert.equal(keyDate(caseIT({duration}).due),a)
+ assert.equal(keyDate(caseIT({duration,last:'2024-01-04',asOf:'2024-01-12'}).due),b)
+ assert.equal(caseIT({duration,last:'2024-01-04'}).invalidLast,true)
+ assert.equal(caseIT({duration,last:'2023-12-31'}).invalidLast,true)
+}
+for(const [dim,expected] of [['territory',3],['group',6],['age',11]]){
+ for(const [sex,totals] of [['m',[1076,925,2001]],['w',[674,979,1653]],['all',[1750,1904,3654]]]){
+  const table=occupationData(dim,sex)
+  assert.equal(table.length,expected)
+  totals.forEach((v,i)=>assert.equal(table.reduce((sum,row)=>sum+row[i+1],0),v,dim+' '+sex))
+ }
+}
+assert.equal(accidentRows.length,19)
+for(const i of [1,2])assert.equal(accidentRows.reduce((n,x)=>n+x[i],0),atrTotal[i-1])
+for(const lang of [false,true]){
+ eu=lang
+ for(const h of ['calc/it','labor','labor/accidentes','labor/sospecha']){
+  location.hash='#'+h
+  route()
+  const html=pageIntro()
+  assert(!html.includes('undefined')&&!html.includes('NaN'),h)
+  assert(compactNav().includes('aria-current="page"'))
+  if(h==='calc/it'){
+   assert(html.includes('sick:demo'))
+   numbers={start:'2026-09-01',asOf:'2026-10-12',duration:'long',last:'2026-10-01',previous:0}
+   assert(sickResult().includes(fmt(dateVal('2026-11-05'))))
+   assert(sickResult().includes('42 '))
+   for(const prior of [0,320,323,364,365,544]){
+    numbers.previous=prior
+    assert(!/NaN|undefined|Invalid/.test(sickPage()))
+   }
+  }
+  if(h==='labor'){
+   assert(html.includes('1.228'))
+   for(const [dim] of dimLabels())for(const [sex] of sexLabels()){
+    labor.laborDim=dim;labor.laborSex=sex
+    assert.equal(laborCSV().length,partRows[dim].length+1)
+    assert(!/NaN|undefined/.test(partsView()))
+   }
+  }
+  if(h==='labor/accidentes'){
+   assert(html.includes('226,6'))
+   for(const [metric] of metricLabels()){
+    labor.laborMetric=metric
+    assert.equal(laborCSV().length,20)
+    assert(!/NaN|undefined/.test(accidentView()))
+   }
+  }
+  if(h==='labor/sospecha'){
+   laborChange({id:'laborStep3',checked:true})
+   assert(labor.done.has(3))
+   assert(suspectView().includes('1 / 4'))
+   laborAction('clear')
+   assert.equal(labor.done.size,0)
+  }
+ }
+}
+eu=false
+console.log('Menú, fechas de IT, partes, CEPROSS y accidentes comprobados en ES y EU')
 assert.equal(new Set(concertEntries.map(e=>e.id)).size,concertEntries.length)
 assert.equal(concertEntries.filter(e=>!e.group).length,11)
 assert(!/electrocardiogra|electromiogra|\\b(?:EMG|ECG)\\b/i.test(JSON.stringify(concertEntries)))

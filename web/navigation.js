@@ -1,0 +1,62 @@
+'use strict'
+const essential=['home','guide','calc','saved']
+const sectionsNav=[
+ ['it','Bajas y ayudas','Bajak eta laguntzak',['it','ayu','rei']],
+ ['der','Derechos y trámites','Eskubideak eta izapideak',['der','seg','dva','ges','lists','all']],
+ ['services','Centros y productos','Zentroak eta produktuak',['dir','services','cen','conciertos','catalog','far','ort','pro']],
+ ['espera','Datos de salud','Osasun-datuak',['labor','espera','live']],
+ ['book','Normas y recursos','Arauak eta baliabideak',['mapa','normas','sources','tools','review']]
+]
+const menuNames={it:['Bajas y altas médicas','Bajak eta altak'],ayu:['Ayudas y copago','Laguntzak eta koordainketa'],live:['Verificar fuentes','Iturriak egiaztatu'],dir:['Teléfonos y oficinas','Telefonoak eta bulegoak'],review:['Fichas para revisar','Berrikusteko fitxak'],lists:['Qué documentos pedir','Eskatu beharreko agiriak']}
+const tags={it:'it abe recaida inss mutua partes confirmacion',calc:'baja fecha it epe baja alta plazo dia dias calendarios festivos jaiegun copago contar',der:'historia queja kexa reclamacion consentimiento',labor:'partes accidentes trabajo enfermedades profesionales istripu lanbide gaixotasun cepross osalan estadistica',mapa:'boe ley legislacion articulos lege',far:'farmacia receta bisatu',dir:'telefono contacto ortopedia direccion oficinas helbidea',conciertos:'derivaciones',espera:'demora cirugia itxaron citas',saved:'favoritos gogokoak',guide:'duda como empiezo paso a paso laguntza',catalog:'visado productos dieteticos ortoprotesis',lists:'lista requisitos papeles agiriak',ges:'recurso alzada administracion'}
+function menuMatches(q){
+ const words=searchWords(q)
+ return [...essential,...sectionsNav.flatMap(g=>g[3])].filter(k=>{
+  const n=norm([...(areas[k]||labels[k]||[]),...(menuNames[k]||[]),tags[k]||''].join(' '))
+  return words.every(w=>n.includes(w))
+ })
+}
+function compactNav(){
+ const title=tr('Buscar en el menú','Bilatu menuan')
+ return '<nav aria-label="'+tr('Menú principal','Menu nagusia')+'"><label class="jump-search">'+icon('search',17)+'<input type="search" id="sectionQuery" maxlength="60" autocomplete="off" spellcheck="false" aria-label="'+title+'" placeholder="'+title+'"></label>'+
+ '<div id="jumpFound" hidden></div><div id="jumpMain">'+essential.map(nav).join('')+'<h3>'+tr('Explorar','Arakatu')+'</h3>'+
+ sectionsNav.map(([id,es,basque,links])=>'<details name="browse" class="jump-group" '+(links.includes(page)?'open':'')+'><summary>'+icon(id,19)+'<span>'+tr(es,basque)+'</span>'+icon('down',16)+'</summary><div>'+links.map(nav).join('')+'</div></details>').join('')+'</div></nav>'
+}
+function findDestination(value){
+ const found=$('#jumpFound'),hidden=!value.trim()
+ $('#jumpMain').hidden=!hidden
+ found.hidden=hidden
+ found.innerHTML=hidden?'':menuMatches(value).map(nav).join('')||'<p>'+tr('Prueba con «baja» o «teléfonos».','Probatu «baja» edo «telefonoak».')+'</p>'+nav('guide')
+}
+function menuState(open,restore=false){
+ document.body.classList[open?'add':'remove']('menu')
+ $('#workspace').inert=open
+ const trigger=$('header [data-a="menu"]')
+ if(trigger)trigger.setAttribute?.('aria-expanded',String(innerWidth<960?open:!document.body.classList.contains?.('collapse')))
+ if(open)$('#side .brand .ib').focus({preventScroll:true})
+ if(!open&&restore)trigger?.focus({preventScroll:true})
+}
+function toggleMenu(){
+ if(innerWidth>=960){document.body.classList.toggle('collapse');menuState(false);return}
+ menuState(!document.body.classList.contains('menu'),true)
+}
+window.addEventListener('resize',()=>{if(innerWidth>=960||!document.body.classList.contains('menu'))menuState(false)})
+document.addEventListener('keydown',e=>{
+ if(e.target.id==='sectionQuery'&&e.key==='Enter'){e.preventDefault();$('#jumpFound button')?.click()}
+ if(e.key==='Tab'&&document.body.classList.contains('menu')){
+  const els=$$('#side button,#side input,#side summary').filter(x=>x.getClientRects().length)
+  if(e.shiftKey&&e.target===els[0]){e.preventDefault();els.at(-1)?.focus()}
+  else if(!e.shiftKey&&e.target===els.at(-1)){e.preventDefault();els[0]?.focus()}
+ }
+})
+function frontDoor(){
+ const tasks=[
+ ['calc:it','calc','Calcular una baja','Baja kalkulatu','Días y revisiones','Egunak eta berrikuspenak'],
+ ['go:guide','guide','Consulta guiada','Kontsulta gidatua','Paso a paso','Urratsez urrats'],
+ ['territorial','calendar','Plazos y festivos','Epeak eta jaiegunak','Gipuzkoa y sede vasca','Gipuzkoa eta EAEko egoitza'],
+ ['go:catalog','book','Catálogos','Katalogoak','Visados y productos','Bisatuak eta produktuak'],
+ ['go:der','der','Derechos del paciente','Pazientearen eskubideak','Documentación y quejas','Agiriak eta kexak'],
+ ['go:labor','it','Salud laboral','Laneko osasuna','Enfermedades y accidentes','Gaixotasunak eta istripuak']
+ ]
+ return '<div class="desk-links direct-links">'+tasks.map(([a,i,t,u,s,v])=>btn(a,badge(i,23)+'<span><b>'+tr(t,u)+'</b><small>'+tr(s,v)+'</small></span>'+icon('down',16),'box')).join('')+'</div>'
+}

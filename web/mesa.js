@@ -13,18 +13,11 @@ function shortcuts(q){
  if(!q||outside(q)||missingYear(q)||sensitive(q))return ''
  const n=norm(q)
  let actions=''
+ if((!area||area==='it')&&/calcula.*(baja|incapacidad| it)|dias de baja|baja medica|baja laboral|partes? de confirmacion|baja.*(kalkul|egun)|berrespen agiri/.test(n))actions+=btn('calc:it',icon('calc',17)+tr('Calcular una baja','Baja kalkulatu'),'mini')
+ if((!area||area==='it')&&/cepross|osalan|salud laboral|enfermedad(es)? profesional|sospecha.*laboral|accidentes? (de trabajo|laboral)|laneko (osasun|istripu|gaixotasun)|lanbide gaixotasun/.test(n))actions+=btn('labor:'+(/accidente|istripu/.test(n)?'accidentes':/sospecha|susmo/.test(n)?'sospecha':'partes'),icon('it',17)+label('labor'),'mini')
  if((!area||area==='ges')&&/listas? (de )?espera|demora|itxaron|atzerapen|espera.*(cirug|consulta|prueba)|espera quirurg/.test(n))actions+=waitLink()
  if((!area||area==='ges')&&/festivo|inhabil|jaiegun|egun baliodun|computo|plazo.*mes|recurso.*(alzada|reposicion)|dias habiles/.test(n))actions+=calendarLink()
  return actions?'<div class="actions extras">'+actions+'</div>':''
-}
-function frontDoor(){
- const tasks=[
-  ['go:guide','guide',label('guide'),tr('Elegir el trámite','Izapidea aukeratu')],
-  ['territorial','calendar',tr('Plazos y festivos','Epeak eta jaiegunak'),tr('Gipuzkoa y sede vasca','Gipuzkoa eta EAEko egoitza')],
-  ['go:catalog','book',label('catalog'),tr('Visados y productos','Bisatuak eta produktuak')],
-  ['go:der','der',label('der'),tr('Documentación y quejas','Agiriak eta kexak')]
- ]
- return '<div class="desk-links">'+tasks.map(([a,i,t,s])=>btn(a,badge(i,22)+'<span><b>'+t+'</b><small>'+s+'</small></span>','box')).join('')+'</div>'
 }
 function waitTeaser(){
  const r=waitingSeries.at(-1),points=waitingSeries.map(x=>x.parts[0][0])
