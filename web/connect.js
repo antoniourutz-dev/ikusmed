@@ -237,14 +237,25 @@ async function loadIngredient(page=1){
  }).join('')
  target.innerHTML=checkedAt(r)+'<p>'+(v.limited?tr('Lectura parcial de CIMA a partir de los códigos locales. Pueden existir más presentaciones.','CIMAren irakurketa partziala tokiko kodeetatik abiatuta. Aurkezpen gehiago egon daitezke.'):v.registrations?.length?tr('Medicamentos localizados en CIMA. Abre los envases para verificar el principio activo y el código.','CIMAn aurkitutako botikak. Ireki ontziak printzipio aktiboa eta kodea egiaztatzeko.'):tr('Presentaciones comercializadas · La financiación se contrasta por código.','Merkaturatutako aurkezpenak · Finantzaketa kodearen arabera egiaztatzen da.'))+'</p>'+(found?found:info(tr('Sin coincidencia verificable. Comprueba CIMA.','Ez dago egiaztatzeko emaitzarik. Egiaztatu CIMAn.')))+'<div class="actions">'+(page>1?btn('byactive:'+(page-1),tr('Anterior','Aurrekoa'),'mini'):'')+page+(v.more?btn('byactive:'+(page+1),tr('Siguiente','Hurrengoa'),'mini'):'')+'</div>'+offline
 }
+const statuteAliases={it1:'lgss trlgss',it4:'lrjs',lopd:'lopdgdd lopd',proc:'lpac lpacap',hc:'labp',rgpd:'rgpd gdpr'}
+const lawAliases=k=>statuteAliases[canonical(k)]||''
+function statuteMatch(q){
+ const terms=norm(q).split(' ')
+ const named=Object.keys(statuteAliases).filter(k=>lawAliases(k).split(' ').some(x=>terms.includes(x)))
+ const numbers=String(q).match(/\b\d{1,4}\s*\/\s*\d{4}\b/g)?.map(n=>n.replace(/\s/g,''))||[]
+ const codes=norm(q).match(/\bboe a \d{4} \d+\b/g)||[]
+ return k=>(!named.length||named.includes(canonical(k)))&&
+  (!numbers.length||numbers.some(n=>src[k].title.match(/\b\d{1,4}\/\d{4}\b/g)?.includes(n)))&&
+  (!codes.length||codes.includes(norm(boeId(k))))
+}
 function lawLinks(q){
  let n=norm(q),m=n.match(/\b(?:articulo|art|artikulua) (\d{1,3})\b|\b(\d{1,3}) artikulu/)
  if(!m)return ''
- let aliases={it1:'lgss seguridad social',it4:'lrjs',lopd:'lopdgdd',proc:'lpac lpacap',cen8:'lpac lpacap',hc:'autonomia',cen6:'autonomia'}
+ const matches=statuteMatch(q)
  let h='#a'+(m[1]||m[2]),found=new Map()
  for(let c of cards)for(let [k,t,r] of c.refs){
- if(!boeId(k)||(r!==h&&!(k==='lopd'&&h==='#a14'&&r==='#a1-6')))continue
- let name=src[k].title,words=norm(name+' '+(aliases[k]||'')).split(' ')
+ if(!boeId(k)||(r!==h&&!(k==='lopd'&&h==='#a14'&&r==='#a1-6'))||!matches(k))continue
+ let name=src[k].title,words=norm(name+' '+lawAliases(k)).split(' ')
  let priority=n.split(' ').filter(x=>x.length>2&&words.includes(x)).length
  let doc=boeId(k)
  if(!found.has(doc))found.set(doc,{name,priority,k,r,cards:new Set()})

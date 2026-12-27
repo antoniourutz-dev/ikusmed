@@ -12,7 +12,12 @@ const waitNumber=(v,d=0)=>new Intl.NumberFormat('es-ES',{useGrouping:'always',mi
 const waitDate=n=>fmt(dateVal(waitingSeries[n].date))
 const waitDiff=(file,table)=>file.parts[table][0][1]-file.parts[table].slice(1).reduce((s,x)=>s+x[1],0)
 const waitUnit=()=>waitState.section?tr('Citas','Hitzorduak'):tr('Pacientes','Pazienteak')
-const waitName=s=>s==='Osakidetza'?s:s.replace(/^(OSI )?(.+)$/u,(_,prefix,rest)=>(prefix||'')+rest.slice(0,1)+rest.slice(1).toLowerCase().replace(/\b(tac|hua|mmii)\b/g,v=>v.toUpperCase()))
+function waitName(s){
+ if(['Osakidetza','HUA','TAC'].includes(s))return s
+ if(/^(OSI |HOSPITAL |ALTO DEBA|SAN ELOY|RED DE SALUD MENTAL)/.test(s))
+  return s.replace(/\p{L}+/gu,w=>w==='OSI'?w:w==='DE'?'de':w[0]+w.slice(1).toLowerCase())
+ return s[0]+s.slice(1).toLowerCase().replace(/\bmmii\b/g,'MMII')
+}
 function resetWait(tabId,part){
  const section=Math.max(0,waitTabs.indexOf(tabId))
  const table=waitTables[section].find(i=>String(i)===part)??waitTables[section][0]
@@ -36,7 +41,8 @@ function waitChart(){
  const series=waitingSeries.map(s=>s.parts[table].find(row=>row[0]===name))
  const point=series[period],prev=series[period-1]
  const delta=prev?Math.round((point[2]-prev[2])*100)/100:null
- return '<div class="wait-chart"><div><small>'+waitDate(period)+'</small><h2>'+esc(waitName(name))+'</h2><strong>'+waitNumber(point[2],2)+' <small>'+tr('días','egun')+'</small></strong><p>'+tr('Demora media','Batez besteko atzerapena')+' · '+waitNumber(point[1])+' '+waitUnit().toLowerCase()+'</p>'+
+ const unit=waitState.section?tr(point[1]===1?'cita':'citas','hitzordu'):tr(point[1]===1?'paciente':'pacientes','paziente')
+ return '<div class="wait-chart"><div><small>'+waitDate(period)+'</small><h2>'+esc(waitName(name))+'</h2><strong>'+waitNumber(point[2],2)+' <small>'+tr('días','egun')+'</small></strong><p>'+tr('Demora media','Batez besteko atzerapena')+' · '+waitNumber(point[1])+' '+unit+'</p>'+
  (delta===null?'':'<p class="diff">'+(delta>0?'+':'')+waitNumber(delta,2)+tr(' días desde ',' egun · ')+waitDate(period-1)+'</p>')+
  (name==='Osakidetza'?'':btn('waitrow:0',tr('Volver a Osakidetza','Itzuli Osakidetzara'),'textbtn'))+'</div><div><small>'+tr('Evolución de la demora media en días','Batez besteko atzerapenaren bilakaera egunetan')+'</small>'+waitSpark(series)+'</div></div>'+
  (series.some(r=>!r)?info(tr('La raya indica que esta categoría no aparece desglosada en ese informe.','Marrak adierazten du kategoria hori ez dela bereizita agertzen txosten horretan.')):'')+

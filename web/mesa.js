@@ -54,7 +54,7 @@ function indexNorms(){
   for(const [k,t,h] of c.refs){
    const s=src[k]
    if(s.kind!=='norma')continue
-   const ref=norm([s.title,s.org,t,h,boeId(k),label(c.area),c.q,c.eu.q,c.keys,({it1:'LGSS',proc:'lpac lpacap',cen8:'lpac lpacap',hc:'autonomía',lopd:'lopdgdd',it4:'lrjs'})[k]].join(' '))
+   const ref=norm([s.title,s.org,t,h,boeId(k),label(c.area),c.q,c.eu.q,c.keys,lawAliases(k)].join(' '))
    if(!words.every(w=>/^\d+$/.test(w)?ref.split(' ').includes(w):ref.includes(w)))continue
    if(!grouped.has(s.url))grouped.set(s.url,{s,items:new Map(),arts:new Map(),change:false})
    const g=grouped.get(s.url)
