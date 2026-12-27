@@ -23,13 +23,22 @@ function sickClock(n){
  if(due>=initial)return {...result,transfer:true}
  return {...result,interval,due,gap:(due-at)/day}
 }
+function writtenDate(value){
+ const t=dateVal(value)
+ if(!Number.isFinite(t))return ''
+ return new Intl.DateTimeFormat(eu?'eu-ES':'es-ES',{year:'numeric',month:'long',day:'numeric',timeZone:'UTC'}).format(t)
+}
+function sickDate(id,title,defaultValue=''){
+ const notes='aria-describedby="date-'+id+(id==='last'?' lastNote':'')+'" autocomplete="off"'+(id==='last'?'':' required')
+ return num(id,title,'date',defaultValue,notes)+'<small class="date-caption" id="date-'+id+'">'+esc(writtenDate(numbers[id]??defaultValue))+'</small>'
+}
 function sickPage(){
  const state=numbers.duration||''
- const optional=intervals[state]?num('last',tr('Último parte de confirmación','Azken berrespen-agiria'),'date','','aria-describedby="lastNote"')+'<small id="lastNote">'+tr('Déjalo vacío si buscas la primera revisión.','Utzi hutsik lehen berrikuspena kalkulatzeko.')+'</small>':''
+ const optional=intervals[state]?sickDate('last',tr('Último parte de confirmación','Azken berrespen-agiria'))+'<small id="lastNote">'+tr('Déjalo vacío si buscas la primera revisión.','Utzi hutsik lehen berrikuspena kalkulatzeko.')+'</small>':''
  return '<section class="sick-area"><div class="sick-entry box noprint"><div class="sick-top"><h2>'+tr('Calcular una baja','Baja kalkulatu')+'</h2>'+btn('sick:clear',tr('Limpiar','Garbitu'),'textbtn')+'</div>'+
  '<p>'+tr('Elige el primer día de la baja. Puedes consultar cómo estaba el proceso en otra fecha.','Hautatu bajaren lehen eguna. Beste egun bateko egoera ere ikus dezakezu.')+'</p>'+
- num('start',tr('Fecha de baja','Bajaren data'),'date','','required autocomplete="off"')+
- num('asOf',tr('Calcular hasta','Zein egunera arte'), 'date',todayES(),'required autocomplete="off"')+
+ sickDate('start',tr('Fecha de baja','Bajaren data'))+
+ sickDate('asOf',tr('Calcular hasta','Zein egunera arte'),todayES())+
  btn('sick:today',icon('calendar',15)+tr('Usar hoy','Gaurko data erabili'),'textbtn today-link')+
  num('previous',tr('Días acumulados antes de esta baja','Baja honen aurretik metatutako egunak'),'number',0,'min="0" max="544" step="1" inputmode="numeric" aria-describedby="priorNote"')+'<small id="priorNote">'+tr('Deja 0 salvo que se hayan reconocido días previos del mismo proceso.','Utzi 0, prozesu bereko aurreko egunak aitortu ez badira.')+'</small>'+
  select('duration',sickChoices(),state,tr('Duración estimada en el parte','Agirian aurreikusitako iraupena'))+optional+
@@ -59,7 +68,7 @@ function followUp(r){
  if(r.transfer)return info(tr('El intervalo alcanza el día 365. Comprueba si procede anotar el pase de control en el último parte en vez de programar otra confirmación.','Tartea 365. egunera heltzen da. Egiaztatu azken agirian kontrol-aldaketa jaso behar den, beste berrespen bat programatu ordez.'),true)
  if(!r.due)return ''
  const when=r.gap<0?tr('Ya pasó en la fecha elegida. Comprueba si hay un parte posterior.','Aukeratutako datan igarota zegoen. Egiaztatu geroagoko agiririk dagoen.'):r.gap===0?tr('Coincide con la fecha elegida.','Aukeratutako datarekin bat dator.'):tr('Puede adelantarse. Comprueba la cita real.','Aurreratu daiteke. Egiaztatu benetako hitzordua.')
- return '<div class="sick-due '+(r.gap<0?'past':'')+'">'+icon('calendar',22)+'<div><b>'+(numbers.last?tr('Siguiente confirmación','Hurrengo berrespena'):tr('Primera revisión','Lehen berrikuspena'))+' · '+fmt(r.due)+'</b><small>'+tr('Máximo de ','Gehienez ')+r.interval+tr(' días naturales desde el parte. ',' egun natural agiritik. ')+when+'</small></div></div>'
+ return '<div class="sick-due '+(r.gap<0?'past':'')+'">'+icon('calendar',22)+'<div><b>'+(numbers.last?tr('Límite para la siguiente confirmación','Hurrengo berrespenerako muga'):tr('Límite para la primera revisión','Lehen berrikuspenerako muga'))+' · '+fmt(r.due)+'</b><small>'+tr('Máximo de ','Gehienez ')+r.interval+tr(' días naturales desde el parte. ',' egun natural agiritik. ')+when+'</small></div></div>'
 }
 function sickResult(){
  const r=sickClock(numbers)
@@ -81,6 +90,7 @@ function sickAction(k){
  if(k==='demo')numbers={demo:true,start:'2026-09-01',asOf:'2026-10-12',duration:'long',last:'2026-10-01',previous:0}
  if(k==='clear'){numbers={};calcMemo={}}
  if(k==='today')numbers.asOf=todayES()
+ if(k==='view'&&!numbers.start){$('#start').focus();$('#start').reportValidity();return}
  if(k!=='view')render()
  const focusResult=k==='demo'||k==='view'
  const el=$(focusResult?'#out':'#start')

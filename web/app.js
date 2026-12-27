@@ -252,7 +252,7 @@ document.addEventListener('input',e=>{let {id,value}=e.target;if(id==='sectionQu
  if(e.target.dataset.num){if($('#verified')){numbers.verified=false;$('#verified').checked=false}numbers[id]=value;updateTool();return}
  if(['query','filter'].includes(id)){flow=null;currentCase='';limit=20;if(id==='query')term=value;else filter=value;refresh()}})
 document.addEventListener('change',e=>{const el=e.target;if(el.id.startsWith('labor'))return laborChange(el);if(el.id.startsWith('wait'))return waitChange(el.id,el.value);if(el.id==='substance'){serial++;$('#byactive').replaceChildren();return}if(el.id==='visaFilter'||el.id==='nutri'){if(el.id==='visaFilter')visibility=el.value;else nutriGroup=el.value;limit=20;refresh();return}if(el.id==='family'||el.id==='territory'){if(el.id==='family')productFamily=el.value;else kind=el.value;limit=20;refresh();return}if(el.id==='area'||el.id==='kind'){flow=null;currentCase='';if(el.id==='area')area=el.value;else kind=el.value;limit=20;refresh()}else toolChange(el)})
-document.addEventListener('keydown',e=>{if($('#reader').open)return;if(e.key==='Escape'&&document.body.classList.contains('menu'))menuState(false,true);if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'&&!active){e.preventDefault();if(!$('#query'))go('home');$('#query').focus()}})
+document.addEventListener('keydown',e=>{if($('#reader').open)return;if(e.key==='Escape'&&document.body.classList.contains('menu'))menuState(false,true);if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'&&!active){e.preventDefault();menuState(false);if(!$('#query'))go('home');$('#query').focus()}})
 $('#modal').addEventListener('cancel',e=>{e.preventDefault();closeCard()})
 window.addEventListener('popstate',route)
 async function init(){

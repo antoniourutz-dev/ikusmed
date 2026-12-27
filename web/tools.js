@@ -80,6 +80,16 @@ function toolChange(el){
  if(el.dataset.chk){let set=new Set(checked[task]);if(el.checked)set.add(+el.dataset.chk);else set.delete(+el.dataset.chk);checked[task]=[...set];$('#progress').innerHTML=progress()}
 }
 function updateTool(){
+ if(page==='calc'&&tab==='it'){
+  for(const id of ['start','asOf','last']){
+   const caption=$('#date-'+id)
+   if(caption)caption.textContent=writtenDate(numbers[id]??(id==='asOf'?todayES():''))
+  }
+  if($('#last')?.validity?.badInput){
+   $('#out').innerHTML=info(tr('Completa la fecha del último parte o borra el campo.','Osatu azken agiriaren data edo garbitu eremua.'),true)
+   return
+  }
+ }
  if(page==='dir')$('#out').innerHTML=directory()
  if(page==='catalog')$('#out').innerHTML=catalog()
  if(page==='calc'&&tab!=='aid')$('#out').innerHTML=tab==='local'?localResult():calcResult()

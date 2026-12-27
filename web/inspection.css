@@ -126,3 +126,10 @@
 @media print{.sick-area,.sick-out{display:block}.sick-start,.labor-kpis{background:white!important;color:#163852;border:1px solid #163852}.sick-start *,.labor-kpis *{color:#163852!important}.clock,.sick-notes,.sample+div:before{display:none}.sick-start,.milestone,.sick-due,.rank-table>div,tr{break-inside:avoid}.sick-list{margin-top:12px}}
 
 .sick-notes dd,.prose dd{margin:4px 0 16px;color:#425f71;font-size:.95rem}
+.sick-entry .date-caption{color:#05665e;font-weight:600;display:inline-block;margin:4px 12px 0 0}
+.sick-entry .date-caption:empty{display:none}
+@media(max-width:759px){
+ .tabs button.sel,.tabs button.sel:hover,.tabs button.sel:focus{background:#076c63;color:white}
+ .tabs:has(+ #laborContent){display:grid;grid-template-columns:1fr}
+ .tabs:has(+ #laborContent) button{justify-content:center;text-align:center}
+}
