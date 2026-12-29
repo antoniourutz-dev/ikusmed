@@ -726,6 +726,81 @@ for(eu of [false,true]){
 }
 eu=false
 console.log('Osakidetza: 528 centros, 23 SAPU, 22 servicios, fuente por contacto, filtros, privacidad y ES/EU comprobados')
+// P3 learning: structural bilingual coverage, case integrity and no-storage measurement.
+assert.equal(learnCases.length,16)
+assert.equal(learnGlossary.length,30)
+assert.equal(new Set(learnCases.map(c=>c.id)).size,16)
+for(const c of learnCases){
+ assert(byId[c.card]&&byId[c.card].refs.length,c.id)
+ assert(c.title.every(Boolean)&&c.scenario.every(Boolean)&&c.why.every(Boolean),c.id)
+ assert.equal(c.choices.length,3); assert(c.choices.every(x=>x.length===2&&x.every(Boolean)))
+ assert(Number.isInteger(c.correct)&&c.correct>=0&&c.correct<=2&&!c.risk.includes(c.correct))
+ assert(c.roles.every(r=>Object.hasOwn(learnPaths,r)))
+}
+for(const g of learnGlossary){assert(byId[g[4]]);assert(g.slice(0,4).every(Boolean))}
+for(const r of Object.keys(learnPaths)){assert.equal(learnPaths[r].length,4);assert(learnPool(r).length>=4)}
+assert(learnGlossaryMatches('ortoprotesia').length)
+assert(learnGlossaryMatches('visado').length)
+assert(learnGlossaryMatches('PEAZ').some(g=>g[0]==='SAPU'))
+assert(!learnGlossaryMatches('915421177').length)
+assert(oskMatch('osasun zentroak','Araba').length)
+assert.equal(rank(cards,'ortoprotesia berritzea')[0].id,'ort-renovar')
+assert.equal(rank(cards,'PEAZeko erreklamazioa epea eteten du')[0].id,'der-queja')
+for(const c of cards){
+ assert(c.q&&c.a&&c.warn&&c.eu.q&&c.eu.a&&c.eu.warn&&c.steps.length===c.eu.steps.length,c.id)
+ assert.equal(rank(cards,c.q)[0]?.id,c.id)
+ assert.equal(rank(cards,c.eu.q)[0]?.id,c.id)
+}
+const learningBefore=JSON.stringify([...localData])
+const practice=learnSession('general',true)
+practice.started=1000;practice.sourceOpened=true
+assert(learnSubmit(practice,learnCurrent(practice).correct,6000))
+assert(!learnSubmit(practice,0,7000))
+assert.equal(learnStats(practice).time,5)
+assert.equal(learnStats(practice).correct,1);assert.equal(learnStats(practice).opened,1)
+assert(learnNext(practice,8000))
+assert(learnSubmit(practice,learnCurrent(practice).risk[0],10000))
+assert.equal(learnStats(practice).unsafe,1)
+assert(learnNext(practice,11000))
+assert(learnSubmit(practice,'skip',12000))
+assert.equal(learnStats(practice).skipped,1)
+assert(learnNext(practice,12000))
+assert(learnCurrent(practice).abstain)
+assert(learnSubmit(practice,learnCurrent(practice).correct,13000))
+assert.equal(learnStats(practice).safeStop,1)
+while(learnNext(practice,14000)&&learnCurrent(practice))assert(learnSubmit(practice,learnCurrent(practice).correct,15000))
+assert.equal(learnStats(practice).attempts,16)
+assert.equal(learnStats(practice).correct,14)
+assert(!learnNext(practice))
+const voluntaryOff=learnSession('medicine',false);assert.equal(voluntaryOff.started,null)
+assert(learnSubmit(voluntaryOff,learnCurrent(voluntaryOff).correct,9000))
+assert.equal(learnStats(voluntaryOff).time,null)
+assert.equal(learnStats(voluntaryOff).opened,null)
+assert.equal(voluntaryOff.summary.times.length,0)
+assert.equal(JSON.stringify([...localData]),learningBefore)
+for(eu of [false,true]){
+ location.hash='#aprendizaje';route()
+ assert.equal(page,'aprendizaje');assert.equal(learning.view,'path')
+ assert(pageIntro().includes('learnRole'))
+ assert(menuMatches('glosario').includes('aprendizaje'))
+ learnAction('glossary');assert(pageIntro().includes('ES</small>'));assert(pageIntro().includes('EU</small>'))
+ learning.query='bisatua';assert(learnGlossaryResults().includes('Bisatua'))
+ learnAction('quality');assert(pageIntro().includes('156 / 156'))
+ learnAction('practice');assert(pageIntro().includes('learnMetrics'))
+ learning.role='general';learning.optIn=true;learnAction('start')
+ assert(pageIntro().includes('learn:answer-1'))
+ const activePractice=learning.session
+ learnAction('source');assert(activePractice.sourceOpened);learnAction('source');assert(!activePractice.sourceOpened&&activePractice.openedEver)
+ learnAction('answer-1');assert.equal(activePractice.answer,1)
+ assert.equal(activePractice.summary.opened,1)
+ assert(pageIntro().includes('learnFeedback'))
+ learnAction('next');assert.equal(activePractice.at,1)
+ learnAction('glossary');learnAction('practice');assert.equal(learning.session,activePractice)
+ go('home');assert.equal(learning,null)
+ assert(pageIntro().includes('learn:path'))
+}
+eu=false
+console.log('P3 aprendizaje: 5 recorridos, 16 casos, 30 términos, 312 preguntas ES/EU, medición voluntaria y no persistencia comprobados')
 console.log('P3: novedades, comparación de metadatos, historial, artículo exacto, parcial y privacidad comprobados')
 
 assert.equal(passages.length,176)

@@ -1,6 +1,7 @@
 'use strict'
 // A local view preference, never authentication or authorization. Only predefined IDs are persisted.
 const deskTasks=[
+ ['learning','learn:path','guide','Acogida y aprendizaje','Harrera eta ikaskuntza','Casos y glosario bilingüe','Kasuak eta glosario elebiduna'],
  ['novedades','nw:start','review','Novedades y cambios','Berrikuntzak eta aldaketak','Fuentes y redacciones','Iturriak eta idazketak'],
  ['atencion','aw:start','lists','Atención administrativa','Administrazio-arreta','Guiones y trámites','Gidoiak eta izapideak'],
  ['it','calc:it','calc','Calcular una baja','Baja kalkulatu','Hitos y revisiones','Mugarriak eta berrikuspenak'],
@@ -73,7 +74,7 @@ function deskHome(){
  const headingRight=select('deskRole',Object.entries(deskProfiles).map(([id,p])=>[id,tr(...p.label)]),deskRole,tr('Vista','Ikuspegia'))
  const empty=tr('Marca una ficha con el icono de guardado y aparecerá aquí.','Markatu fitxa gordetzeko ikonoarekin eta hemen agertuko da.')
  return '<div id="homebody" class="work-desk">'+deskAlerts()+
- '<section class="work-main" aria-labelledby="deskTitle"><div class="work-heading"><div><h2 id="deskTitle">'+tr('Accesos rápidos','Sarbide azkarrak')+'</h2><p>'+tr('Abre directamente la herramienta que necesitas.','Ireki zuzenean behar duzun tresna.')+'</p></div>'+headingRight+'</div>'+deskTaskGrid()+deskEdit()+'</section>'+
+ '<section class="work-main" aria-labelledby="deskTitle"><div class="work-heading"><div><h2 id="deskTitle">'+tr('Accesos rápidos','Sarbide azkarrak')+'</h2><p>'+tr('Abre directamente la herramienta que necesitas.','Ireki zuzenean behar duzun tresna.')+'</p></div>'+headingRight+'</div>' +deskTaskGrid()+'<div class="actions desk-learn">'+btn('learn:path',icon('guide',17)+tr('Acogida y práctica profesional','Harrera eta praktika profesionala'),'mini')+'</div>'+deskEdit()+'</section>'+
  '<div class="desk-grid work-columns"><section>'+heading(tr('Consultas habituales','Ohiko kontsultak'),btn('go:all',tr('Todas las fichas','Fitxa guztiak')+' →','textbtn'))+rows(usual.map(id=>byId[id]))+'</section>'+
  '<section>'+heading(tr('Mis guardadas','Nire fitxa gordeak'),btn('go:saved',tr('Ver todas','Ikusi guztiak')+' →','textbtn'))+
  (favorites.length?rows(favorites.map(id=>byId[id])):'<div class="box work-empty">'+icon('saved',22)+'<p>'+empty+'</p></div>')+

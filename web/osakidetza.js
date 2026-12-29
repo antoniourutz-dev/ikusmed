@@ -75,7 +75,7 @@ const oskPublicNumbers=new Set(oskRows.flatMap(c=>c.nums))
 const oskPublicTel=s=>oskPublicNumbers.has(telDigits(s.trim()))
 const oskCategory=c=>tr(...oskCategories[c.type]||[c.type,c.type])
 const oskName=c=>eu&&c.nameEu?c.nameEu:c.name
-const oskNorm=s=>norm(s).replace(/\balava\b/g,'araba').replace(/\bguipuzcoa\b/g,'gipuzkoa').replace(/\bvizcaya\b/g,'bizkaia').replace(/\bolaguibel\b/g,'olagibel').replace(/\barambizkarra\b/g,'aranbizkarra').replace(/\bcasco viejo\b/g,'alde zaharra').replace(/\bdonostia san sebastian\b/g,'donostia').replace(/\bvitoria(?: gasteiz)?\b/g,'gasteiz').replace(/\besi\b/g,'osi').replace(/\bosasun zentroa\b/g,'osasun zentro')
+const oskNorm=s=>norm(s).replace(/\balava\b/g,'araba').replace(/\bguipuzcoa\b/g,'gipuzkoa').replace(/\bvizcaya\b/g,'bizkaia').replace(/\bolaguibel\b/g,'olagibel').replace(/\barambizkarra\b/g,'aranbizkarra').replace(/\bcasco viejo\b/g,'alde zaharra').replace(/\bdonostia san sebastian\b/g,'donostia').replace(/\bvitoria(?: gasteiz)?\b/g,'gasteiz').replace(/\besi\b/g,'osi').replace(/\bosasun zentro(?:a|ak|ko|etan|an)?\b/g,'osasun zentro').replace(/\bospital(?:e|ea|eak|eko)\b/g,'ospitale')
 const oskWords=s=>oskNorm(s).split(' ').filter(w=>w&&!/^(de|del|la|las|los|el|en|al|para|con|a|osakidetza|telefono\w*|tel|telefonikoa|telefonoa|correo|email|contacto\w*|kontaktu\w*|numero|direccion|helbidea|llamar|donde|cual|que|busco|necesito)$/.test(w))
 for(const c of oskRows)c.search=oskNorm([c.name,c.nameEu,c.region,c.town,c.osi,c.address,...(oskCategories[c.type]||[]),...c.nums,c.type==='sapu'?'PEAZ SAPU queja reclamacion kexa erreklamazioa':'',c.type==='Centro de Salud'?'osasun zentroa centro salud osasun zentro':''].join(' '))
 let oskType='',oskOSI=''
