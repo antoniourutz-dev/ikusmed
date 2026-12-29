@@ -140,8 +140,8 @@ function concertList(){
 function concertPage(){
  const e=concertEntries.find(v=>v.id===kind)
  const warning=info(tr('Gipuzkoa · Resúmenes pendientes de validación. La guía de abril de 2023 es histórica. Confirma los contratos y protocolos actuales con la Delegación Territorial.','Gipuzkoa · Laburpenak gaztelaniaz, balioztatu gabe. 2023ko apirileko gida historikoa da. Egiaztatu egungo kontratuak eta protokoloak Lurralde Ordezkaritzarekin.'),true)
- if(!e)return '<div class="controls">'+input('filter',tr('Buscar prestación, centro, CIE o requisito','Bilatu prestazioa, zentroa, GNS edo baldintza'),filter)+'</div>'+protect()+warning+'<div id="out">'+concertList()+'</div>'
- const back='<div class="actions noprint">'+jump('conciertos','book',tr('Todas las prestaciones','Prestazio guztiak'))+jump('dir','tel')+'</div>'
+ if(!e)return '<div class="actions noprint">'+btn('dw:start',tr('Circuito de derivaciones y conciertos','Deribazioen eta itunen ibilbidea'),'primary')+'</div><div class="controls">'+input('filter',tr('Buscar prestación, centro, CIE o requisito','Bilatu prestazioa, zentroa, GNS edo baldintza'),filter)+'</div>'+protect()+warning+'<div id="out">'+concertList()+'</div>'
+ const back='<div class="actions noprint">'+btn('dw:entry-'+e.id,tr('Contrastar prestación y circuito','Prestazioa eta ibilbidea alderatu'),'primary')+jump('conciertos','book',tr('Todas las prestaciones','Prestazio guztiak'))+jump('dir','tel')+'</div>'
  const source=e.group?'Guía de derivación a centros y servicios contratados · abril de 2023 · Referencia histórica':'Delegación Territorial de Salud de Gipuzkoa · Modificación de la instrucción de logopedia · 26/02/2025'
  const related=e.group?[]:concertEntries.filter(v=>v.group===0&&v.id!==e.id)
  return back+(e.group?warning:info(tr('Logopedia concertada en Gipuzkoa · Criterios de 2025 pendientes de validación. Confirma su vigencia.','Itunpeko logopedia Gipuzkoan · 2025eko irizpideak gaztelaniaz, balioztatu gabe. Egiaztatu indarrean dauden.')))+

@@ -71,6 +71,17 @@ function followUp(r){
  const when=r.gap<0?tr('Ya pasó en la fecha elegida. Comprueba si hay un parte posterior.','Aukeratutako datan igarota zegoen. Egiaztatu geroagoko agiririk dagoen.'):r.gap===0?tr('Coincide con la fecha elegida.','Aukeratutako datarekin bat dator.'):tr('Puede adelantarse. Comprueba la cita real.','Aurreratu daiteke. Egiaztatu benetako hitzordua.')
  return '<div class="sick-due '+(r.gap<0?'past':'')+'">'+icon('calendar',22)+'<div><b>'+(numbers.last?tr('Límite para la siguiente confirmación','Hurrengo berrespenerako muga'):tr('Límite para la primera revisión','Lehen berrikuspenerako muga'))+' · '+fmt(r.due)+'</b><small>'+tr('Máximo de ','Gehienez ')+r.interval+tr(' días naturales desde el parte. ',' egun natural agiritik. ')+when+'</small></div></div>'
 }
+function sickMilestones(r){
+ const rows=[
+  [365,r.initial,tr('Fin del tramo inicial','Hasierako tartearen amaiera'),tr('Si se agota sin alta, prórroga y cambio de control al INSS/ISM. No es alta automática.','Altarik gabe agortuz gero, luzapena eta kontrola GSINri/ISMri igarotzea. Ez da alta automatikoa.')],
+  [545,r.maximum,tr('Máximo ordinario con prórroga','Ohiko gehienekoa luzapenarekin'),tr('Agotamiento ordinario; revisar calificación y prolongación de efectos económicos hasta la notificación, si procede.','Ohiko agortzea; berrikusi kalifikazioa eta, hala badagokio, ondorio ekonomikoen luzapena jakinarazpenera arte.')]
+ ]
+ return '<section class="it-milestone-panel" aria-label="'+tr('Hitos 365 y 545 días','365 eta 545 eguneko mugarriak')+'"><div class="it-milestone-grid">'+rows.map(([n,d,label,detail])=>{
+  const delta=n-r.total,stage=delta===0?'today':delta<0?'past':'future'
+  const state=delta===0?tr('Se alcanza en la fecha consultada','Kontsultatutako datan betetzen da'):d===null?tr('Agotado antes de esta baja','Baja hau baino lehen agortuta'):delta<0?tr('Superado hace '+(-delta)+(-delta===1?' día':' días'),'Duela '+(-delta)+' egun gaindituta'):tr(delta===1?'Falta 1 día natural':'Faltan '+delta+' días naturales',delta===1?'Egun natural bat falta da':delta+' egun natural falta dira')
+  return '<div class="milestone it-milestone-card '+stage+'" data-it-milestone="'+n+'"><div class="it-milestone-head"><b>'+tr('DÍA ','EGUNA ')+n+'</b><small>'+esc(state)+'</small></div><strong>'+esc(d===null?tr('Fecha no deducible','Data ezin ondorioztatu'):fmt(d))+'</strong><span>'+label+'</span><p>'+detail+'</p></div>'
+ }).join('')+'</div><p class="meta">'+tr('Hitos de cómputo orientativo, no fechas de alta ni plazos de recurso.','Gutxi gorabeherako zenbaketaren mugarriak, ez alta-datak edo errekurtso-epeak.')+'</p></section>'
+}
 function sickResult(){
  const r=sickClock(numbers)
  if(r.error==='empty')return sickGuide()
@@ -78,13 +89,13 @@ function sickResult(){
  const issues=itGate(numbers,r);if(issues.length)return itStop(r,issues)
  const end=r.total<=365?365:545,delta=end-r.total
  const stage=r.total<365?tr('Tramo inicial','Hasierako tartea'):r.total===365?tr('Hito de 365 días','365 eguneko mugarria'):r.total<545?tr('Posible prórroga','Balizko luzapena'):r.total===545?tr('Hito de 545 días','545 eguneko mugarria'):tr('Fuera del periodo ordinario','Ohiko alditik kanpo')
- const details=[[1,tr('Inicio de esta baja','Baja honen hasiera'),r.start],[365,tr('Fin del tramo inicial','Hasierako tartearen amaiera'),r.initial],[545,tr('Máximo ordinario con prórroga','Ohiko gehienekoa luzapenarekin'),r.maximum]]
+ const details=[[1,tr('Inicio de esta baja','Baja honen hasiera'),r.start]]
  const remaining=delta<0?tr('Tiempo transcurrido, superior a 545 días.','Igarotako denbora, 545 egun baino gehiago.'):delta===0?tr('Se alcanza el día '+end+'.',end+'. eguna bete da.'):tr('Falta'+(delta===1?' ':'n ')+delta+(delta===1?' día':' días')+' para el día '+end+'.',end+'. egunera arte '+delta+(delta===1?' egun falta da.':' egun falta dira.'))
  return (numbers.demo?'<div class="sample">'+tr('Ejemplo ficticio · Pulsa Limpiar para empezar de nuevo','Fikziozko adibidea · Sakatu Garbitu berriro hasteko')+'</div>':'')+
  '<div class="sick-start has-time"><div class="clock" aria-hidden="true" style="--percent:'+Math.min(100,r.total*100/end)+'%">'+icon('time',33)+'</div><div><small>'+stage+' · '+fmt(r.at)+'</small><h2>'+r.total+' <span>'+(r.total===1?tr('día','egun'):tr('días','egun'))+'</span></h2><p>'+remaining+'</p></div></div>'+
  '<div class="sick-list box"><p class="sick-sum">'+r.current+tr(' de esta baja + ',' oraingo bajan + ')+r.prior+tr(' previos = ',' aurretik = ')+r.total+tr(' días naturales de cómputo',' egun natural zenbatuta')+'</p>'+
- followUp(r)+'<div class="sick-top"><h3>'+tr('Fechas clave','Data nagusiak')+'</h3>'+btn('print',icon('print',16)+tr('Imprimir','Inprimatu'),'textbtn noprint')+'</div>'+
- details.map(([n,t,d])=>'<div class="milestone '+(n<=r.total?'reached':'')+'"><i></i><div><small>'+(n===1?tr('Baja actual','Oraingo baja'):tr('Día '+n,n+'. eguna'))+'</small><b>'+t+'</b></div><strong>'+(d===null?tr('Ya consumido','Agortua'):fmt(d))+'</strong></div>').join('')+
+ '<div class="sick-top"><h3>'+tr('Hitos de 365 y 545 días','365 eta 545 eguneko mugarriak')+'</h3>'+btn('print',icon('print',16)+tr('Imprimir','Inprimatu'),'textbtn noprint')+'</div>'+
+ sickMilestones(r)+followUp(r)+details.map(([n,t,d])=>'<div class="milestone '+(n<=r.total?'reached':'')+'"><i></i><div><small>'+(n===1?tr('Baja actual','Oraingo baja'):tr('Día '+n,n+'. eguna'))+'</small><b>'+t+'</b></div><strong>'+(d===null?tr('Ya consumido','Agortua'):fmt(d))+'</strong></div>').join('')+
  '<p class="meta">'+tr('Proyección orientativa de un proceso ordinario continuo. Las fechas no determinan el alta ni reconocen prestaciones.','Ohiko prozesu jarraitu baten gutxi gorabeherako kalkulua. Datek ez dute alta zehazten edo prestaziorik aitortzen.')+'</p></div>'+
  itWorkSummary(r)+'<div class="actions noprint">'+quickCard('it-partes',tr('Partes','Agiriak'))+quickCard('it-recaida',tr('Recaídas','Berrerortzeak'))+quickCard(r.total>=545?'it-limite':'it-prorroga',tr('Límites y prórroga','Mugak eta luzapena'))+quickCard('it-informes',tr('Informes','Txostenak'))+'</div>'
 }

@@ -32,13 +32,13 @@ function itGate(n,r){
  return issues
 }
 function itGateText(k){return ({
- regime:tr('No se ha confirmado un proceso ordinario. Las situaciones especiales, observación y otros regímenes requieren contraste propio.','Ohiko prozesua ez dago baieztatuta. Egoera bereziek, behaketak eta beste araubideek berariazko egiaztapena behar dute.'),
+ regime:tr('Para proyectar los hitos de 365 y 545 días, confirma un proceso ordinario. Las situaciones especiales, observación y otros regímenes requieren contraste propio.','365 eta 545 eguneko mugarriak proiektatzeko, baieztatu ohiko prozesua. Egoera bereziek, behaketak eta beste araubideek berariazko egiaztapena behar dute.'),
  prior:tr('Los días previos no están confirmados como parte del mismo proceso; no se suman ni se proyectan hitos.','Aurretiko egunak prozesu berekoak direla ez dago baieztatuta; ez dira batzen eta ez da mugarririk proiektatzen.'),
- historical:tr('La fecha pertenece a una etapa anterior a la reforma de competencia de junio de 2023. No se aplica automáticamente la redacción actual.','Data 2023ko ekaineko eskumen-erreformaren aurrekoa da. Egungo idazketa ez da automatikoki aplikatzen.'),
+ historical:tr('Este piloto no proyecta fechas anteriores a junio de 2023. La reforma del art. 170 entró en vigor el 17/05/2023; contrasta la transición del RDL 2/2023 antes de aplicar la redacción actual.','Proba honek ez ditu 2023ko ekaina baino lehenagoko datak proiektatzen. 170. artikuluaren erreforma 2023/05/17an sartu zen indarrean; egiaztatu 2/2023 ELDaren araubide iragankorra egungo idazketa aplikatu aurretik.'),
  edition:tr('La fuente tiene un posible cambio o revisión vencida. Contrasta la norma aplicable antes de proyectar hitos.','Iturrian balizko aldaketa edo berrikuspen-epea amaituta dago. Egiaztatu arau aplikagarria mugarriak proiektatu aurretik.')
  })[k]||''}
 function itSourceLinks(){
- return '<div class="actions noprint">'+sourceBtn('it1','LGSS · arts. 169–170','#a169')+sourceBtn('it1','LGSS · art. 174','#a174')+sourceBtn('it2','RD 625/2014 · arts. 2–5','#a2')+sourceBtn('it3','RD 1430/2009 · arts. 3–6','#a3')+sourceBtn('it6',tr('Formularios oficiales','Inprimaki ofizialak'))+'</div>'
+ return '<div class="actions noprint">'+sourceBtn('it1','LGSS · arts. 169–170','#a169')+sourceBtn('it1','LGSS · art. 174','#a174')+sourceBtn('it2','RD 625/2014 · arts. 2–5','#a2')+sourceBtn('it3','RD 1430/2009 · arts. 3–6','#a3')+sourceBtn('it6',tr('Formularios oficiales','Inprimaki ofizialak'))+link('https://www.boe.es/buscar/act.php?id=BOE-A-2023-6967',tr('RDL 2/2023 · DT 4.ª y DF 10.ª','2/2023 ELD · 4. XI eta 10. AX')+' ↗','mini')+'</div>'
 }
 function itStop(r,issues){
  return '<div class="box sick-list it-work-summary"><div class="eyebrow">'+tr('SOLO CÓMPUTO DE CALENDARIO','EGUTEGIKO ZENBAKETA SOILIK')+'</div><h2>'+r.current+' '+tr(r.current===1?'día':'días','egun')+'</h2><p>'+tr('Días naturales de esta baja, contando su primer día. No es un plazo de recurso ni un reconocimiento de IT.','Baja honetako egun naturalak, lehenengoa barne. Ez da errekurtso-epea ezta ABEren aitorpena ere.')+'</p><ul>'+issues.map(k=>'<li>'+itGateText(k)+'</li>').join('')+'</ul>'+

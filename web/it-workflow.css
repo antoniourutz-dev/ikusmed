@@ -14,3 +14,18 @@
 .it-work-summary .actions{margin-top:12px}
 @media(max-width:480px){.it-context{padding:10px}.it-work-summary{padding:14px}.it-work-summary h2{font-size:1.22rem}}
 @media print{.it-work-summary{break-inside:auto}.it-document-row{break-inside:avoid}}
+.it-milestone-panel{margin:12px 0}
+.it-milestone-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.milestone.it-milestone-card{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-width:0;background:#f4faf9;border:1px solid #c7e0db;border-radius:12px;padding:13px;margin:0}
+.milestone.it-milestone-card:after{display:none!important}
+.it-milestone-card.today{border:2px solid #b47815;background:#fff7e6}
+.it-milestone-card.past{border-color:#cdd8dd;background:#f4f6f7}
+.it-milestone-head{display:flex;flex-wrap:wrap;gap:5px;align-items:center;justify-content:space-between;width:100%}
+.it-milestone-head b{font-size:.77rem;letter-spacing:.08em;color:#08766b}
+.it-milestone-head small{font-size:.78rem;color:#4b6170}
+.milestone.it-milestone-card>strong{font-size:clamp(1.05rem,2vw,1.35rem);text-align:left;flex:none;color:#153a4d}
+.it-milestone-card>span{font-size:.9rem;font-weight:650}
+.it-milestone-card>p{font-size:.84rem;margin:0;line-height:1.35;color:#416176}
+.it-milestone-panel>.meta{font-size:.8rem;margin:8px 0}
+@media(max-width:540px){.it-milestone-grid{grid-template-columns:minmax(0,1fr)}}
+@media print{.it-milestone-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}

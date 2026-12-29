@@ -262,3 +262,45 @@ Fuentes contrastadas: [RD 1030/2006, anexo VI](https://www.boe.es/buscar/act.php
 [trámite 060860](https://www.euskadi.eus/web01-tramite/es/contenidos/ayuda_subvencion/financiacion_gastos_sanitarios/es_def/index.shtml).
 Consulta del catálogo local: 18/12/2026. La revisión de aplicación de Oferta,
 edición y validación técnica, clínica y lingüística profesional sigue pendiente.
+
+### P2 · conciertos y derivaciones (cuarto circuito)
+
+La ruta `#derivaciones` complementa el índice existente de conciertos, sus
+fichas y las consultas de autorización/reintegro. Se elige modalidad de
+atención, territorio de la Delegación, momento y origen documentado de la
+derivación; para conciertos de Gipuzkoa se elige OSI y prestación. El contexto
+es genérico y no se conserva ni se transmite. Diferencia orden de asistencia a
+centro público, autorización previa excepcional de centro privado, protocolo
+de concierto, reintegro, asistencia programada transfronteriza, transporte
+sanitario y ayudas no sanitarias por desplazamiento.
+
+El índice de conciertos de abril de 2023 es histórico y no confirma un
+destino, contrato o exención de visado actual. Se muestran menciones literales
+a la OSI cuando constan en ese extracto y su localizador, no una recomendación.
+La modificación de logopedia de 26/02/2025 permanece pendiente de validar y
+confirmar su vigencia; se conserva la referencia de continuidad de 35
+sesiones, la excepción de disfonía y el límite de proceso como extractos
+documentales, no como decisiones de elegibilidad o autorización. No se
+extrapola la documentación de Gipuzkoa a otros territorios. No hay un enlace
+público confirmado al original de las guías locales: se identifica ese límite
+y se remite a la unidad competente. Las cinco marcas de comprobación y la
+impresión son genéricas. Se mantienen avisos y abstenciones ante el supuesto
+histórico o dudoso, y la validación profesional permanece pendiente.
+
+Fuentes públicas generales contrastadas: [Inspección Médica](https://www.euskadi.eus/informacion/inspeccion-medica/web01-a2inform/es/),
+[autorización 0608501](https://www.euskadi.eus/contenidos/autorizacion/autoriza_asistencia_cent_sanit/es_def/index.shtml),
+[organizaciones de servicios de Gipuzkoa](https://www.osakidetza.euskadi.eus/cerca-organizaciones-de-servicios-de-gipuzkoa/webosk00-cercon/es/),
+[Directriz 1/2026](https://www.euskadi.eus/contenidos/informacion/dac_inspeccion_medica/es_def/adjuntos/Directriz-1-2026.pdf).
+Las pruebas sintéticas contrastan el enrutado documental, no su aplicación clínica.
+
+A petición del usuario, el circuito de incapacidad temporal destaca los
+**hitos de 365 y 545 días** en dos tarjetas con fecha, días restantes,
+alcanzado en la fecha elegida o superado, y el cambio de procedimiento que
+debe contrastarse. Si los días previos reconocidos ya consumieron el tramo
+inicial, se identifica esa circunstancia sin inventar una fecha.
+Se mantienen las abstenciones de régimen no confirmado, especial, histórico
+o fuente pendiente; los hitos no son fechas de alta ni plazos de recurso.
+El corte anterior a junio de 2023 es una restricción conservadora del piloto,
+no la fecha jurídica de la reforma del art. 170 (17/05/2023). Se enlaza el
+[RDL 2/2023, DT 4.ª y DF 10.ª](https://www.boe.es/buscar/act.php?id=BOE-A-2023-6967)
+para contrastar la transición, incluidos procedimientos ya iniciados.

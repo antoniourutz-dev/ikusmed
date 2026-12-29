@@ -539,6 +539,56 @@ assert(!Array.from(localData.values()).some(x=>String(x).includes('902.1')))
 go('catalog',{tab:'ort',filter:'DNI 00000000T'});assert.equal(ortCatalog(),block())
 console.log('P2 Ortoprótesis: códigos exactos e históricos, múltiples correspondencias, variantes, discrepancias y privacidad comprobadas')
 
+// P2 derivation: territory-limited references and independent administrative routes.
+go('derivaciones')
+assert.equal(page,'derivaciones');assert(!dwAssess().complete)
+dw={...dwNew(),mode:'concert',territory:'gip',osi:'bidasoa',stage:'before',referral:'documented',entry:'rmn'}
+assert(dwEntry().group)
+assert(dwOsiRows(dwEntry()).some(x=>x.join(' ').includes('Bidasoa')))
+assert(dwAssess().issues.some(x=>x.id==='historical'))
+assert(dwDocument().includes('referencia histórica'))
+for(const [k] of dwChecks)dw.marks[k]='checked'
+assert(!dwAssess().complete)
+dw.territory='ara';assert.equal(dwEntry(),null);assert(dwAssess().issues.some(x=>x.id==='locality'));assert(!dwDocument().includes('Policlínica'))
+dw.territory='biz';assert.equal(dwEntry(),null);assert(dwAssess().issues.some(x=>x.id==='locality'))
+dw={...dwNew(),mode:'concert',territory:'gip',osi:'donostia',stage:'continuation',referral:'documented',entry:'disfonia'}
+assert(dwDocument().includes('37 por proceso'));assert(dwAssess().issues.some(x=>x.id==='validation'))
+assert(!dwAssess().complete)
+dw.entry='afasia';assert(dwDocument().includes('cada 35 sesiones'))
+dw={...dwNew(),mode:'public',territory:'ara',stage:'before',referral:'documented'}
+for(const [k] of dwChecks)dw.marks[k]='checked'
+assert(dwRoute().title.includes('Orden de asistencia'));assert(dwAssess().complete)
+dw.mode='private';assert(dwRoute().title.includes('Autorización previa'))
+dw.stage='after';assert(dwRoute().title.includes('reintegro'));assert(dwAssess().issues.some(x=>x.id==='after'))
+dw.mode='eu';assert(dwRoute().refs.includes('rei7'))
+dw.mode='travel';dw.referral='self';assert(dwAssess().issues.some(x=>x.id==='travel'));assert(dwRoute().refs.includes('rei5'))
+dw.mode='transport';assert(dwRoute().cards.includes('rei-transporte'))
+const dwControl=statusMap['gv/ins'];statusMap['gv/ins']={changed:true}
+assert(dwAssess().issues.some(x=>x.id==='edition'))
+if(dwControl)statusMap['gv/ins']=dwControl;else delete statusMap['gv/ins']
+for(const lang of [false,true]){eu=lang;assert(!/undefined|NaN/.test(derivWorkPage()))}
+eu=false
+derivWorkChange({id:'dwMode',value:'concert'});assert.equal(Object.keys(dw.marks).length,0)
+go('home');go('derivaciones');assert.equal(dw.mode,'');assert.equal(dw.entry,'')
+derivWorkAction('entry-afasia');assert.equal(dw.hint,'afasia');assert.equal(dw.territory,'')
+derivWorkChange({id:'dwTerritory',value:'gip'});assert.equal(dw.entry,'afasia')
+assert(!Array.from(localData.values()).some(x=>String(x).includes('afasia')))
+// IT: both milestones are prominent, exact, with states and an honest unknown prior date.
+go('calc',{tab:'it'})
+for(const [asOf,klass365,klass545] of [['2026-12-30','future','future'],['2026-12-31','today','future'],['2027-01-01','past','future'],['2027-06-28','past','future'],['2027-06-29','past','today'],['2027-06-30','past','past']]){
+ numbers={itRegime:'ordinary',start:'2026-01-01',asOf,previous:0}
+ const html=sickResult()
+ assert(html.includes('it-milestone-card '+klass365+'" data-it-milestone="365"'))
+ assert(html.includes('it-milestone-card '+klass545+'" data-it-milestone="545"'))
+ const clock=sickClock(numbers);assert(html.includes(fmt(clock.initial))&&html.includes(fmt(clock.maximum)))
+}
+numbers={itRegime:'ordinary',start:'2026-01-01',asOf:'2026-01-01',previous:365,itPrior:'yes'}
+assert(sickResult().includes('Fecha no deducible'))
+numbers={...numbers,itRegime:'special'};assert(!sickResult().includes('data-it-milestone="365"'))
+numbers={...numbers,itRegime:''};assert(!sickResult().includes('data-it-milestone="545"'))
+numbers={itRegime:'ordinary',start:'2023-05-17',asOf:'2023-05-31',previous:0};assert(sickResult().includes('17/05/2023'));assert(!sickResult().includes('data-it-milestone="365"'))
+console.log('P2 Derivaciones: territorialidad, histórico, continuidad, vías y hitos IT 365/545 comprobados')
+
 assert.equal(passages.length,176)
 assert.equal(passages.filter(t=>t.mode==='art').length,145)
 for(const v of volumes){
