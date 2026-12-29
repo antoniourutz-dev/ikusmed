@@ -138,6 +138,28 @@ function drugLinks(q){
  return heading(code?tr('Código nacional · Contrastar con CIMA y BIFIMED','Kode nazionala · Egiaztatu CIMA eta BIFIMED bidez'):tr('Presentaciones · Contrastar con CIMA y BIFIMED','Aurkezpenak · Egiaztatu CIMA eta BIFIMED bidez'))+'<div class="box">'+(rows.length?rows.map(v=>btn('drug:'+v.cn,icon('far')+'<span>'+esc(v.name)+'<small>'+esc(v.active)+' · '+esc(v.edition)+'</small></span><b>CN '+v.cn+'</b>','indexrow')).join(''):btn('drug:'+code,icon('far')+tr('Comprobar el código nacional ','Egiaztatu kode nazionala ')+code,'indexrow'))+'</div>'
 }
 const presentBool=x=>x==null?tr('Sin dato','Daturik ez'):x?tr('Sí','Bai'):tr('No','Ez')
+// BIFIMED may publish a later monthly nomenclator before that period starts.
+// Compare the indicated month only; it is not an effective-date determination.
+function bifEditionRelation(value,asOf=today()){
+ const m=norm(value).match(/^([a-z]+) (20[0-9]{2})$/)
+ const months=[['enero','urtarrila'],['febrero','otsaila'],['marzo','martxoa'],['abril','apirila'],['mayo','maiatza'],['junio','ekaina'],['julio','uztaila'],['agosto','abuztua'],['septiembre','setiembre','iraila'],['octubre','urria'],['noviembre','azaroa'],['diciembre','abendua']]
+ if(!m||!/^\d{4}-\d{2}-\d{2}$/.test(asOf)||!Number.isFinite(dateVal(asOf)))return 'unknown'
+ const i=months.findIndex(list=>list.includes(m[1]))
+ if(i<0)return 'unknown'
+ const month=m[2]+'-'+String(i+1).padStart(2,'0'),current=asOf.slice(0,7)
+ return month===current?'same':month>current?'future':'past'
+}
+function bifEditionMessage(value,asOf=today()){
+ const relation=bifEditionRelation(value,asOf)
+ if(relation==='same')return null
+ return relation==='future'
+  ?tr('El nomenclátor indicado corresponde a un mes posterior al de consulta. Verifica la fecha de efectos y la edición aplicable; no confirma financiación vigente en la fecha consultada.','Adierazitako izendegia kontsulta-hilabetearen ondorengoa da. Egiaztatu ondorio-data eta aplikatu beharreko edizioa; ez du kontsulta-datako indarreko finantzaketa baieztatzen.')
+  :relation==='past'
+   ?tr('El nomenclátor indicado corresponde a un mes anterior al de consulta. Verifica la edición y fecha de efectos aplicables antes de utilizarlo.','Adierazitako izendegia kontsulta-hilabetearen aurrekoa da. Egiaztatu aplikatu beharreko edizioa eta ondorio-data erabili aurretik.')
+   :tr('No se puede identificar el mes de la edición leída. Comprueba el nomenclátor y la fecha de efectos en BIFIMED.','Ezin da irakurritako edizioaren hilabetea identifikatu. Egiaztatu izendegia eta ondorio-data BIFIMEDen.')
+}
+const bifEditionNotice=value=>{const message=bifEditionMessage(value);return message?info(esc(message),true):''}
+
 async function loadCN(){
  const target=$('#medresult'),code=$('#cn').value
  if(!/^\d{6}$/.test(code)||!target)return
@@ -155,6 +177,7 @@ async function loadCN(){
  let v=r.value
  const table=k==='cima'?[[tr('Registro','Erregistroa'),v.registro],[tr('Principio activo','Printzipio aktiboa'),v.active],[tr('Comercializada','Merkaturatua'),presentBool(v.market)],[tr('Problema de suministro','Hornidura-arazoa'),presentBool(v.supply)]]:[[tr('Nomenclátor','Izendegia'),v.edition],[tr('Estado','Egoera'),v.nomenclature],[tr('Financiación','Finantzaketa'),v.status],[tr('Restricciones','Murrizketak'),v.restricted],[tr('Aportación','Ekarpena'),v.copay]]
  el.innerHTML=checkedAt(r)+'<p>'+esc(v.name)+'</p>'+table.map(([t,d])=>dataRow(t,d||tr('Sin dato','Daturik ez'))).join('')+((v.revoked||v.suspended)?info(tr('Revisa el estado de suspensión o revocación en CIMA.','Egiaztatu etendura edo ezeztapena CIMAn.'),true):'')+(v.url?originals(link(v.url,tr('Ficha técnica','Fitxa teknikoa')+' · CIMA ↗','mini')):'')
+ if(k==='bif')el.innerHTML+=bifEditionNotice(v.edition)
  if(k==='cima'){
  const related=bySubstance(v.active)
  if(related.length)el.innerHTML+='<div class="cross">'+tr('Coincidencias en el índice de visados de Euskadi','Euskadiko bisatuen aurkibideko emaitzak')+related.map(ixLink).join('')+'<small>'+tr('Abre la ficha de visado y contrasta indicación, formulación y presentación.','Ireki bisatuaren fitxa eta egiaztatu indikazioa, formulazioa eta aurkezpena.')+'</small></div>'

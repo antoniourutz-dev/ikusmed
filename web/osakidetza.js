@@ -75,13 +75,34 @@ const oskPublicNumbers=new Set(oskRows.flatMap(c=>c.nums))
 const oskPublicTel=s=>oskPublicNumbers.has(telDigits(s.trim()))
 const oskCategory=c=>tr(...oskCategories[c.type]||[c.type,c.type])
 const oskName=c=>eu&&c.nameEu?c.nameEu:c.name
-const oskNorm=s=>norm(s).replace(/\balava\b/g,'araba').replace(/\bguipuzcoa\b/g,'gipuzkoa').replace(/\bvizcaya\b/g,'bizkaia').replace(/\bolaguibel\b/g,'olagibel').replace(/\barambizkarra\b/g,'aranbizkarra').replace(/\bcasco viejo\b/g,'alde zaharra').replace(/\bdonostia san sebastian\b/g,'donostia').replace(/\bvitoria(?: gasteiz)?\b/g,'gasteiz').replace(/\besi\b/g,'osi').replace(/\bosasun zentro(?:a|ak|ko|etan|an)?\b/g,'osasun zentro').replace(/\bospital(?:e|ea|eak|eko)\b/g,'ospitale')
+// Search-only vocabulary, pinned to public centre IDs. Gasteiz names supplied by the user;
+// the original published name and all separate service records remain intact.
+const oskCentreAliases={
+ entity143AF7BC:'Abetxukoko Osasun Zentroa',
+ entityCF3D9474:'Alde Zaharreko Osasun Zentroa',
+ entity8EF8E0FB:'Aranbizkarra-1 Osasun Zentroa',
+ entity6CC0FCD8:'Aranbizkarra-2 Osasun Zentroa',
+ entity4D7C5ABC:'Gazalbide-Txagorritxuko Osasun Zentroa',
+ entity26F1138F:'Habana-Kubako Osasun Zentroa',
+ entityC0F7033F:'Lakua-Arriagako Osasun Zentroa',
+ entity3D518E95:'Lakuabizkarreko Osasun Zentroa',
+ entity4DD74EAD:'Olagibelgo Osasun Zentroa',
+ entity6D0B746B:'Olarizuko Osasun Zentroa',
+ entity788E51BF:'Salburuko Osasun Zentroa',
+ entityF2C45C9A:'San Martingo Osasun Zentroa',
+ entity3BD7DC8B:'Sansomendiko Osasun Zentroa',
+ entity38376517:'Zabalganeko Osasun Zentroa',
+ entity4BE0C389:'Zaramagako Osasun Zentroa'
+}
+const oskAranbizkarraBranches={'1':'entity8EF8E0FB','2':'entity6CC0FCD8'}
+const oskNorm=s=>norm(s).replace(/\balava\b/g,'araba').replace(/\bguipuzcoa\b/g,'gipuzkoa').replace(/\bvizcaya\b/g,'bizkaia').replace(/\bolaguibel\b/g,'olagibel').replace(/\barambizkarra\b/g,'aranbizkarra').replace(/\b(?:casco viejo|alde zaharreko)\b/g,'alde zaharra').replace(/\baranbizkarra\s*(ii|i|\d{1,2})\b/g,(_,n)=>'aranbizkarra '+(n==='i'?'1':n==='ii'?'2':n)).replace(/\bdonostia san sebastian\b/g,'donostia').replace(/\bvitoria(?: gasteiz)?\b/g,'gasteiz').replace(/\besi\b/g,'osi').replace(/\bosasun zentro(?:a|ak|ko|etan|an)?\b/g,'osasun zentro').replace(/\bospital(?:e|ea|eak|eko)\b/g,'ospitale')
 const oskWords=s=>oskNorm(s).split(' ').filter(w=>w&&!/^(de|del|la|las|los|el|en|al|para|con|a|osakidetza|telefono\w*|tel|telefonikoa|telefonoa|correo|email|contacto\w*|kontaktu\w*|numero|direccion|helbidea|llamar|donde|cual|que|busco|necesito)$/.test(w))
-for(const c of oskRows)c.search=oskNorm([c.name,c.nameEu,c.region,c.town,c.osi,c.address,...(oskCategories[c.type]||[]),...c.nums,c.type==='sapu'?'PEAZ SAPU queja reclamacion kexa erreklamazioa':'',c.type==='Centro de Salud'?'osasun zentroa centro salud osasun zentro':''].join(' '))
+for(const c of oskRows)c.search=oskNorm([c.name,c.nameEu,oskCentreAliases[c.id],c.region,c.town,c.osi,c.address,...(oskCategories[c.type]||[]),...c.nums,c.type==='sapu'?'PEAZ SAPU queja reclamacion kexa erreklamazioa':'',c.type==='Centro de Salud'?'osasun zentroa centro salud osasun zentro':''].join(' '))
 let oskType='',oskOSI=''
 function oskMatch(s,region='',type='',osi=''){
- const words=oskWords(s), digits=telDigits(s.trim())
- return oskRows.filter(c=>(!region||c.region===region)&&(!type||c.type===type)&&(!osi||c.osi===osi)&&(/^\d+$/.test(digits)?c.nums.includes(digits):words.every(w=>c.search.includes(w))))
+ const words=oskWords(s), digits=telDigits(s.trim()),branch=oskNorm(s).match(/\baranbizkarra (\d{1,2})\b/)
+ if(branch&&!Object.hasOwn(oskAranbizkarraBranches,branch[1]))return []
+ return oskRows.filter(c=>(!region||c.region===region)&&(!type||c.type===type)&&(!osi||c.osi===osi)&&(/^\d+$/.test(digits)?c.nums.includes(digits):(!branch||c.id===oskAranbizkarraBranches[branch[1]])&&words.every(w=>c.search.includes(w))))
 }
 function oskGlobalMatch(s){
  if(publicTel(s))return oskMatch(s)
@@ -95,7 +116,7 @@ function oskBox(c){
  const centre=c.origin==='centre',numberRole=c.origin==='sapu'?tr('Atención al paciente','Pazienteen arreta'):tr('Teléfono publicado','Argitaratutako telefonoa')
  const centreLink=centre?link(oskBase+c.alias+'webosk00-cercon/es/',tr('Ficha del centro','Zentroaren fitxa')+' ↗'):''
  const type=oskCategory(c),sourceLabel=centre?tr('Datos abiertos · 27/12/2026','Datu irekiak · 2026/12/27'):c.origin==='sapu'?tr('Directorio SAPU · 05/11/2026','PEAZ direktorioa · 2026/11/05'):tr('Fuente oficial','Iturri ofiziala')
- return '<section class="contact box osk-card"><small>'+esc(c.region+(c.osi?' · '+c.osi:''))+'</small><h3>'+esc(oskName(c))+'</h3><span class="osk-type">'+esc(type)+'</span>'+
+ return '<section class="contact box osk-card"><small>'+esc(c.region+(c.town?' · '+c.town:'')+(c.osi?' · '+c.osi:''))+'</small><h3>'+esc(oskName(c))+'</h3><span class="osk-type">'+esc(type)+'</span>'+
  (c.address?'<div>'+esc(c.address)+'</div>':'')+
  (c.nums.length?'<div class="osk-role">'+numberRole+'</div><div class="tele">'+c.nums.map(n=>'<span><a href="tel:+34'+n+'">'+icon('tel',16)+n.replace(/(\d{3})(\d\d)(\d\d)(\d\d)/,'$1 $2 $3 $4')+'</a>'+ib('telcopy:'+n,'copy',tr('Copiar teléfono ','Kopiatu telefonoa ')+n,16)+'</span>').join('')+'</div>':'<p class="meta">'+tr('Sin teléfono directo publicado en la exportación.','Ez dago zuzeneko telefonorik argitaratuta esportazioan.')+'</p>')+
  (c.mail?'<a class="mail" href="mailto:'+esc(c.mail)+'">'+esc(c.mail)+'</a>':'')+

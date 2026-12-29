@@ -4,7 +4,10 @@ const assert=require('node:assert/strict')
 const surface={append(){},addEventListener(){},classList:{remove(){}},children:[]}
 const dom={documentElement:{},body:surface,querySelector(){return surface},querySelectorAll(){return []},addEventListener(){}}
 const localData=new Map()
-const env=vm.createContext({setTimeout,clearTimeout,localStorage:{getItem:k=>localData.get(k)??null,setItem:(k,v)=>localData.set(k,v)},visaFar:JSON.parse(fs.readFileSync('web/data/far.json')),visaCriteria:JSON.parse(fs.readFileSync('web/visados.json')),localData,crypto:require('node:crypto').webcrypto,TextEncoder,Uint8Array,document:dom,window:surface,innerWidth:1350,location:{hash:''},scrollTo(){},console,assert,history:{pushState(a,b,h){env.location.hash=h},replaceState(a,b,h){env.location.hash=h}},fetch:async file=>({json:()=>JSON.parse(fs.readFileSync('web/'+file.split('?')[0]))})})
+// Pin the date of the acceptance fixture. Production uses the actual date; expiry paths are tested explicitly.
+const fixtureTime=Date.parse('2026-12-29T12:00:00Z')
+class FixtureDate extends Date{constructor(...a){super(...(a.length?a:[fixtureTime]))}static now(){return fixtureTime}}
+const env=vm.createContext({Date:FixtureDate,setTimeout,clearTimeout,localStorage:{getItem:k=>localData.get(k)??null,setItem:(k,v)=>localData.set(k,v)},visaFar:JSON.parse(fs.readFileSync('web/data/far.json')),visaCriteria:JSON.parse(fs.readFileSync('web/visados.json')),localData,crypto:require('node:crypto').webcrypto,TextEncoder,Uint8Array,document:dom,window:surface,innerWidth:1350,location:{hash:''},scrollTo(){},console,assert,history:{pushState(a,b,h){env.location.hash=h},replaceState(a,b,h){env.location.hash=h}},fetch:async file=>({json:()=>JSON.parse(fs.readFileSync('web/'+file.split('?')[0]))})})
 for(const [,f] of fs.readFileSync('web/index.html','utf8').matchAll(/<script defer src="([^"?]+)/g))vm.runInContext(fs.readFileSync('web/'+f,'utf8'),env,{filename:f})
 vm.runInContext(`(async()=>{
 await init()
@@ -452,7 +455,7 @@ go('visado')
 assert.equal(page,'visado')
 assert.equal(vw.code,'')
 assert.equal(vwCN('00000000T'),false)
-const vwMock=(cn,active='APIXABAN')=>({checkedAt:'2026-12-29T09:00:00Z',value:{cn,name:'PRESENTACIÓN SINTÉTICA',active,market:true,url:'https://cima.aemps.es/'}})
+const vwMock=(cn,active='APIXABAN')=>({checkedAt:'2026-12-29T09:00:00Z',value:{cn,name:'PRESENTACIÓN SINTÉTICA',active,market:true,edition:'DICIEMBRE 2026',url:'https://cima.aemps.es/'}})
 const sampleCode='694840'
 assert.equal(vwAccept(vwMock('999999'),sampleCode).error,'format')
 assert.equal(vwAccept({error:'missing'},sampleCode).error,'missing')
@@ -464,6 +467,22 @@ assert(!vwAssess().complete)
 vw.entry=12;vw.group=1;vw.scope='office';vw.stage='continuation'
 for(const [k] of vwChecks)vw.marks[k]='checked'
 assert(vwAssess().complete,JSON.stringify(vwAssess()))
+assert.equal(bifEditionRelation('ENERO 2027','2026-12-29'),'future')
+assert.equal(bifEditionRelation('DICIEMBRE 2026','2026-12-29'),'same')
+assert.equal(bifEditionRelation('DICIEMBRE 2026','2027-01-01'),'past')
+assert.equal(bifEditionRelation('sin período','2026-12-29'),'unknown')
+assert.equal(bifEditionRelation('urtarrila 2027','2027-01-01'),'same')
+assert.equal(bifEditionRelation('ENERO 2027','2026-13-01'),'unknown')
+assert(!vwLocalCurrent('2027-01-01'))
+for(const edition of ['ENERO 2027','NOVIEMBRE 2026','NO CONSTA']){
+ vw.sources.bif.value.edition=edition
+ assert(!vwAssess().complete&&vwAssess().issues.some(x=>x.id==='bif-edition'),edition)
+ assert(vwSourceCard('bif').includes('vw-source'))
+ assert(vwPrintSheet().includes(edition))
+}
+vw.sources.bif.value.edition='DICIEMBRE 2026'
+assert(vwAssess().complete)
+
 assert(vwSummary().includes('requiere revisión profesional'))
 assert(!vwSummary().includes('visado concedido'))
 assert(vwPrintSheet().includes('PENDIENTE'.toLowerCase())||vwPrintSheet().includes('pendiente'))
@@ -744,6 +763,20 @@ assert(learnGlossaryMatches('visado').length)
 assert(learnGlossaryMatches('PEAZ').some(g=>g[0]==='SAPU'))
 assert(!learnGlossaryMatches('915421177').length)
 assert(oskMatch('osasun zentroak','Araba').length)
+for(const [id,q] of Object.entries(oskCentreAliases)){
+ const cs=oskMatch(q,'Araba','Centro de Salud')
+ assert.equal(cs.length,1,q)
+ assert.equal(cs[0].id,id,q)
+}
+assert.equal(oskMatch('Alde Zaharreko Osasun Zentroa').length,3)
+assert.equal(oskMatch('Alde Zaharra').length,3)
+assert.equal(oskMatch('Alde Zaharreko Osasun Zentroa Gasteiz')[0]?.id,'entityCF3D9474')
+assert.equal(oskMatch('Aranbizkarra I Osasun Zentroa')[0]?.id,'entity8EF8E0FB')
+assert.equal(oskMatch('Aranbizkarra-2 Osasun Zentroa')[0]?.id,'entity6CC0FCD8')
+assert.equal(oskMatch('Aranbizkarra 3').length,0)
+assert.equal(oskMatch('Olagibelgo Osasun Zentroa')[0]?.id,'entity4DD74EAD')
+assert.equal(oskMatch('Olagibel','Araba').filter(c=>c.origin==='centre'&&c.town==='Vitoria-Gasteiz'&&/olaguibel/i.test(c.name)).length,3)
+
 assert.equal(rank(cards,'ortoprotesia berritzea')[0].id,'ort-renovar')
 assert.equal(rank(cards,'PEAZeko erreklamazioa epea eteten du')[0].id,'der-queja')
 for(const c of cards){

@@ -26,7 +26,7 @@ function vwNew(o={}){
 }
 let vw=vwNew()
 function resetVisaWork(o){vw=vwNew(o)}
-const vwLocalCurrent=()=>visaState.ok&&today()<=visaReviewEnd()&&!statusMap['gv/med']?.changed
+const vwLocalCurrent=(asOf=today())=>visaState.ok&&asOf<=visaReviewEnd()&&!statusMap['gv/med']?.changed
 function vwGroup(s=vw){
  const entry=vwIndex(s.entry)
  return entry&&Number.isInteger(s.group)&&entry.groups[s.group]?{entry,g:entry.groups[s.group]}:null
@@ -56,6 +56,8 @@ function vwAssess(s=vw){
  if(!vwCN(s.checkedCode))add('cn','Falta un código nacional contrastado.','Kontrastatutako kode nazionala falta da.')
  if(s.pending)add('loading','La consulta de fuentes está en curso.','Iturrien kontsulta martxan dago.')
  for(const [k,name] of [['cima','CIMA'],['bif','BIFIMED']])if(!vwSourceGood(s,k))add(k,name+': lectura automática no disponible o sin correspondencia exacta. Contrastarla directamente.',''+name+': irakurketa automatikoa ez dago erabilgarri edo ez dator zehazki bat. Egiaztatu zuzenean.')
+ const b=s.sources.bif?.value
+ if(b&&bifEditionRelation(b.edition)!=='same')codes.push({id:'bif-edition',text:bifEditionMessage(b.edition)})
  const c=s.sources.cima?.value
  if(c&&(c.suspended||c.revoked))add('product-status','CIMA indica suspensión o revocación: revisar estado en origen.','CIMAk etendura edo ezeztapena adierazten du: egiaztatu jatorrian.')
  if(c?.market===false)add('market','CIMA indica que no se comercializa: revisar la presentación y la situación en origen.','CIMAk ez dela merkaturatzen adierazten du: egiaztatu aurkezpena eta egoera jatorrian.')
@@ -118,7 +120,7 @@ function vwSourceCard(k){
   body=checkedAt(r)+'<h3 lang="es">'+esc(v.name)+'</h3><div class="results">'+rows.map(([t,d])=>dataRow(t,d||tr('Sin dato','Daturik ez'))).join('')+'</div>'
   if(isCima&&(v.revoked||v.suspended))body+=info(tr('Suspensión o revocación indicada por CIMA. Verifica el estado en la fuente.','CIMAk etendura edo ezeztapena adierazi du. Egiaztatu egoera iturrian.'),true)
   if(!isCima){
-   body+=info(tr('La financiación general no acredita una indicación concreta. Consulta la resolución completa.','Finantzaketa orokorrak ez du indikazio zehatzik egiaztatzen. Kontsultatu ebazpen osoa.'))
+   body+=bifEditionNotice(v.edition)+info(tr('La financiación general no acredita una indicación concreta. Consulta la resolución completa.','Finantzaketa orokorrak ez du indikazio zehatzik egiaztatzen. Kontsultatu ebazpen osoa.'))
    if(Array.isArray(v.indications)&&v.indications.length)body+='<details><summary>'+tr('Resoluciones leídas (extracto)','Irakurritako ebazpenak (laburpena)')+'</summary><div lang="es">'+v.indications.map(row=>'<p>'+esc(row?.[0])+'</p><b>'+esc(row?.[1])+'</b><p>'+esc(row?.[2])+'</p>').join('<hr>')+'</div></details>'
    else body+='<p class="meta">'+tr('La lectura automática no muestra resoluciones específicas. No inferir cobertura por este motivo.','Irakurketa automatikoan ez dago ebazpen zehatzik. Ez ondorioztatu estaldurarik horregatik.')+'</p>'
   }
@@ -174,6 +176,7 @@ function vwPrintSheet(){
  return '<article class="vw-print printonly"><h2>'+tr('Lista documental genérica de visado','Bisatuaren agiri-zerrenda orokorra')+'</h2><p>'+tr('Piloto pendiente de validación profesional. Sin datos identificables. No es autorización, denegación ni documento de expediente.','Profesionalak balioztatu beharreko proba. Identifikatzeko daturik gabe. Ez da baimena, ukapena edo espediente-agiria.')+'</p>'+
  '<p>CN '+esc(vw.checkedCode||'—')+(group?' · '+esc(group.entry.term)+' · PDF '+visaPages(group.g):'')+'</p>'+
  '<p>'+tr('Edición local','Tokiko edizioa')+' · '+esc(visaState.ok?visaManifest.edition:'—')+'</p>'+
+ '<p>'+tr('Nomenclátor indicado por BIFIMED','BIFIMEDek adierazitako izendegia')+' · '+esc(vw.sources.bif?.value?.edition||'—')+'</p>'+
  '<p>'+tr('Ámbito','Esparrua')+' · '+esc(Object.fromEntries(vwScopeLabels())[vw.scope]||'—')+' · '+tr('Momento','Unea')+' · '+esc(Object.fromEntries(vwStageLabels())[vw.stage]||'—')+'</p>'+
  '<p>'+['cima','bif'].map(k=>k.toUpperCase()+': '+(vwSourceGood(vw,k)?esc(stamp(vw.sources[k].checkedAt)):tr('lectura no disponible','irakurketa ez dago erabilgarri'))).join(' · ')+'</p>'+
  '<ol>'+vwChecks.map(([k,a,b])=>'<li>'+tr(a,b)+' — '+esc(labels[vw.marks[k]||'pending'])+'</li>').join('')+'</ol>'+
