@@ -142,3 +142,31 @@ genérico para otros grupos sin indicaciones. Los localizadores indican página
 del PDF; el caso de formato papel de la página PDF 108 se distingue del folio
 impreso 100. Las tarjetas muestran estado editorial y la guía de conciertos 2023
 se identifica como referencia histórica también antes de abrirla.
+
+### P1 · escritorio operativo
+
+La portada reduce la imagen de Donostia a un acento visual y prioriza buscador,
+estado de las fuentes y seis accesos directos. Se puede seleccionar una vista
+general, medicina, enfermería, personal técnico o administración. Es una
+preferencia local de interfaz, no un permiso, perfil profesional acreditado ni
+inicio de sesión. Cada vista tiene de 3 a 6 accesos personalizables a herramientas
+existentes, sin pantallas nuevas ni rutas duplicadas por puesto. Solo se guardan
+localmente IDs de vista y accesos; las fichas genéricas guardadas conservan su
+comportamiento y las últimas vistas se limitan a la sesión. La limpieza de datos
+locales también restablece estas preferencias. Las listas de espera y otros
+indicadores quedan en una sección secundaria, accesible desde la portada.
+
+El buscador principal agrupa coincidencias exactas de etiqueta, marca, código
+o ATC antes de las relacionadas, sin que una coincidencia implique financiación
+ni autorización. La consulta tiene una breve espera de escritura para evitar
+recalcular cada pulsación; Enter busca inmediatamente y Ctrl+K enfoca el campo.
+No se conserva el texto de consulta en almacenamiento local. Ante un identificador
+detectado, se mantiene el bloqueo de la búsqueda. El estado de revisión editorial,
+los enlaces oficiales y los avisos P0 permanecen visibles.
+
+Verificación de ingeniería: cinco recorridos representativos (baja, visado,
+ortoprótesis, derivación, contacto INSS), controles de vista y preferencias,
+guardadas/recientes, cambio ES/EU, privacidad, navegación por teclado,
+integridad P0 y ruta Osalan. Las medidas de posición y pruebas automatizadas no
+sustituyen una prueba cronometrada con profesionales reales ni una validación de
+los procedimientos.

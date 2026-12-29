@@ -3,7 +3,8 @@ const fs=require('node:fs')
 const assert=require('node:assert/strict')
 const surface={append(){},addEventListener(){},classList:{remove(){}},children:[]}
 const dom={documentElement:{},body:surface,querySelector(){return surface},querySelectorAll(){return []},addEventListener(){}}
-const env=vm.createContext({visaFar:JSON.parse(fs.readFileSync('web/data/far.json')),visaCriteria:JSON.parse(fs.readFileSync('web/visados.json')),crypto:require('node:crypto').webcrypto,TextEncoder,Uint8Array,document:dom,window:surface,innerWidth:1350,location:{hash:''},scrollTo(){},console,assert,history:{pushState(a,b,h){env.location.hash=h},replaceState(a,b,h){env.location.hash=h}},fetch:async file=>({json:()=>JSON.parse(fs.readFileSync('web/'+file.split('?')[0]))})})
+const localData=new Map()
+const env=vm.createContext({setTimeout,clearTimeout,localStorage:{getItem:k=>localData.get(k)??null,setItem:(k,v)=>localData.set(k,v)},visaFar:JSON.parse(fs.readFileSync('web/data/far.json')),visaCriteria:JSON.parse(fs.readFileSync('web/visados.json')),crypto:require('node:crypto').webcrypto,TextEncoder,Uint8Array,document:dom,window:surface,innerWidth:1350,location:{hash:''},scrollTo(){},console,assert,history:{pushState(a,b,h){env.location.hash=h},replaceState(a,b,h){env.location.hash=h}},fetch:async file=>({json:()=>JSON.parse(fs.readFileSync('web/'+file.split('?')[0]))})})
 for(const [,f] of fs.readFileSync('web/index.html','utf8').matchAll(/<script defer src="([^"?]+)/g))vm.runInContext(fs.readFileSync('web/'+f,'utf8'),env,{filename:f})
 vm.runInContext(`(async()=>{
 await init()
@@ -380,6 +381,34 @@ for(const lang of [false,true]){
 }
 eu=false
 console.log('P0 Visados: sello, cierre íntegro ante '+failures.length+' fallos, recuperación, enlaces por edición y avisos comprobados')
+// P1: role is a local view, not authorization. Sanitize choices and preserve safe IDs.
+assert.equal(deskSafeRole('constructor'),'general')
+assert.equal(deskSafeRole('unknown'),'general')
+assert.equal(deskSafeSelection('general',['it','invalid']).length,6)
+assert.equal(deskSafeSelection('general',['it','it','ort','plazos','visado','dir','inss','labor']).length,6)
+assert.deepEqual(JSON.parse(JSON.stringify(deskSafePrefs({medicine:['it','visado','ort','DNI 00000000T'],unknown:['it','visado','ort']}))),{medicine:['it','visado','ort']})
+for(const lang of [false,true]){
+ eu=lang
+ for(const role of Object.keys(deskProfiles)){
+  deskRole=role;go('home')
+  assert.equal(deskSelected().length,6)
+  assert(deskTaskGrid().includes('data-task='))
+  assert(homeBody().includes('deskRole')&&homeBody().includes('deskCustom'))
+  assert(!/undefined|NaN/.test(homeBody()))
+ }
+ deskRole='general';go('home')
+ assert(homeBody().includes('data-task="visado"')&&homeBody().includes('ss:contacto'))
+ assert(catalogExact(visaEntries[12],'APIXABAN')&&catalogExact(visaEntries[12],'ELIQUIS'))
+ assert(catalogExact(visaEntries[12],'ATC B01AF02'))
+ assert(ortExact(products.find(p=>p.code==='SRM 040A'),'codigo SRM040A'))
+ assert(!ortExact(products.find(p=>p.code==='SRM 040A'),'SRM'))
+ assert(catalogRows(catalogHits('APIXABAN','far').ix,'APIXABAN').includes(lang?'Bilaketaren bat-etortze zehatza':'Coincidencia exacta de búsqueda'))
+ assert(ortResultRows(catalogHits('SRM040A','ort').px,'SRM040A').includes(lang?'Kode zehatza':'Código exacto'))
+ assert(shortcuts('Osalan').includes('labor:osalan'))
+}
+eu=false;deskWipe();go('home')
+console.log('P1: cinco vistas, preferencias permitidas, coincidencias exactas y acceso Osalan comprobados')
+
 assert.equal(passages.length,176)
 assert.equal(passages.filter(t=>t.mode==='art').length,145)
 for(const v of volumes){

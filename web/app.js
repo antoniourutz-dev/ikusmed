@@ -2,6 +2,7 @@
 const $=q=>document.querySelector(q), $$=q=>Array.from(document.querySelectorAll(q))
 const esc=s=>String(s??'').replace(/[<>"'&]/g,c=>({'<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;','&':'&amp;'}[c]))
 const storage={get(k,d){try{return JSON.parse(localStorage.getItem('ikusmed-'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('ikusmed-'+k,JSON.stringify(v))}catch{toast(tr('Solo se conservará en esta sesión.','Saio honetan bakarrik gordeko da.'))}}}
+let queryTimer
 let eu=storage.get('eu',false), saved=storage.get('saved',[]), flags=storage.get('flags',{}), recents=[], checked={}, src={}, cards=[], byId={}, products=[], stores=[], index=[], sources=[], page='home',term='',area='',kind='',active='',limit=20, filter='',ttimer
 const tr=(a,b)=>eu?b:a, txt=c=>eu?c.eu:c
 const areas={it:['Incapacidad temporal','Aldi baterako ezintasuna'],far:['Medicamentos y visados','Botikak eta bisatuak'],ort:['Ortoprótesis','Ortoprotesiak'],ayu:['Ayudas y prestaciones','Laguntzak eta prestazioak'],rei:['Autorizaciones y reintegros','Baimenak eta itzulketak'],seg:['Segunda opinión','Bigarren iritzia'],cen:['Centros sanitarios','Osasun-zentroak'],pro:['Productos sanitarios','Osasun-produktuak'],der:['Derechos del paciente','Pazientearen eskubideak'],ges:['Gestión administrativa','Administrazio-kudeaketa']}
@@ -45,7 +46,7 @@ function frame(){
  <div class="opts">${btn('go:dir',icon('tel',17)+tr('Directorio','Direktorioa'),'place')}<div class="switch">${['ES','EU'].map((l,i)=>btn('lang:'+l,l,eu===!!i?'selected':'','aria-pressed="'+(eu===!!i)+'"')).join('')}</div>${ib('go:help','help',label('help'),22)}</div>`
 }
 const protect=()=>btn('go:help',icon('shield',17)+tr('No introduzcas datos personales ni clínicos identificables.','Ez sartu datu pertsonalik edo identifikatzeko datu klinikorik.'),'protect')
-const searchBar=()=>`<form id="search">${icon('search',24)}<input type="search" id="query" aria-label="${tr('Buscar consulta','Bilatu kontsulta')}" value="${esc(term)}" autocomplete="off" maxlength="300" spellcheck="false" placeholder="${innerWidth<560?tr('Consulta…','Kontsulta…'):innerWidth<1130?tr('Pregunta, término o código…','Galdera, terminoa edo kodea…'):tr('Escribe una pregunta, un término o un código…','Idatzi galdera, terminoa edo kodea…')}"><button class="primary">${tr('Buscar','Bilatu')}</button></form>`
+const searchBar=()=>`<form id="search">${icon('search',24)}<input type="search" id="query" aria-label="${tr('Buscar consulta','Bilatu kontsulta')}" value="${esc(term)}" autocomplete="off" maxlength="300" spellcheck="false" placeholder="${innerWidth<560?tr('Consulta / código','Kontsulta / kodea'):tr('Consulta, término o código…','Kontsulta, terminoa edo kodea…')}"><button class="primary">${tr('Buscar','Bilatu')}</button></form>`
 const bookmark=id=>ib('save:'+id,'saved',saved.includes(id)?tr('Quitar de guardadas','Kendu gordetakoetatik'):tr('Guardar ficha','Gorde fitxa'),20,saved.includes(id))
 const row=(c,answer=false)=>`<div class="row">${btn('open:'+c.id,badge(c.area)+'<span class="rowtxt"><strong>'+esc(txt(c).q)+'</strong><span>'+label(c.area)+' · '+esc(src[c.refs[0][0]].org)+'</span>'+cardReviewLine(c)+(answer?'<small>'+esc(txt(c).a)+'</small>':'')+'</span>','rowbtn')}${bookmark(c.id)}</div>`
 const rows=(list,answer=false)=>'<div class="box list">'+list.map(c=>row(c,answer)).join('')+'</div>'
@@ -53,10 +54,10 @@ const noResult=()=>`<div class="box empty">${badge('search',26)}<h2>${tr('No con
 const block=()=>info(tr('Retira identificadores, fechas personales y datos de contacto. Formula la consulta con los datos generales del trámite.','Kendu identifikatzaileak, data pertsonalak eta harremanetarako datuak. Erabili izapidearen datu orokorrak.'),true)
 function toolsPanel(){return '<div class="toolstack">'+Object.entries(toolsList).map(([k,v])=>btn('go:'+k,badge(k,25)+'<span><strong>'+label(k)+'</strong><small>'+tr(...v)+'</small></span>','toolcard box')).join('')+'</div>'}
 function home(){
- return `<section class="hero"><div class="eyebrow">GIPUZKOA · ${tr('CONSULTA DOCUMENTAL','DOKUMENTU KONTSULTA')}</div><h1>${tr('¿Qué necesitas consultar?','Zer kontsultatu nahi duzu?')}</h1>
- <p>${tr('Busca en la normativa, las fichas y los procedimientos de inspección.','Bilatu ikuskaritzako arau, fitxa eta prozeduretan.')}</p>
- ${searchBar()}${protect()}</section>
- <div id="instant"></div>${homeBody()}`
+ return '<section class="hero desk-hero"><div class="eyebrow">'+tr('IKUSMED · CONSULTA DOCUMENTAL','IKUSMED · DOKUMENTU KONTSULTA')+'</div><h1>'+tr('Escritorio de trabajo','Lan-mahaia')+'</h1>'+
+ '<p>'+tr('Encuentra una respuesta, un trámite o una fuente oficial.','Aurkitu erantzun bat, izapide bat edo iturri ofizial bat.')+'</p>'+
+ searchBar()+'<div class="desk-hero-foot">'+btn('go:help',icon('shield',17)+tr('No introduzcas datos identificables.','Ez sartu identifikatzeko daturik.'),'protect')+'<span class="desk-keyboard" aria-hidden="true">Ctrl + K</span></div></section>'+
+ '<div id="searchAnnouncement" class="desk-sr" role="status" aria-live="polite"></div><div id="instant"></div>'+homeBody()
 }
 const more=(n)=>n>limit?btn('more',tr('Mostrar más','Erakutsi gehiago')+' ('+(n-limit)+')','mini more'):''
 function sourceItem(s,section='',hash=''){
@@ -72,8 +73,8 @@ function catalogHits(q,a=''){
  let ix=[],px=[],town=[]
  if(words.length||token.length>3){
  const significant=words.filter(w=>w.length>=5||/^\d{3}/.test(w))
- if(!a||['far','pro'].includes(a))ix=index.filter(v=>visaAvailable(v)&&(!a||v.source.startsWith(a))&&(words.length&&words.every(w=>v.search.includes(w))||significant.some(w=>v.search.split(' ').includes(w)&&!['agua','envase','sabor','leche','natural','polvo','bolsa'].includes(w))))
- if(!a||a==='ort')px=products.filter(v=>ortMatch(v,norm(q).replace(/^codigo (antiguo )?/,''),words))
+ if(!a||['far','pro'].includes(a))ix=exactFirst(index.filter(v=>visaAvailable(v)&&(!a||v.source.startsWith(a))&&(catalogExact(v,q)||words.length&&words.every(w=>v.search.includes(w))||significant.some(w=>v.search.split(' ').includes(w)&&!['agua','envase','sabor','leche','natural','polvo','bolsa'].includes(w)))),catalogExact,q)
+ if(!a||a==='ort')px=exactFirst(products.filter(v=>ortMatch(v,norm(q).replace(/^codigo (antiguo )?/,''),words)),ortExact,q)
  if(!a||['ges','ort'].includes(a))town=offices.filter(o=>words.some(w=>norm(o[0]+' '+o[1]).split(' ').includes(w)&&!['san','delegacion','territorial'].includes(w)))
  }
  return {ix,px,town}
@@ -109,8 +110,8 @@ function results(){
  if((!h||vaQuery(term)&&!dial)&&list.length&&term.trim()&&(specific(norm(term))===list[0].id||norm(term)===norm(txt(list[0]).q)||(!specific(norm(term))&&terms(term).length>=2&&list[0].search[0].filter(w=>terms(term).includes(w)).length>=Math.max(2,Math.ceil(terms(term).length*.65))))){
  h+=direct(list.shift())
  }
- if(px.length)h+=heading(tr('Catálogo ortoprotésico · Euskadi y SNS','Ortoprotesien katalogoa · Euskadi eta OSN'),btn('showpx',tr('Abrir catálogo','Ireki katalogoa'),'textbtn'))+'<div class="box">'+px.slice(0,3).map(prodrow).join('')+'</div>'
- if(ix.length)h+=heading(tr('Listados de Euskadi','Euskadiko zerrendak')+' · '+ix.length,btn('showix',tr('Ver catálogo','Ikusi katalogoa'),'textbtn'))+'<div class="box">'+ix.slice(0,4).map(ixLink).join('')+'</div>'+info(tr('Una coincidencia en el índice no acredita la financiación. Comprueba presentación, indicación y edición en la fuente.','Aurkibidean agertzeak ez du finantzaketa egiaztatzen. Egiaztatu aurkezpena, indikazioa eta edizioa iturrian.'))
+ if(px.length)h+=heading(tr('Catálogo ortoprotésico · Euskadi y SNS','Ortoprotesien katalogoa · Euskadi eta OSN'),btn('showpx',tr('Abrir catálogo','Ireki katalogoa'),'textbtn'))+ortResultRows(px,term)
+ if(ix.length)h+=heading(tr('Listados de Euskadi','Euskadiko zerrendak')+' · '+ix.length,btn('showix',tr('Ver catálogo','Ikusi katalogoa'),'textbtn'))+catalogRows(ix,term,4)+info(tr('Una coincidencia en el índice no acredita la financiación. Comprueba presentación, indicación y edición en la fuente.','Aurkibidean agertzeak ez du finantzaketa egiaztatzen. Egiaztatu aurkezpena, indikazioa eta edizioa iturrian.'))
  if(list.length)h+=heading(list.length+' '+(h?tr(list.length===1?'ficha relacionada':'fichas relacionadas','fitxa lotuta'):tr(list.length===1?'ficha':'fichas','fitxa')),btn('go:guide',icon('guide',17)+label('guide'),'textbtn'))+rows(list.slice(0,limit))+more(list.length)
  h+=textMatches(term)
  if(docs.length)h+=heading(label('sources'))+'<div class="box">'+docs.map(s=>sourceItem(s)).join('')+'</div>'
@@ -144,6 +145,7 @@ function render(){
  $('#main').innerHTML=pageIntro()+`<footer><span>${icon('calendar',16)}${tr('Consulta de fuentes · 17–29 dic 2026','Iturrien kontsulta · 2026 abe 17–29')}</span>${btn('go:help',tr('Piloto pendiente de validación profesional','Proba profesionalek balioztatu gabe'),'textbtn')}</footer>`
 }
 function go(next,options={}){
+ clearTimeout(queryTimer)
  if(page==='colegiados'&&next!==page)resetDoctors()
  closeDialog();menuState(false)
  if(!options.keep){flow=null;currentCase='';calcMemo={};confirmList=''}
@@ -154,6 +156,7 @@ function go(next,options={}){
  render();scrollTo(0,0);$('#main').focus?.({preventScroll:true})
 }
 function route(){
+ clearTimeout(queryTimer)
  if(page==='colegiados')resetDoctors()
  menuState(false)
  if($('#reader').open)$('#reader').close()
@@ -202,6 +205,7 @@ function copyText(s){
 function cardText(c){let v=txt(c);return [v.q,stateText(c),...govRows(c).map(p=>p.join(" · ")),v.a,...v.steps.map((s,i)=>i+1+'. '+s),v.warn,...c.refs.map(([k,t,h])=>src[k].title+' · '+t+' '+ext(k,h)),tr('IkusMed · Piloto sin validar','IkusMed · Balioztatu gabeko proba')+' · '+reviewed(c)].join('\n\n')}
 const reasons=[['Revisar la respuesta','Berrikusi erantzuna'],['Fuente desactualizada','Iturri zaharkitua'],['Falta información','Informazioa falta da'],['Revisar traducción','Berrikusi itzulpena']]
 function dispatch(a,b){
+ if(a==='deskreset')return deskReset()
  if(a==='zone')return zoneAction(b)
  if(a==='ss')return go('seguridad',{tab:b})
  if(a==='sspick')return ssPick(b)
@@ -226,10 +230,10 @@ function dispatch(a,b){
  case 'contact':return go('dir',{filter:b})
  case 'go':return b==='catalog'?go('catalog',{tab:'ort'}):go(b)
  case 'menu':return toggleMenu()
- case 'lang':eu=b==='EU';storage.set('eu',eu);render();if(active)openCard(active,false);if(page==='home'&&term)refresh();break
+ case 'lang':clearTimeout(queryTimer);eu=b==='EU';storage.set('eu',eu);render();if(active)openCard(active,false);if(page==='home'&&term)refresh();break
  case 'open':return openCard(b)
  case 'close':return closeCard()
- case 'save':saved=saved.includes(b)?saved.filter(k=>k!==b):[b,...saved];storage.set('saved',saved);frame();if(page==='saved')render();$$('[data-a="save:'+b+'"]').forEach(el=>el.outerHTML=bookmark(b));toast(saved.includes(b)?tr('Ficha guardada','Fitxa gordeta'):tr('Quitada de guardadas','Gordetakoetatik kendua'));break
+ case 'save':saved=saved.includes(b)?saved.filter(k=>k!==b):[b,...saved];storage.set('saved',saved);frame();if(page==='saved')render();if(page==='home'&&!active&&!term.trim())deskRefresh(false,'[data-a="save:'+b+'"]');$$('[data-a="save:'+b+'"]').forEach(el=>el.outerHTML=bookmark(b));toast(saved.includes(b)?tr('Ficha guardada','Fitxa gordeta'):tr('Quitada de guardadas','Gordetakoetatik kendua'));break
  case 'clear':recents=[];render();break
  case 'copy':return copyText(cardText(byId[active]))
  case 'print':return window.print()
@@ -247,9 +251,13 @@ function dispatch(a,b){
  }
 }
 function refresh(){
+ const resultTarget=page==='home'?$('#instant'):$('#out')
+ resultTarget?.removeAttribute?.('aria-busy')
  if(page==='home'){
  $('#homebody').hidden=!!term.trim()
  $('#instant').innerHTML=term.trim()?results():''
+  const announcement=$('#searchAnnouncement')
+  if(announcement)announcement.textContent=term.trim()?(sensitive(term)&&!publicTel(term)?tr('Consulta bloqueada. Revisa el aviso de privacidad.','Kontsulta blokeatuta. Irakurri pribatutasun-oharra.'):tr('Resultados de búsqueda actualizados.','Bilaketaren emaitzak eguneratuta.')):''
  }else if(page==='mapa')$('#out').innerHTML=indexNorms()
  else if(page==='conciertos')$('#out').innerHTML=concertList()
  else if(page==='normas')$('#out').innerHTML=textResults()
@@ -257,12 +265,21 @@ function refresh(){
  else if(['results','all'].includes(page)||areas[page])$('#out').innerHTML=results()
  else updateTool()
 }
-document.addEventListener('submit',e=>{e.preventDefault();if(e.target.matches('.cnform')){loadCN();return}if(e.target.id==='search'){term=$('#query').value.trim();if(sensitive(term)&&!publicTel(term)){const warning=searchBlock(term);term='';$('#query').value='';if(page==='home'){$('#instant').innerHTML=warning;$('#homebody').hidden=true}else $('#out').innerHTML=warning;return}if(page==='home')go(term?'results':'all',{term,keep:true});else refresh()}})
+document.addEventListener('submit',e=>{e.preventDefault();if(e.target.matches('.cnform')){loadCN();return}if(e.target.id==='search'){clearTimeout(queryTimer);term=$('#query').value.trim();if(sensitive(term)&&!publicTel(term)){const warning=searchBlock(term);term='';$('#query').value='';if(page==='home'){$('#instant').innerHTML=warning;$('#homebody').hidden=true}else $('#out').innerHTML=warning;return}if(page==='home')go(term?'results':'all',{term,keep:true});else refresh()}})
 document.addEventListener('click',e=>{if(e.target.closest('.skip')){e.preventDefault();$('#main').focus();return}let el=e.target.closest('[data-a]');if(el){let [a,b]=el.dataset.a.split(':');dispatch(a,b)}else if(e.target===$('#veil'))menuState(false,true);else if(e.target===$('#modal')){let r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeCard()}})
 document.addEventListener('input',e=>{let {id,value}=e.target;if(id==='sectionQuery')return findDestination(value);if(id==='cn'){if($('#medresult'))$('#medresult').replaceChildren();cn='';return}
  if(e.target.dataset.num){if($('#verified')){numbers.verified=false;$('#verified').checked=false}numbers[id]=value;updateTool();return}
- if(['query','filter'].includes(id)){flow=null;currentCase='';limit=20;if(id==='query')term=value;else filter=value;refresh()}})
-document.addEventListener('change',e=>{const el=e.target;if(el.id.startsWith('labor'))return laborChange(el);if(el.id.startsWith('wait'))return waitChange(el.id,el.value);if(el.id==='substance'){serial++;$('#byactive').replaceChildren();return}if(el.id==='visaFilter'||el.id==='nutri'){if(el.id==='visaFilter')visibility=el.value;else nutriGroup=el.value;limit=20;refresh();return}if(el.id==='family'||el.id==='territory'){if(el.id==='family')productFamily=el.value;else kind=el.value;limit=20;refresh();return}if(el.id==='area'||el.id==='kind'){flow=null;currentCase='';if(el.id==='area')area=el.value;else kind=el.value;limit=20;refresh()}else toolChange(el)})
+ if(['query','filter'].includes(id)){flow=null;currentCase='';limit=20
+  if(id==='query'){
+   clearTimeout(queryTimer);term=value
+   if(!term.trim()||sensitive(term)){refresh();return}
+   const target=page==='home'?$('#instant'):$('#out')
+   if(page==='home'&&$('#homebody'))$('#homebody').hidden=true
+   if(target){target.setAttribute?.('aria-busy','true');target.innerHTML='<p class="search-progress" role="status">'+tr('Buscando…','Bilatzen…')+'</p>'}
+   queryTimer=setTimeout(()=>refresh(),90)
+  }else{filter=value;refresh()}
+ }})
+document.addEventListener('change',e=>{const el=e.target;if(deskChange(el))return;if(el.id.startsWith('labor'))return laborChange(el);if(el.id.startsWith('wait'))return waitChange(el.id,el.value);if(el.id==='substance'){serial++;$('#byactive').replaceChildren();return}if(el.id==='visaFilter'||el.id==='nutri'){if(el.id==='visaFilter')visibility=el.value;else nutriGroup=el.value;limit=20;refresh();return}if(el.id==='family'||el.id==='territory'){if(el.id==='family')productFamily=el.value;else kind=el.value;limit=20;refresh();return}if(el.id==='area'||el.id==='kind'){flow=null;currentCase='';if(el.id==='area')area=el.value;else kind=el.value;limit=20;refresh()}else toolChange(el)})
 document.addEventListener('keydown',e=>{if($('#reader').open)return;if(e.key==='Escape'&&document.body.classList.contains('menu'))menuState(false,true);if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'&&!active){e.preventDefault();menuState(false);if(!$('#query'))go('home');$('#query').focus()}})
 $('#modal').addEventListener('cancel',e=>{e.preventDefault();closeCard()})
 window.addEventListener('popstate',route)

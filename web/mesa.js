@@ -22,7 +22,7 @@ function shortcuts(q){
  if(/absentismo|prevalencia|incidencia|baja.*(provincia|zona|territorio|euskadi|gipuzkoa|alava|bizkaia|lurralde)|estadistica.*(baja|incapacidad| it)|datos.*baja|bajak.*datu/.test(n))actions+=jump('zonas','zonas')
  if(/colegia|colegio.*medic|registro.*profesional|buscar.*medic|medik.*bilatu|elkargo|icoma|cgcom|comgi|\bcmb\b/.test(n))actions+=jump('colegiados','colegiados')
  if((!area||area==='it')&&/calcula.*(baja|incapacidad| it)|dias de baja|baja medica|baja laboral|partes? de confirmacion|baja.*(kalkul|egun)|berrespen agiri/.test(n))actions+=btn('calc:it',icon('calc',17)+tr('Calcular una baja','Baja kalkulatu'),'mini')
- if((!area||area==='it')&&/cepross|osalan|salud laboral|enfermedad(es)? profesional|sospecha.*laboral|accidentes? (de trabajo|laboral)|laneko (osasun|istripu|gaixotasun)|lanbide gaixotasun/.test(n))actions+=btn('labor:'+(/accidente|istripu/.test(n)?'accidentes':/sospecha|susmo/.test(n)?'sospecha':'partes'),icon('it',17)+label('labor'),'mini')
+ if((!area||area==='it')&&/cepross|osalan|salud laboral|enfermedad(es)? profesional|sospecha.*laboral|accidentes? (de trabajo|laboral)|laneko (osasun|istripu|gaixotasun)|lanbide gaixotasun/.test(n))actions+=btn('labor:'+(/osalan/.test(n)?'osalan':/accidente|istripu/.test(n)?'accidentes':/sospecha|susmo/.test(n)?'sospecha':'partes'),icon('it',17)+label('labor'),'mini')
  if((!area||area==='ges')&&/listas? (de )?espera|demora|itxaron|atzerapen|espera.*(cirug|consulta|prueba)|espera quirurg/.test(n))actions+=waitLink()
  if((!area||area==='ges')&&/festivo|inhabil|jaiegun|egun baliodun|computo|plazo.*mes|recurso.*(alzada|reposicion)|dias habiles/.test(n))actions+=calendarLink()
  return actions?'<div class="actions extras">'+actions+'</div>':''
@@ -34,20 +34,7 @@ function waitTeaser(){
  '<div class="teaser-flex"><strong>'+waitNumber(r.parts[0][0][2],2)+' <small>'+tr('días','egun')+'</small></strong>'+waitSpark(points,latestWait)+'</div>'+
  '<div>'+[0,3,5].map((t,i)=>btn('waittab:'+waitTabs[i],'<span>'+waitType(i)+'</span><b>'+waitNumber(r.parts[t][0][1])+' '+(i?tr('citas','hitzordu'):tr('pacientes','paziente'))+' ›</b>','stat-link')).join('')+'</div></div></section>'
 }
-function homeBody(){
- const changes=cards.filter(c=>checksFor(c).some(k=>statusMap[k]?.changed))
- return '<div id="homebody">'+frontDoor()+
- '<div class="ss-quick">'+ssJump('tramites',label('seguridad'),'textbtn')+ssJump('contacto',tr('Teléfonos y cita','Telefonoak eta hitzordua'),'textbtn')+btn('go:zonas',icon('zonas',17)+label('zonas'),'textbtn')+'</div>'+
- '<div class="desk-grid"><section>'+heading(tr('Consultas frecuentes','Ohiko kontsultak'),btn('go:all',tr('Ver todas','Ikusi guztiak')+' →','textbtn'))+rows(hot.map(k=>byId[k]))+
- (recents.length?heading(tr('Vistas en esta sesión','Saio honetan ikusitakoak'),btn('clear',tr('Limpiar','Garbitu'),'textbtn'))+rows(recents.slice(0,4).map(k=>byId[k])):'')+
- heading(tr('Guías por tema','Gaiaren araberako gidak'))+quickPaths()+'</section>'+
- '<div>'+waitTeaser()+heading(tr('Revisión de fuentes','Iturrien berrikuspena'))+'<div class="box source-status">'+
- btn('go:colegiados',icon('colegiados',21)+'<span><b>'+label('colegiados')+'</b><small>'+tr('Nombre y número de colegiación','Izena eta elkargokide-zenbakia')+'</small></span>›')+
- btn('go:live',icon('live',21)+'<span><b>'+tr('Contrastar con el organismo','Erakundearekin egiaztatu')+'</b><small>BOE · Euskadi · CIMA · BIFIMED</small></span>›')+
- btn('go:mapa',icon('normas',21)+'<span><b>'+label('mapa')+'</b><small>'+tr('De cada norma a sus fichas','Arau bakoitzetik fitxetara')+'</small></span>›')+
- (changes.length?btn('go:live',icon('flag',20)+changes.length+tr(' fichas con posible cambio',' fitxa, balizko aldaketekin'),'urgent'):'')+
- '</div></div></div><details class="desk-more"><summary>'+tr('Más herramientas y accesos profesionales','Tresna gehiago eta profesionalentzako sarbideak')+'</summary>'+strip()+toolsPanel()+'</details></div>'
-}
+function homeBody(){return deskHome()}
 function indexNorms(){
  const words=searchWords(filter).map(w=>w==='articulo'||w==='artikulua'?'art':w)
  if(sensitive(filter))return block()

@@ -49,14 +49,4 @@ document.addEventListener('keydown',e=>{
   else if(!e.shiftKey&&e.target===els.at(-1)){e.preventDefault();els[0]?.focus()}
  }
 })
-function frontDoor(){
- const tasks=[
- ['calc:it','calc','Calcular una baja','Baja kalkulatu','Días y revisiones','Egunak eta berrikuspenak'],
- ['go:guide','guide','Consulta guiada','Kontsulta gidatua','Paso a paso','Urratsez urrats'],
- ['territorial','calendar','Plazos y festivos','Epeak eta jaiegunak','Gipuzkoa y sede vasca','Gipuzkoa eta EAEko egoitza'],
- ['go:catalog','book','Catálogos','Katalogoak','Visados y productos','Bisatuak eta produktuak'],
- ['go:der','der','Derechos del paciente','Pazientearen eskubideak','Documentación y quejas','Agiriak eta kexak'],
- ['go:labor','it','Salud laboral','Laneko osasuna','Enfermedades y accidentes','Gaixotasunak eta istripuak']
- ]
- return '<div class="desk-links direct-links">'+tasks.map(([a,i,t,u,s,v])=>btn(a,badge(i,23)+'<span><b>'+tr(t,u)+'</b><small>'+tr(s,v)+'</small></span>'+icon('down',16),'box')).join('')+'</div>'
-}
+function frontDoor(){return deskTaskGrid()}

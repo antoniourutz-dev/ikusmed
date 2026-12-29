@@ -61,7 +61,7 @@ function toolAction(a,b){
  case 'addday':if($('#holiday').value&&Number.isFinite(dateVal($('#holiday').value))&&!extraDays.includes($('#holiday').value)){extraDays.push($('#holiday').value);numbers.verified=false;render()}break
  case 'rmday':numbers.verified=false;extraDays=extraDays.filter(d=>d!==b);render();break
  case 'resetAid':answers={};render();break
- case 'wipe':if(confirm(tr('¿Borrar guardadas, tareas de revisión y comprobaciones de este navegador?','Nabigatzaile honetako fitxa gordeak, berrikuspenak eta egiaztapenak ezabatu?'))){checked={};saved=[];flags={};recents=[];cn='';statusMap={};statusLog=[];storage.set('history',[]);storage.set('control',{});storage.set('saved',[]);storage.set('flags',{});render();toast(tr('Datos locales borrados','Datu lokalak ezabatuta'))}break
+ case 'wipe':if(confirm(tr('¿Borrar guardadas, preferencias del puesto, tareas de revisión y comprobaciones de este navegador?','Nabigatzaile honetako fitxa gordeak, lan-ikuspegiaren hobespenak, berrikuspenak eta egiaztapenak ezabatu?'))){checked={};saved=[];flags={};recents=[];deskWipe();cn='';statusMap={};statusLog=[];storage.set('history',[]);storage.set('control',{});storage.set('saved',[]);storage.set('flags',{});render();toast(tr('Datos locales borrados','Datu lokalak ezabatuta'))}break
  }
 }
 function toolChange(el){

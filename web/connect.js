@@ -135,7 +135,7 @@ function drugLinks(q){
  if(!code&&!w.some(t=>meds.some(v=>norm(v.name+' '+v.active).split(' ').includes(t)&&!['pluma','comprimidos','solucion','capsulas','envase','inyectable'].includes(t))))return ''
  if(code&&index.some(x=>visaAvailable(x)&&x.term.startsWith(code)))return ''
  const rows=meds.filter(v=>code?v.cn===code:w.some(t=>norm(v.name+' '+v.active).split(' ').includes(t)))
- return heading(tr('Presentaciones · Contrastar con CIMA y BIFIMED','Aurkezpenak · Egiaztatu CIMA eta BIFIMED bidez'))+'<div class="box">'+(rows.length?rows.map(v=>btn('drug:'+v.cn,icon('far')+'<span>'+esc(v.name)+'<small>'+esc(v.active)+' · '+esc(v.edition)+'</small></span><b>CN '+v.cn+'</b>','indexrow')).join(''):btn('drug:'+code,icon('far')+tr('Comprobar el código nacional ','Egiaztatu kode nazionala ')+code,'indexrow'))+'</div>'
+ return heading(code?tr('Código nacional · Contrastar con CIMA y BIFIMED','Kode nazionala · Egiaztatu CIMA eta BIFIMED bidez'):tr('Presentaciones · Contrastar con CIMA y BIFIMED','Aurkezpenak · Egiaztatu CIMA eta BIFIMED bidez'))+'<div class="box">'+(rows.length?rows.map(v=>btn('drug:'+v.cn,icon('far')+'<span>'+esc(v.name)+'<small>'+esc(v.active)+' · '+esc(v.edition)+'</small></span><b>CN '+v.cn+'</b>','indexrow')).join(''):btn('drug:'+code,icon('far')+tr('Comprobar el código nacional ','Egiaztatu kode nazionala ')+code,'indexrow'))+'</div>'
 }
 const presentBool=x=>x==null?tr('Sin dato','Daturik ez'):x?tr('Sí','Bai'):tr('No','Ez')
 async function loadCN(){

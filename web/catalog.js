@@ -74,7 +74,8 @@ function ortCatalog(){
  const q=norm(filter).replace(/^codigo (antiguo )?/,'')
  const words=q.split(' ').filter(w=>!['de','del','la','y','para','las','el','con','los'].includes(w)).map(w=>({'sillas':'silla','audifonos':'audifono','andadores':'andador','muletas':'muleta','medias':'media','guantes':'guante'}[w]||w))
  const eligible=p=>!visibility||variants(p,kind).some(r=>(checkRow(r,p)||!r.visa?'?':r.visa)===visibility)||visibility==='?'&&!variants(p,kind).length
- const list=products.filter(v=>inDoc(v,kind)&&(!productFamily||v.family[0]===productFamily)&&eligible(v)&&(!q||ortMatch(v,q,words)))
+ let list=products.filter(v=>inDoc(v,kind)&&(!productFamily||v.family[0]===productFamily)&&eligible(v)&&(!q||ortMatch(v,q,words)))
+ if(q)list=exactFirst(list,ortExact,q)
  return resultHead(list.length)+(list.length?'<div class="box code-table"><div class="code-head"><b>'+tr('Tipo y código anterior','Mota eta aurreko kodea')+'</b><b>'+tr('Visado','Bisatua')+'</b><b>'+tr('Máx. público vasco','Euskal gehienekoa')+'</b><b>IMF · SNS</b></div>'+list.slice(0,limit).map(v=>codeRow(v,kind)).join('')+'</div>'+more(list.length):emptyCatalog())+
  '<p class="meta">'+tr('Edición de consulta · 18/12/2026. 833 tipos SNS y 7 códigos de reparación. Las cantidades corresponden a tablas diferentes. Abre la ficha para comprobar cada variante.','Kontsulta · 2026/12/18. 833 OSN mota eta 7 konponketa kode. Zenbatekoak taula desberdinetakoak dira. Ireki fitxa aldaerak ikusteko.')+'</p>'+
  '<div class="actions">'+quickCard('ort-catalogo',tr('Cómo leer los importes','Zenbatekoak ulertu'))+btn('storetown:',tr('Establecimientos','Establezimenduak'),'mini')+btn('contact:ortoprotesis',icon('tel',16)+tr('Contactos','Kontaktuak'),'mini')+'</div>'+heading(tr('Criterios de revisión','Egiaztapen irizpideak'))+info(docGuide(kind))+rows(['ort-linf','ort-miembros','ort-ec','ort-renovar','ort-convenio'].map(id=>byId[id]))+controlLine('gv/ins')+originals(['adapt','linf','mi','ms','adaptEU','ort1'].map(k=>sourceBtn(k)).join(''))
@@ -84,7 +85,7 @@ function codeRow(v,k){
  const old=[...new Set(rr.map(r=>r.old).filter(Boolean))].join(' / ')
  const check=rr.some(r=>checkRow(r,v))
  const amount=check?tr('Revisar','Egiaztatu'):rr.length>1?tr('Ver variantes','Aldaerak'):rr[0]?.amounts?.length?cur(rr[0].amounts[2]):rr[0]?.sp?'S/P':'—'
- return btn('product:'+v.code,'<span><b>'+v.code+'</b> '+esc(pname(v))+'<small>'+esc(tr(...v.family))+(old?' · '+tr('Ant. ','Aurr. ')+esc(old):'')+'</small></span><span><em>'+tr('Visado','Bisatua')+' </em>'+(!rr.length?'—':vv.length===1?visaText(vv[0]):tr('Variable','Aldakorra'))+'</span><span><em>'+tr('Máx. público','Gehienekoa')+' </em>'+amount+'</span><span><em>SNS </em>'+(v.source==='ort1'?ceiling(v):'—')+'</span>','code-row')
+ return btn('product:'+v.code,'<span><b>'+v.code+'</b> '+esc(pname(v))+'<small>'+esc(tr(...v.family))+(old?' · '+tr('Ant. ','Aurr. ')+esc(old):'')+(filter&&ortExact(v,filter)?' · '+tr('Código exacto','Kode zehatza'):'')+'</small></span><span><em>'+tr('Visado','Bisatua')+' </em>'+(!rr.length?'—':vv.length===1?visaText(vv[0]):tr('Variable','Aldakorra'))+'</span><span><em>'+tr('Máx. público','Gehienekoa')+' </em>'+amount+'</span><span><em>SNS </em>'+(v.source==='ort1'?ceiling(v):'—')+'</span>','code-row')
 }
 function variantNotes(r){
  if(r.doc==='adapt')return notePanel(r)
@@ -122,16 +123,46 @@ function productDetail(v,start){
  '<div class="actions">'+quickCard('ort-ec')+quickCard('ort-renovar')+'</div>'+originals(original+sourceBtn('ort1','BOE · Anexo VI','#anvi:~:text='+encodeURIComponent(v.code)))+'</article>'
 }
 function indexedRow(x){
- const meta=x.cn?[x.company,x.group]:[x.atc,...(x.brands||[]),tr('p. ','or. ')+x.page,x.groups?.length>1?x.groups.length+tr(' grupos',' talde'):'']
+ const meta=x.cn?[tr('Dietético · Euskadi','Dietetikoa · Euskadi'),x.company,x.group]:[tr('Visados · Euskadi','Bisatuak · Euskadi'),x.atc,...(x.brands||[]),tr('p. ','or. ')+x.page,x.groups?.length>1?x.groups.length+tr(' grupos',' talde'):'']
  return btn('ix:'+index.indexOf(x),icon(x.cn?'pro':'far',19)+'<span>'+esc(x.cn?x.cn+' · '+x.pack:x.term)+'<small>'+esc(meta.filter(Boolean).join(' · ')||src[x.source].title)+'</small></span><b>›</b>','indexrow')
+}
+function catalogExact(x,q){
+ const n=norm(q).replace(/^(?:cn|kn|atc|codigo nacional|kode nazionala) /,'')
+ if(!n)return false
+ if(x.cn&&x.cn===n)return true
+ if([x.term,x.atc,...(x.brands||[])].some(v=>typeof v==='string'&&norm(v)===n))return true
+ if(/^\d{6}$/.test(n)&&x.source==='far-list'){const code=new RegExp('(?:^|\\s)CN[\\s:.]*'+n+'(?:$|\\D)','i');return (x.groups||[]).some(g=>g.packs.some(p=>code.test(p)))}
+ return false
+}
+function ortExact(x,q){
+ const clean=n=>norm(n).replaceAll(' ','')
+ const code=clean(norm(q).replace(/^(?:codigo(?: antiguo)?|kode(?: zaharra)?) /,''))
+ if(!code)return false
+ if(x.codePart===code)return true
+ return x.local.some(r=>r.old?.split(' / ').some(v=>clean(v)===code))
+}
+function exactFirst(items,fn,q){
+ return items.map((x,i)=>({x,i,exact:fn(x,q)})).sort((a,b)=>Number(b.exact)-Number(a.exact)||a.i-b.i).map(v=>v.x)
+}
+function ortResultRows(items,query,max=3){
+ const list=items.slice(0,max),exact=list.filter(x=>ortExact(x,query)),related=list.filter(x=>!ortExact(x,query))
+ const group=(title,rows)=>rows.length?'<div class="match-label">'+title+'</div><div class="box">'+rows.map(prodrow).join('')+'</div>':''
+ return group(tr('Código exacto','Kode zehatza'),exact)+group(tr('Coincidencias relacionadas','Lotutako emaitzak'),related)
+}
+function catalogRows(items,query,max=limit){
+ const list=items.slice(0,max)
+ if(!query.trim())return '<div class="box">'+list.map(indexedRow).join('')+'</div>'
+ const exact=list.filter(x=>catalogExact(x,query)),related=list.filter(x=>!catalogExact(x,query))
+ const group=(title,rows)=>rows.length?'<div class="match-label">'+title+'</div><div class="box">'+rows.map(indexedRow).join('')+'</div>':''
+ return group(tr('Coincidencia exacta de búsqueda','Bilaketaren bat-etortze zehatza'),exact)+group(tr('Coincidencias relacionadas','Lotutako emaitzak'),related)
 }
 function indexedCatalog(){
  const words=norm(filter).split(' ').filter(t=>t&&!['de','del','la','para','visado','codigo'].includes(t))
  if(sensitive(filter))return block()
  if(tab==='far'&&!visaState.ok)return visaNotice()
- const rows=index.filter(x=>x.source===tab+'-list'&&(!nutriGroup||x.group===nutriGroup)&&words.every(w=>x.search.includes(w)||x.criteria?.includes(w)))
- if(tab==='far'&&words.length)rows.sort((a,b)=>Number(words.every(w=>b.search.includes(w)))-Number(words.every(w=>a.search.includes(w))))
- return (tab==='far'?visaNotice():'')+resultHead(rows.length)+(tab==='far'?'<p class="meta">'+tr('Busca por marca, presentación, ATC, especialidad o requisito.','Bilatu marka, aurkezpena, ATC, espezialitatea edo baldintza.')+'</p>':'')+(rows.length?'<div class="box">'+rows.slice(0,limit).map(indexedRow).join('')+'</div>'+more(rows.length):emptyCatalog())+
+ let rows=index.filter(x=>x.source===tab+'-list'&&(!nutriGroup||x.group===nutriGroup)&&(catalogExact(x,filter)||words.every(w=>x.search.includes(w)||x.criteria?.includes(w))))
+ if(words.length)rows=exactFirst(rows,catalogExact,filter)
+ return (tab==='far'?visaNotice():'')+resultHead(rows.length)+(tab==='far'?'<p class="meta">'+tr('Busca por marca, presentación, ATC, especialidad o requisito.','Bilatu marka, aurkezpena, ATC, espezialitatea edo baldintza.')+'</p>':'')+(rows.length?catalogRows(rows,filter,limit)+more(rows.length):emptyCatalog())+
  info(tr('Listado de Euskadi de '+(tab==='far'?visaEditionDate():'01/12/2026')+'. Abre la ficha para comprobar los datos y las condiciones disponibles. La financiación requiere valorar cada caso.','Euskadiko '+(tab==='far'?visaManifest.edition.replaceAll('-','/'):'2026/12/01')+'eko zerrenda. Ireki fitxa datuak eta eskuragarri dauden baldintzak ikusteko. Finantzaketa kasuan kasu baloratu behar da.'))+controlLine('gv/med')+originals(sourceBtn(tab+'-list')+sourceBtn('far-gv'))
 }
 function itemDetails(x){
