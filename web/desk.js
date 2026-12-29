@@ -1,6 +1,7 @@
 'use strict'
 // A local view preference, never authentication or authorization. Only predefined IDs are persisted.
 const deskTasks=[
+ ['novedades','nw:start','review','Novedades y cambios','Berrikuntzak eta aldaketak','Fuentes y redacciones','Iturriak eta idazketak'],
  ['atencion','aw:start','lists','Atención administrativa','Administrazio-arreta','Guiones y trámites','Gidoiak eta izapideak'],
  ['it','calc:it','calc','Calcular una baja','Baja kalkulatu','Hitos y revisiones','Mugarriak eta berrikuspenak'],
  ['visado','visa:start','far','Visado farmacéutico','Farmazia-bisatua','CN, fuentes y documentación','KN, iturriak eta agiriak'],
@@ -63,7 +64,7 @@ function deskAlerts(){
  const note=changed?tr('Revisa el documento antes de actuar.','Begiratu agiria jardun aurretik.'):tr('No acredita vigencia.','Ez du indarraldia egiaztatzen.')
  return '<section class="work-alert'+(changed||!visaState.ok?' attention':'')+'" aria-label="'+tr('Estado de fuentes','Iturrien egoera')+'">'+
  '<div class="work-alert-text">'+icon(changed||!visaState.ok?'flag':'shield',20)+'<span><b>'+esc(title)+'</b><small>'+note+'</small></span></div><div class="work-alert-actions">'+
- btn('go:live',tr('Comprobar','Egiaztatu'),'mini')+
+ btn('nw:start',tr('Novedades','Berrikuntzak'),'mini')+btn('go:live',tr('Comprobar','Egiaztatu'),'mini')+
  (marked?btn('go:review',marked+' '+tr(marked===1?'revisión propia':'revisiones propias',marked===1?'norberaren berrikuspen':'norberaren berrikuspen'),'mini'):'')+'</div></section>'
 }
 function deskHome(){

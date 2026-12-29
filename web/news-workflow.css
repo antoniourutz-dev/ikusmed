@@ -1,0 +1,29 @@
+#news-workflow .nw-block{margin:14px 0;padding:clamp(14px,2vw,24px);min-width:0}
+.nw-block h2{margin:6px 0 10px}
+.nw-block h3{margin:13px 0 8px}
+.nw-block h4{margin:10px 0 5px}
+.nw-block p{color:#416176;font-size:.94rem;line-height:1.45;overflow-wrap:anywhere}
+.nw-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}
+.nw-kpi{padding:12px;background:white;border:1px solid #d5e4e6;border-radius:12px;min-width:0}
+.nw-kpi strong{display:block;color:#07695e;font-size:clamp(1.3rem,3vw,2rem);line-height:1.2}
+.nw-kpi span{display:block;color:#436071;font-size:.84rem;margin-top:5px;line-height:1.3}
+.nw-kpi.alert{background:#fffaed;border-color:#e2c48c}
+.nw-kpi.alert strong{color:#8e5c11}
+.nw-news{display:grid;gap:12px;margin:14px 0}
+.nw-news-card{margin:0;padding:16px}
+.nw-date{display:inline-block;background:#e9f4f3;color:#276559;border-radius:8px;padding:5px 9px;font-size:.82rem;font-weight:650}
+.nw-compare-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0;min-width:0}
+.nw-compare-grid>div{border:1px solid #d8e5e8;border-radius:10px;padding:12px;min-width:0;overflow-wrap:anywhere;background:#f8fbfc}
+.nw-compare-grid .localref{margin:0}
+.nw-compare-grid p{margin:6px 0}
+.nw-affected{display:grid;gap:7px;margin:12px 0}
+.nw-affected>div{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid var(--border);padding-bottom:7px;min-width:0}
+.nw-affected .row-review{font-size:.77rem;flex:0 1 36%;min-width:0;text-align:right}
+.nw-diff.removed{background:#fff5f1;border-color:#ecd0c3}
+.nw-diff.added{background:#effaf4;border-color:#bfdec9}
+.nw-diff p{border-top:1px solid #d6e0e0;padding-top:7px;white-space:pre-wrap}
+#news-workflow select{max-width:100%;min-width:0;width:100%;text-overflow:ellipsis}
+#news-workflow .articleBody{white-space:pre-wrap;overflow-wrap:anywhere}
+#news-workflow .nw-block details{margin:10px 0}
+@media(max-width:820px){.nw-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.nw-compare-grid{grid-template-columns:minmax(0,1fr)}.nw-affected>div{display:block}.nw-affected .row-review{display:block;text-align:left;margin-top:5px}}
+@media(max-width:480px){.nw-news-card{padding:13px}.nw-kpi{padding:10px}.nw-kpi span{font-size:.8rem}}

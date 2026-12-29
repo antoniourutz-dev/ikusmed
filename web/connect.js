@@ -87,7 +87,7 @@ function controlLine(k){
 }
 function remoteArticle(id,h){
  let k=id+'/'+h.slice(1)
- return '<div class="articleResult">'+btn('article:'+k,icon('book',16)+'BOE · '+boeId(id)+' · Art. '+(id==='lopd'&&h==='#a1-6'?'14':h.slice(2))+' · '+tr('Consultar texto','Kontsultatu testua'),'mini')+'<div data-art="'+k+'" aria-live="polite"></div></div>'
+ return '<div class="articleResult">'+btn('article:'+k,icon('book',16)+'BOE · '+boeId(id)+' · Art. '+(id==='lopd'&&h==='#a1-6'?'14':h.slice(2))+' · '+tr('Consultar texto','Kontsultatu testua'),'mini')+btn('nw:article-'+k,tr('Comparar redacciones','Idazketak alderatu'),'mini')+'<div data-art="'+k+'" aria-live="polite"></div></div>'
 }
 function remoteFor(c){
  const ks=checksFor(c),arts=c.refs.filter(([id,t,h])=>boeId(id)&&/^#a\d+(?:-\d+)?$/.test(h))
@@ -96,20 +96,20 @@ function remoteFor(c){
 }
 function repaint(k){$$('[data-check="'+k+'"]').forEach(el=>el.innerHTML=flash(k))}
 async function checkRemote(k){
- if(statusMap[k]?.pending)return
- const prev=statusMap[k]||{};statusMap[k]={...prev,pending:true};repaint(k)
+ if(!allControls().includes(k)||statusMap[k]?.pending)return
+ const prev=statusMap[k]||{};statusMap[k]={...prev,pending:true};repaint(k);nwRefreshControl()
  const pendingEntry=statusMap[k],res=await live(k)
  if(pendingEntry!==statusMap[k])return
- if(res.error)statusMap[k]={...prev,failure:res}
+ const observation=!res.error?nwObservation(res.value,res.checkedAt,res.cached):null
+ if(res.error||!observation||k.startsWith('boe/')&&res.value.id!==boeId(k.slice(4))||k.startsWith('gv/')&&(!Array.isArray(res.value.edition)||res.value.edition.some(x=>!nwFilename(x))))statusMap[k]={...prev,failure:{error:res.error||'format'},failureAt:new Date().toISOString()}
  else{
- const {updated,edition,repealed,expired,annulled}=res.value,signal=[updated,...(edition||[]),repealed||'',expired||'',annulled||''].join('|')
- const changed=!!(prev.changed||prev.signal&&prev.signal!==signal||updated>(k==='gv/wait'?'2026-12-01':cutOff)||[repealed,expired,annulled].includes('S'))
- statusMap[k]={updated,edition,signal,changed,checkedAt:res.checkedAt,cached:res.cached}
- if(prev.signal!==signal)statusLog=[{k,when:res.checkedAt,updated,changed},...statusLog].slice(0,200)
- storage.set('history',statusLog)
+  const result=nwCompareReading(k,prev,observation);statusMap[k]=result.state
+  if(result.event)statusLog=[result.event,...statusLog].slice(0,200)
+  storage.set('history',statusLog)
  }
+
  storage.set('control',Object.fromEntries(Object.entries(statusMap).map(([k,{pending,...x}])=>[k,x])))
- repaint(k);$$('[data-card-review]').forEach(el=>{const c=byId[el.dataset.cardReview];if(c&&checksFor(c).includes(k))el.outerHTML=cardReviewLine(c)});if(k==='gv/med')$$('[data-visa-status]').forEach(el=>el.innerHTML=visaStatusContent());if(active&&checksFor(byId[active]).includes(k))$('#modal .state').outerHTML=statusTag(byId[active])
+ repaint(k);$$('[data-card-review]').forEach(el=>{const c=byId[el.dataset.cardReview];if(c&&checksFor(c).includes(k))el.outerHTML=cardReviewLine(c)});if(k==='gv/med')$$('[data-visa-status]').forEach(el=>el.innerHTML=visaStatusContent());if(active&&checksFor(byId[active]).includes(k))$('#modal .state').outerHTML=statusTag(byId[active]);nwRefreshControl()
 }
 const makeNom=cn=>'https://www.sanidad.gob.es/farmacia/nomenclator.do?metodo=verDetalle&prod='+cn
 const makeBif=cn=>'https://www.sanidad.gob.es/farmacia/medicamentos.do?cn='+cn+'&metodo=verDetalle'
@@ -164,7 +164,7 @@ async function loadCN(){
  }))
 }
 function connectionPage(){
- return '<div class="box pad">'+cnPanel()+substancePanel()+'<div class="actions">'+btn('visa:start',tr('Circuito de visado','Bisatuaren ibilbidea'),'mini')+'</div></div>'+heading(tr('Control de fuentes','Iturrien kontrola'),btn('batch',tr('Comprobar principales','Egiaztatu nagusiak'),'primary'))+
+ return '<div class="box pad">'+cnPanel()+substancePanel()+'<div class="actions">'+btn('visa:start',tr('Circuito de visado','Bisatuaren ibilbidea'),'mini')+'</div></div>'+heading(tr('Control de fuentes','Iturrien kontrola'),btn('batch',tr('Comprobar principales','Egiaztatu nagusiak'),'primary'))+'<div class="actions">'+btn('nw:start',tr('Novedades y comparación de artículos','Berrikuntzak eta artikuluen alderaketa'),'mini')+'</div>'+
  '<p class="meta">'+tr('Consulta a demanda. Cada lectura se compara con una fecha de referencia (01/12/2026 para listas de espera y 17/12/2026 para el resto) y con la anterior de este navegador. La actualización de una norma puede afectar a otros artículos. Las fichas no se reescriben automáticamente.','Eskatu ahala kontsultatzen da. Irakurketak erreferentzia-datarekin (2026/12/01 itxarote-zerrendetarako eta 2026/12/17 gainerakoetarako) eta nabigatzaile honetako aurrekoarekin alderatzen dira. Aldaketek beste artikulu batzuei eragin diezaiekete. Fitxak ez dira automatikoki aldatzen.')+'</p><div id="batchout" role="status"></div><div class="box station">'+primaryControls.map(controlLine).join('')+'</div><div id="impacts"></div><details><summary>'+tr('Otras disposiciones del BOE','BOEko beste xedapen batzuk')+' · '+(allControls().length-primaryControls.length)+'</summary>'+allControls().filter(k=>!primaryControls.includes(k)).map(controlLine).join('')+'</details>'+
  '<details><summary>'+tr('Historial de cambios en este navegador','Nabigatzaile honetako aldaketen historia')+'</summary><div id="controlhistory">'+historyPanel()+'</div></details>'+heading(label('sources'))+portalBar()
 }

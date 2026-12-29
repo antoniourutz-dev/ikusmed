@@ -41,7 +41,7 @@ const contacts=[
  search:norm([type==='ss'?'':region,...contactTypes[type],address,town,osi,mail?.startsWith('im')?mail:'',tels].join(' '))
 }))
 const telDigits=t=>t.trim().replace(/^(?:\+34|0034)/,'').replace(/[ .-]/g,'')
-const publicTel=s=>/^([+0-9 .-]+)$/.test(s)&&contacts.some(c=>c.nums.includes(telDigits(s.trim())))
+const publicTel=s=>/^([+0-9 .-]+)$/.test(s)&&(contacts.some(c=>c.nums.includes(telDigits(s.trim())))||oskPublicTel(s))
 function matchContacts(s,region=''){
  const query=norm(s).replace(/\brenteria\b/g,'errenteria').replace('guipuzcoa','gipuzkoa').replace('alava','araba').replace('vizcaya','bizkaia')
  const words=query.replace(/voluntades anticipadas/g,'dva').split(' ').filter(w=>w.length>1&&!/^(del?|la|para|con|los|las|un|una|es|el|en|debo|al|telefono\w*|tel|telefonico|correo|electronico|contacto\w*|directorio|numero|direccion|oficina\w*|horario|llamar|donde|cual|que|bulego\w*|helbide\w*|inspeccion|medica|ikuskaritza|medikoa|busco|necesito)$/.test(w))
@@ -73,8 +73,8 @@ function phones(){
 }
 const isPhoneQuery=s=>publicTel(s)||/\b(telefono\w*|tel|llamar|contacto\w*|direccion|correo|centralita|directorio|horario|bulego\w*|helbide\w*)\b/.test(norm(s))
 function phoneResults(s){
- const cs=matchContacts(s)
- return heading(label('dir'),btn('go:dir',tr('Todos los contactos','Kontaktu guztiak'),'textbtn'))+grid(cs.slice(0,3))
+ const cs=oskGlobalMatch(s).length&&!publicTel(s)?[]:matchContacts(s)
+ return (cs.length?heading(label('dir'),btn('go:dir',tr('Todos los contactos','Kontaktu guztiak'),'textbtn'))+grid(cs.slice(0,3)):'')+oskResults(s)
 }
 const vaQuery=s=>/\b(dva|voluntades|testamento vital|instrucciones previas|aurretiazko borondate\w*)\b/.test(norm(s))
 function vaPage(){

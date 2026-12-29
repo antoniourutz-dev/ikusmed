@@ -29,13 +29,13 @@ const sections=()=>({
  seguridad:[['tramites',tr('Trámites y guía','Izapideak eta gida')],['contacto',tr('Contacto y cita','Kontaktua eta hitzordua')],['subsidio',tr('Calcular subsidio','Kalkulatu subsidioa')]],
  zonas:[['territorios',tr('Territorios vascos','Euskal lurraldeak')],['ccaa',tr('Comunidades','Autonomia-erkidegoak')],['perfil',tr('Perfil y sector','Profila eta sektorea')]],
  calc:[['it',tr('Bajas médicas','Baja medikoak')],['local',tr('Plazos y festivos','Epeak eta jaiegunak')],['deadline',tr('Contar días','Egunak zenbatu')],['ort',label('ort')],['aid',tr('Copago 2026','Koordainketa 2026')]],
- dir:[['offices',tr('Inspección médica','Ikuskaritza medikoa')],['stores',tr('Ortopedias conveniadas','Itunpeko ortopediak')]],
+ dir:[['offices',tr('Inspección médica','Ikuskaritza medikoa')],['osakidetza','Osakidetza'],['stores',tr('Ortopedias conveniadas','Itunpeko ortopediak')]],
  catalog:[['ort',label('ort')],['far',tr('Visados','Bisatuak')],['pro',tr('Dietéticos','Dietetikoak')]]
 })
 function resetTool(o={}){
  if(page==='zonas'){zones=zoneState();if(!o.tab||o.tab==='territorios')zones.row='2'}
  if(page==='seguridad')ssCategory='alta'
- productFamily=''
+ productFamily='';oskType='';oskOSI=''
  let opts=sections()[page]||[]
  tab=opts.find(t=>t[0]===o.tab)?.[0]||opts[0]?.[0]||''
  task=o.task||'';guideArea=o.guide||'';routeKey='';outcome='';product=o.product||'';numbers={};answers={};extraDays=[]
@@ -67,6 +67,7 @@ function toolAction(a,b){
 function toolChange(el){
  if(itContextChange(el))return
  const {id,value}=el
+ if(page==='dir'&&tab==='osakidetza'&&['oskType','oskOSI'].includes(id)){if(id==='oskType')oskType=value;else oskOSI=value;limit=20;updateTool();return}
  if(id==='duration'){if(numbers.duration!==value)delete numbers.demo;numbers.duration=value;if(['','tiny'].includes(value))delete numbers.last;render();$('#duration').focus({preventScroll:true});return}
  if(['period','channel','homeTown','officeTown'].includes(id)){
   if(id==='period')delete numbers.amount
@@ -104,7 +105,7 @@ function toolView(){
  case 'tools':return '<div class="toolgrid">'+toolsPanel()+'</div>'+heading(tr('Accesos directos','Lasterbideak'))+'<div class="actions">'+btn('go:aid',tr('Comprobar copago 2026','Egiaztatu 2026ko koordainketa'),'mini')+['it6','far-cima','far-bif','rei4','cen4'].map(id=>sourceBtn(id)).join('')+'</div>'
  case 'guide':return flow?flowView():quickPaths()+guide()
  case 'live':return connectionPage()
- case 'dir':return tabnav()+'<div class="actions">'+ssJump('contacto',tr('Seguridad Social y cita','Gizarte Segurantza eta hitzordua'))+jump('colegiados','colegiados')+'</div>'+'<div class="controls">'+input('filter',tab==='offices'?tr('Servicio, municipio o teléfono público','Zerbitzua, udalerria edo telefono publikoa'):tr('Establecimiento o municipio','Establezimendua edo udalerria'),filter)+(tab==='offices'?dirControls():select('territory',[['',tr('Todos los territorios','Lurralde guztiak')],['Araba','Araba / Álava'],['Bizkaia','Bizkaia'],['Gipuzkoa','Gipuzkoa']],kind))+'</div><div id="out">'+directory()+'</div>'
+ case 'dir':return tabnav()+(tab==='osakidetza'?oskControls()+'<div id="out" aria-live="polite">'+directory()+'</div>':'<div class="actions">'+ssJump('contacto',tr('Seguridad Social y cita','Gizarte Segurantza eta hitzordua'))+jump('colegiados','colegiados')+'</div>'+'<div class="controls">'+input('filter',tab==='offices'?tr('Servicio, municipio o teléfono público','Zerbitzua, udalerria edo telefono publikoa'):tr('Establecimiento o municipio','Establezimendua edo udalerria'),filter)+(tab==='offices'?dirControls():select('territory',[['',tr('Todos los territorios','Lurralde guztiak')],['Araba','Araba / Álava'],['Bizkaia','Bizkaia'],['Gipuzkoa','Gipuzkoa']],kind))+'</div><div id="out">'+directory()+'</div>')
  case 'catalog':return tabnav()+(catalogItem?catalogEntry():catalogHeader()+'<div id="out">'+catalog()+'</div>')
  case 'calc':return tabnav()+(tab==='local'?localCalendar():tab==='aid'?aid():calculator())
  case 'aid':return aid()
@@ -126,6 +127,7 @@ const office=([town,osi,address,phone,mail])=>`<div class="box office"><div><str
 const storeRow=o=>'<div class="box office"><div><strong>'+esc(o.name||o.listing)+'</strong><small>'+esc([o.address,o.zip,o.town,o.region].filter(Boolean).join(' · '))+'</small></div><b>'+esc(o.category)+'</b></div>'
 function directory(){
  if(tab==='offices')return phones()
+ if(tab==='osakidetza')return oskDirectory()
  if(sensitive(filter))return block()
  const q=norm(filter).replace(/\brenteria\b/g,'errenteria').replace('guipuzcoa','gipuzkoa').replace('alava','araba').replace('vizcaya','bizkaia')
  const list=stores.filter(x=>(!kind||x.region===kind)&&q.split(' ').every(w=>norm([x.town,x.name,x.address,x.listing,x.zip,x.category,x.region].join(' ')).includes(w)))
@@ -226,7 +228,7 @@ function monitors(){
 function reviews(){
  const list=Object.keys(flags),due=cards.filter(c=>today()>calendarLimit(c)||checksFor(c).some(k=>statusMap[k]?.changed))
  return info(tr('Las tareas quedan en este navegador. Exporta el listado para trasladarlo a quien corresponda por el canal autorizado. Cerrar una tarea no modifica ni valida la ficha.','Zereginak nabigatzaile honetan gordetzen dira. Esportatu zerrenda eta helarazi arduradunari baimendutako bidea erabiliz. Zeregina ixteak ez du fitxa aldatzen edo balioztatzen.'))+
- heading(tr('Avisos de vigencia','Indarraldi-oharrak')+' · '+due.length,btn('go:live',tr('Comprobar fuentes','Egiaztatu iturriak'),'mini'))+
+ heading(tr('Avisos de vigencia','Indarraldi-oharrak')+' · '+due.length,btn('go:live',tr('Comprobar fuentes','Egiaztatu iturriak'),'mini'))+'<div class="actions">'+btn('nw:start',tr('Panel de novedades y cambios','Berrikuntza eta aldaketen panela'),'mini')+'</div>'+
  (due.length?'<details><summary>'+tr('Ver fichas con cambios detectados o revisión vencida','Aldaketak edo berrikuspen-epea amaituta dituzten fitxak')+'</summary>'+rows(due)+'</details>':info(tr('Sin avisos registrados. Comprueba las fuentes para detectar cambios.','Ez dago oharrik. Egiaztatu iturriak aldaketak antzemateko.')))+
  heading(tr('Tareas pendientes','Egiteke daudenak')+' · '+list.length,list.length?btn('export',tr('Exportar CSV','Esportatu CSV'),'mini'):'')+
  (list.length?list.map(k=>'<div class="box review">'+row(byId[k])+'<div class="section"><span>'+tr(...reasons[flags[k].reason])+' · '+flags[k].date+'</span>'+btn('unflag:'+k,tr('Cerrar tarea','Itxi zeregina'),'mini')+'</div></div>').join(''):info(tr('Puedes señalar una respuesta incompleta desde el final de cada ficha.','Fitxa bakoitzaren amaieran jakinarazi dezakezu erantzuna osatu gabe dagoela.')))+
