@@ -65,8 +65,9 @@ function toolAction(a,b){
  }
 }
 function toolChange(el){
+ if(itContextChange(el))return
  const {id,value}=el
- if(id==='duration'){numbers.duration=value;if(['','tiny'].includes(value))delete numbers.last;render();$('#duration').focus({preventScroll:true});return}
+ if(id==='duration'){if(numbers.duration!==value)delete numbers.demo;numbers.duration=value;if(['','tiny'].includes(value))delete numbers.last;render();$('#duration').focus({preventScroll:true});return}
  if(['period','channel','homeTown','officeTown'].includes(id)){
   if(id==='period')delete numbers.amount
   numbers[id]=value

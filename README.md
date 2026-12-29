@@ -202,3 +202,31 @@ Edición local del listado: 01/12/2026. La validación técnico-clínica y
 lingüística con profesionales responsables sigue pendiente. Los escenarios
 automatizados son sintéticos y comprueban navegación, controles y prudencia,
 no decisiones clínicas.
+
+### P2 · piloto de incapacidad temporal (segundo circuito)
+
+Se amplía `#calc/it`, no se crea una calculadora paralela. El usuario puede
+contar días naturales sin confirmar el régimen. La proyección de los hitos
+365/545 y de las confirmaciones exige seleccionar proceso ordinario;
+los días previos solo se suman tras confirmar que ya están reconocidos
+en el mismo proceso. Cambiar la fecha de baja o el número de días previos
+invalida esa confirmación. Los casos especiales y de observación, las fechas
+anteriores a junio de 2023, las posibles modificaciones de las fuentes y
+la revisión vencida quedan en modo de cómputo sin proyección normativa.
+
+El contexto no identificable permite elegir seguimiento, alta/propuesta,
+recaída o determinación de contingencia. El resultado distingue el día 365,
+la posible prórroga, el máximo ordinario y la prolongación excepcional de
+efectos. Explica competencia a contrastar, documentación, informes y tipos
+de plazos; deriva a la consulta guiada ya existente para identificar el
+acto específico. No calcula una fecha límite de impugnación por los días
+de baja, ni determina altas, recaídas, reconocimiento o cuantías.
+
+Fuentes contrastadas el 29/12/2026: [LGSS arts. 169, 170 y 174](https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724#a169),
+[RD 625/2014 arts. 2–5](https://www.boe.es/buscar/act.php?id=BOE-A-2014-7684#a2),
+[RD 1430/2009 arts. 3–6](https://www.boe.es/buscar/act.php?id=BOE-A-2009-15442#a3) y
+[RDL 31/2026](https://www.boe.es/buscar/doc.php?id=BOE-A-2026-21872).
+Pruebas sintéticas de fechas límite, revisión de partes, cambio de año,
+casos especiales, fechas históricas, días previos, régimen y cambio de fuente.
+Las fechas y las elecciones se mantienen en memoria de la sesión, sin enviar
+ningún dato de caso al servidor. Piloto pendiente de validación profesional.

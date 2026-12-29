@@ -175,6 +175,44 @@ for(const [duration,a,b] of [['short','2024-01-08','2024-01-18'],['medium','2024
  assert.equal(caseIT({duration,last:'2024-01-04'}).invalidLast,true)
  assert.equal(caseIT({duration,last:'2023-12-31'}).invalidLast,true)
 }
+// P2 IT: documented ordinary status is explicit; dates alone cannot select a procedure.
+const ordinaryIT={itRegime:'ordinary',itRisk:'common',itManager:'sps',itTask:'follow',start:'2026-01-01',asOf:'2026-01-30',previous:0}
+assert.equal(itGate(ordinaryIT,sickClock(ordinaryIT)).length,0)
+assert.equal(itChronoPhase(sickClock({...ordinaryIT,asOf:'2026-12-31'})),'limit365')
+assert.equal(itChronoPhase(sickClock({...ordinaryIT,asOf:'2027-01-01'})),'after')
+assert.equal(itChronoPhase(sickClock({...ordinaryIT,asOf:'2027-06-29'})),'limit545')
+assert.equal(itChronoPhase(sickClock({...ordinaryIT,asOf:'2027-06-30'})),'beyond')
+assert(itGate({...ordinaryIT,itRegime:''},sickClock(ordinaryIT)).includes('regime'))
+assert(itGate({...ordinaryIT,itRegime:'special'},sickClock(ordinaryIT)).includes('regime'))
+const historicalIT={...ordinaryIT,start:'2022-01-01',asOf:'2022-01-30'}
+assert(itGate(historicalIT,sickClock(historicalIT)).includes('historical'))
+const priorIT={...ordinaryIT,previous:320};assert(itGate(priorIT,sickClock(priorIT)).includes('prior'))
+assert(!itGate({...priorIT,itPrior:'yes'},sickClock(priorIT)).includes('prior'))
+const previousITStatus=statusMap['boe/it1'];statusMap['boe/it1']={changed:true}
+assert(itGate(ordinaryIT,sickClock(ordinaryIT)).includes('edition'))
+if(previousITStatus)statusMap['boe/it1']=previousITStatus;else delete statusMap['boe/it1']
+for(const lang of [false,true]){
+ eu=lang;go('calc',{tab:'it'})
+ for(const option of ['follow','alta','recaida','contingency']){
+  numbers={...ordinaryIT,itTask:option}
+  assert(!/undefined|NaN/.test(sickResult()))
+  assert(sickResult().includes('it-work-summary'))
+  if(option==='alta')assert(sickResult().includes('path:it'))
+  if(option==='recaida')assert(sickResult().includes('path:recaida'))
+  if(option==='contingency')assert(sickResult().includes('open:it-contingencia'))
+ }
+ for(const v of [{...ordinaryIT,itRegime:'special'},historicalIT,priorIT]){
+  numbers=v
+  assert(!sickResult().includes('milestone'))
+  assert(!/undefined|NaN/.test(sickResult()))
+ }
+ numbers={...priorIT,itPrior:'yes',duration:'long',last:'2026-01-10'}
+ itContextChange({id:'itRegime',value:'special'})
+ assert.equal(numbers.previous,undefined);assert.equal(numbers.itPrior,undefined);assert.equal(numbers.last,undefined)
+ go('home');go('calc',{tab:'it'});assert.equal(numbers.start,undefined)
+}
+eu=false
+console.log('P2 IT: contexto, fases 365/545, histórico, excepciones, fuente cambiada y días previos comprobados')
 for(const [dim,expected] of [['territory',3],['group',6],['age',11]]){
  for(const [sex,totals] of [['m',[1076,925,2001]],['w',[674,979,1653]],['all',[1750,1904,3654]]]){
   const table=occupationData(dim,sex)
@@ -194,7 +232,7 @@ for(const lang of [false,true]){
   assert(compactNav().includes('aria-current="page"'))
   if(h==='calc/it'){
    assert(html.includes('sick:demo'))
-   numbers={start:'2026-09-01',asOf:'2026-10-12',duration:'long',last:'2026-10-01',previous:0}
+   numbers={itRegime:'ordinary',itRisk:'common',itManager:'sps',itPrior:'yes',start:'2026-09-01',asOf:'2026-10-12',duration:'long',last:'2026-10-01',previous:0}
    assert(sickResult().includes(fmt(dateVal('2026-11-05'))))
    assert(sickResult().includes('42 '))
    for(const prior of [0,320,323,364,365,544]){

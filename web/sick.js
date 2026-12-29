@@ -35,13 +35,13 @@ function sickDate(id,title,defaultValue=''){
 function sickPage(){
  const state=numbers.duration||''
  const optional=intervals[state]?sickDate('last',tr('Último parte de confirmación','Azken berrespen-agiria'))+'<small id="lastNote">'+tr('Déjalo vacío si buscas la primera revisión.','Utzi hutsik lehen berrikuspena kalkulatzeko.')+'</small>':''
- return '<section class="sick-area"><div class="sick-entry box noprint"><div class="sick-top"><h2>'+tr('Calcular una baja','Baja kalkulatu')+'</h2>'+btn('sick:clear',tr('Limpiar','Garbitu'),'textbtn')+'</div>'+
+ return '<section class="sick-area"><div class="sick-entry box noprint"><div class="sick-top"><h2>'+tr('Calcular y contrastar una baja','Baja kalkulatu eta egiaztatu')+'</h2>'+btn('sick:clear',tr('Limpiar','Garbitu'),'textbtn')+'</div>'+
  '<p>'+tr('Elige el primer día de la baja. Puedes consultar cómo estaba el proceso en otra fecha.','Hautatu bajaren lehen eguna. Beste egun bateko egoera ere ikus dezakezu.')+'</p>'+
  sickDate('start',tr('Fecha de baja','Bajaren data'))+
  sickDate('asOf',tr('Calcular hasta','Zein egunera arte'),todayES())+
- btn('sick:today',icon('calendar',15)+tr('Usar hoy','Gaurko data erabili'),'textbtn today-link')+
- num('previous',tr('Días acumulados antes de esta baja','Baja honen aurretik metatutako egunak'),'number',0,'min="0" max="544" step="1" inputmode="numeric" aria-describedby="priorNote"')+'<small id="priorNote">'+tr('Deja 0 salvo que se hayan reconocido días previos del mismo proceso.','Utzi 0, prozesu bereko aurreko egunak aitortu ez badira.')+'</small>'+
- select('duration',sickChoices(),state,tr('Duración estimada en el parte','Agirian aurreikusitako iraupena'))+optional+
+ btn('sick:today',icon('calendar',15)+tr('Usar hoy','Gaurko data erabili'),'textbtn today-link')+itContextForm()+
+ (numbers.itRegime==='ordinary'?num('previous',tr('Días acumulados antes de esta baja','Baja honen aurretik metatutako egunak'),'number',0,'min="0" max="544" step="1" inputmode="numeric" aria-describedby="priorNote"')+'<small id="priorNote">'+tr('Deja 0 salvo que se hayan reconocido días previos del mismo proceso.','Utzi 0, prozesu bereko aurreko egunak aitortu ez badira.')+'</small>'+
+ select('itPrior',itPriorOptions(),numbers.itPrior||'',tr('Días previos reconocidos','Aitortutako aurretiko egunak'))+select('duration',sickChoices(),state,tr('Duración estimada en el parte','Agirian aurreikusitako iraupena'))+optional:'')+
  '<div class="sick-footer">'+icon('shield',17)+tr('Las fechas se calculan aquí y no se envían al servidor.','Datak hemen kalkulatzen dira eta ez dira zerbitzarira bidaltzen.')+'</div>'+
  btn('sick:view',tr('Ver el resultado','Ikusi emaitza')+' ↓','primary view-mobile')+'</div>'+
  '<div id="out" class="sick-out" tabindex="-1" aria-live="polite">'+sickResult()+'</div></section>'+
@@ -54,8 +54,8 @@ function sickPage(){
  '<div class="actions">'+[169,170,174].map(n=>sourceBtn('it1','LGSS · Art. '+n,'#a'+n)).join('')+sourceBtn('it2','RD 625/2014 · Art. 2','#a2')+sourceBtn('it2','RD 625/2014 · Art. 4','#a4')+link('https://www.boe.es/buscar/act.php?id=BOE-A-2015-6839#a4','ESS/1187/2015 · Art. 4 ↗','mini')+'</div></details></div>'
 }
 function sickGuide(){
- return '<div class="sick-start"><div class="sick-stamp" aria-hidden="true">'+icon('calendar',46)+'</div><h2>'+tr('¿Cuántos días lleva de baja?','Zenbat egun daramatza bajan?')+'</h2><p>'+tr('Introduce la fecha de baja para ver los días acumulados y las fechas clave.','Idatzi bajaren data metatutako egunak eta data nagusiak ikusteko.')+'</p>'+
- btn('sick:demo',tr('Probar con un ejemplo','Saiatu adibide batekin')+' →','demo-button')+'</div>'+
+ return '<div class="sick-start"><div class="sick-stamp" aria-hidden="true">'+icon('calendar',46)+'</div><h2>'+tr('¿Cuántos días lleva de baja?','Zenbat egun daramatza bajan?')+'</h2><p>'+tr('Introduce las fechas para contar días naturales. Confirma el proceso ordinario para proyectar los hitos y consultar el circuito documental.','Idatzi datak egun naturalak zenbatzeko. Baieztatu ohiko prozesua mugarriak proiektatzeko eta agirien ibilbidea kontsultatzeko.')+'</p>'+
+ btn('sick:demo',tr('Probar con un ejemplo','Saiatu adibide batekin')+' →','demo-button')+'</div><div class="actions noprint">'+btn('path:it',tr('Consultar sin fechas: alta o propuesta','Datarik gabe kontsultatu: alta edo proposamena'),'mini')+btn('path:recaida',tr('Consultar recaída','Berrerortzea kontsultatu'),'mini')+'</div>'+
  '<div class="sick-list box"><h3>'+tr('Antes de empezar','Hasi aurretik')+'</h3>'+[
  [tr('Baja inicial','Hasierako baja'),tr('Con la fecha de inicio es suficiente para contar los días hasta hoy.','Hasierako data nahikoa da gaur arteko egunak zenbatzeko.')],
  [tr('Recaída reconocida','Aitortutako berrerortzea'),tr('Suma únicamente los días reconocidos. Excluye el tiempo entre bajas.','Gehitu soilik aitortutako egunak. Baztertu bajen arteko denbora.')],
@@ -75,8 +75,9 @@ function sickResult(){
  const r=sickClock(numbers)
  if(r.error==='empty')return sickGuide()
  if(r.error)return info(r.error==='prior'?tr('Indica un número entero de 0 a 544 días previos.','Adierazi aurretiko egun kopuru oso bat, 0tik 544ra.'):r.error==='before'?tr('La fecha de cálculo debe coincidir con la baja o ser posterior.','Kalkulu-data bajaren eguna edo geroagokoa izan behar da.'):tr('Comprueba las dos fechas.','Egiaztatu bi datak.'),true)
+ const issues=itGate(numbers,r);if(issues.length)return itStop(r,issues)
  const end=r.total<=365?365:545,delta=end-r.total
- const stage=r.total<=365?tr('Tramo inicial','Hasierako tartea'):r.total<=545?tr('Posible prórroga','Balizko luzapena'):tr('Fuera del periodo ordinario','Ohiko alditik kanpo')
+ const stage=r.total<365?tr('Tramo inicial','Hasierako tartea'):r.total===365?tr('Hito de 365 días','365 eguneko mugarria'):r.total<545?tr('Posible prórroga','Balizko luzapena'):r.total===545?tr('Hito de 545 días','545 eguneko mugarria'):tr('Fuera del periodo ordinario','Ohiko alditik kanpo')
  const details=[[1,tr('Inicio de esta baja','Baja honen hasiera'),r.start],[365,tr('Fin del tramo inicial','Hasierako tartearen amaiera'),r.initial],[545,tr('Máximo ordinario con prórroga','Ohiko gehienekoa luzapenarekin'),r.maximum]]
  const remaining=delta<0?tr('Tiempo transcurrido, superior a 545 días.','Igarotako denbora, 545 egun baino gehiago.'):delta===0?tr('Se alcanza el día '+end+'.',end+'. eguna bete da.'):tr('Falta'+(delta===1?' ':'n ')+delta+(delta===1?' día':' días')+' para el día '+end+'.',end+'. egunera arte '+delta+(delta===1?' egun falta da.':' egun falta dira.'))
  return (numbers.demo?'<div class="sample">'+tr('Ejemplo ficticio · Pulsa Limpiar para empezar de nuevo','Fikziozko adibidea · Sakatu Garbitu berriro hasteko')+'</div>':'')+
@@ -85,12 +86,12 @@ function sickResult(){
  followUp(r)+'<div class="sick-top"><h3>'+tr('Fechas clave','Data nagusiak')+'</h3>'+btn('print',icon('print',16)+tr('Imprimir','Inprimatu'),'textbtn noprint')+'</div>'+
  details.map(([n,t,d])=>'<div class="milestone '+(n<=r.total?'reached':'')+'"><i></i><div><small>'+(n===1?tr('Baja actual','Oraingo baja'):tr('Día '+n,n+'. eguna'))+'</small><b>'+t+'</b></div><strong>'+(d===null?tr('Ya consumido','Agortua'):fmt(d))+'</strong></div>').join('')+
  '<p class="meta">'+tr('Proyección orientativa de un proceso ordinario continuo. Las fechas no determinan el alta ni reconocen prestaciones.','Ohiko prozesu jarraitu baten gutxi gorabeherako kalkulua. Datek ez dute alta zehazten edo prestaziorik aitortzen.')+'</p></div>'+
- '<div class="actions noprint">'+quickCard('it-partes',tr('Partes','Agiriak'))+quickCard('it-recaida',tr('Recaídas','Berrerortzeak'))+quickCard(r.total>=545?'it-limite':'it-prorroga',tr('Límites y prórroga','Mugak eta luzapena'))+quickCard('it-informes',tr('Informes','Txostenak'))+'</div>'
+ itWorkSummary(r)+'<div class="actions noprint">'+quickCard('it-partes',tr('Partes','Agiriak'))+quickCard('it-recaida',tr('Recaídas','Berrerortzeak'))+quickCard(r.total>=545?'it-limite':'it-prorroga',tr('Límites y prórroga','Mugak eta luzapena'))+quickCard('it-informes',tr('Informes','Txostenak'))+'</div>'
 }
 function sickAction(k){
- if(k==='demo')numbers={demo:true,start:'2026-09-01',asOf:'2026-10-12',duration:'long',last:'2026-10-01',previous:0}
+ if(k==='demo')numbers={demo:true,itRegime:'ordinary',itRisk:'common',itManager:'sps',itTask:'follow',start:'2026-09-01',asOf:'2026-10-12',duration:'long',last:'2026-10-01',previous:0}
  if(k==='clear'){numbers={};calcMemo={}}
- if(k==='today')numbers.asOf=todayES()
+ if(k==='today'){delete numbers.demo;numbers.asOf=todayES()}
  if(k==='view'&&!numbers.start){$('#start').focus();$('#start').reportValidity();return}
  if(k!=='view')render()
  const focusResult=k==='demo'||k==='view'
