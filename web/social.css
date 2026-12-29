@@ -1,4 +1,4 @@
-.zone-page,.ss-page{max-width:1120px;overflow-wrap:anywhere;line-height:1.5}
+.zone-page,.ss-page{max-width:100%;overflow-wrap:anywhere;line-height:1.5}
 .ss-quick,.ss-choices,.zone-head,.ss-tel,.ss-band{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .ss-quick{padding:10px 0 0;gap:6px 24px}
 .ss-quick button{min-height:40px;font-size:.95rem}
@@ -17,7 +17,8 @@
 .zone-numbers .current{background:#d4faf0;color:#074842}
 .zone-numbers span{font-size:.92rem;line-height:1.27;margin-bottom:auto}
 .zone-numbers strong{font-size:clamp(1.18rem,1.55vw,1.55rem);font-variant-numeric:tabular-nums;letter-spacing:-.03em}
-.zone-numbers small:not(:empty){font-size:.81rem}
+.zone-numbers small{color:inherit}
+.zone-numbers small:not(:empty){font-size:.88rem}
 .zone-numbers small:empty{display:none}
 .zone-info{display:flex;gap:10px;padding:15px 3px;color:#405b72;font-size:.94rem}
 .zone-info svg{color:#076b62;margin-top:3px}
@@ -75,7 +76,8 @@
 @media(max-width:1100px){.ss-phones{grid-template-columns:repeat(auto-fit,minmax(min(255px,100%),1fr))}}
 @media(max-width:760px){
  .zone-page .tabs,.ss-page .tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
- .zone-page .tabs button,.ss-page .tabs button{padding:11px 5px;line-height:1.28;text-align:center;justify-content:center;min-height:44px;font-size:.91rem}
+ .zone-page .tabs{grid-template-columns:1fr minmax(109px,1.15fr) 1fr}
+ .zone-page .tabs button,.ss-page .tabs button{padding:11px 3px;line-height:1.28;text-align:center;justify-content:center;min-height:44px;font-size:.91rem}
  .zone-control{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
  .zone-control .select:first-child:nth-last-child(3){grid-column:1/-1}
  .zone-numbers{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -95,4 +97,5 @@
  .ss-phones{grid-template-columns:1fr}
 }
 @media(max-width:420px){.zone-control{grid-template-columns:1fr}.zone-numbers span,.zone-numbers small:not(:empty){font-size:.84rem}}
+@media(max-width:365px){.zone-page .tabs,.ss-page .tabs{grid-template-columns:1fr 1fr}.zone-page .tabs button:last-child,.ss-page .tabs button:last-child{grid-column:1/-1}.zone-numbers strong{font-size:1.04rem}}
 @media print{.zone-top,.ss-banner,.zone-numbers>div,.zone-top h2,.ss-banner h2,.zone-tag,.zone-top p,.ss-banner p{color:#111;background:none}.ss-choices,.ss-quick,.ss-tel .ib{display:none}.zone-bar,.ss-phone,.ss-link{break-inside:avoid}.zone-track{print-color-adjust:exact}}
