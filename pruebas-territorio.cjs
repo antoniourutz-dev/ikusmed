@@ -494,6 +494,51 @@ visaWorkInput('999999');assert.equal(vw.checkedCode,'');assert.equal(Object.keys
 go('home');go('visado');assert.equal(vw.code,'');assert.equal(vw.entry,null)
 assert(!Array.from(localData.values()).some(x=>String(x).includes(sampleCode)))
 console.log('P2: fuentes separadas, CN exacto, selección explícita, discrepancias, reinicio y privacidad comprobados')
+// P2 orthoprosthetics: current exact, historical references and differing variants.
+go('ortocircuito')
+assert.equal(page,'ortocircuito')
+assert.equal(owMatches('SRM040A').length,1)
+assert.equal(owMatches('SRM 040A')[0].kind,'current')
+assert.equal(owMatches('709')[0].kind,'old')
+assert(owMatches('509').length>1)
+assert(owMatches('501-508').every(x=>x.kind==='group'))
+assert(owMatches('501').some(x=>x.kind==='group'))
+assert(!owMatches('505').some(x=>x.p.code==='PSM 000A'))
+assert(!owCode('DNI 00000000T'))
+assert.equal(owMatches('ZZZ999Z').length,0)
+assert(!ortExact(products.find(p=>p.code==='EPL 040B'),'902-1'))
+assert(ortExact(products.find(p=>p.code==='EPL 040B'),'902.1'))
+ow=owNew({ortCode:'SRM040A'})
+assert.equal(ow.product,'')
+assert(!owAssess().complete)
+ow.product='SRM 040A';ow.variant=0;ow.scope='euskadi';ow.task='renew';ow.stage='before'
+for(const [k] of owChecks)ow.marks[k]='checked'
+assert(owAssess().issues.some(x=>x.id==='visa'))
+ow.visa='checked'
+assert(owAssess().complete,JSON.stringify(owAssess()))
+assert(owDocs(owProduct()).includes('requiere revisión profesional'))
+assert(!owDocs(owProduct()).includes('visado concedido'))
+const oldOrtStatus=statusMap['gv/ins'];statusMap['gv/ins']={changed:true}
+assert(owAssess().issues.some(x=>x.id==='edition'))
+if(oldOrtStatus)statusMap['gv/ins']=oldOrtStatus;else delete statusMap['gv/ins']
+ow=owNew({ortCode:'EPL040B'});ow.product='EPL 040B';ow.variant=0;ow.scope='euskadi';ow.task='renew';ow.stage='after';ow.visa='checked'
+for(const [k] of owChecks)ow.marks[k]='checked'
+assert(owAssess().issues.some(x=>x.id==='variants'))
+assert(owAssess().issues.some(x=>x.id==='renew'))
+assert(owAssess().issues.some(x=>x.id==='conflict'))
+for(const lang of [false,true]){eu=lang;assert(!/undefined|NaN/.test(ortWorkPage()));assert(owPrint().includes('EPL 040B'))}
+eu=false
+ortWorkChange({id:'owVariant',value:'1'});assert.equal(Object.keys(ow.marks).length,0);assert.equal(ow.visa,'')
+ow=owNew({ortCode:'ROI000A'});ow.product='ROI 000A';ow.variant=0
+assert(owAssess().issues.some(x=>x.id==='repair'))
+ow=owNew({ortCode:'902.1'});ow.product='EPL 040B';ow.variant=0
+assert(owAssess().issues.some(x=>x.id==='reference'))
+go('home');go('ortocircuito')
+assert.equal(ow.submitted,'');assert.equal(ow.product,'')
+assert(!Array.from(localData.values()).some(x=>String(x).includes('902.1')))
+go('catalog',{tab:'ort',filter:'DNI 00000000T'});assert.equal(ortCatalog(),block())
+console.log('P2 Ortoprótesis: códigos exactos e históricos, múltiples correspondencias, variantes, discrepancias y privacidad comprobadas')
+
 assert.equal(passages.length,176)
 assert.equal(passages.filter(t=>t.mode==='art').length,145)
 for(const v of volumes){

@@ -15,7 +15,7 @@ function catalogHeader(){
  const ort=tab==='ort'
  const prompt=ort?tr('Código actual, anterior o producto','Oraingo kodea, aurrekoa edo produktua'):tab==='pro'?tr('Código, producto o empresa','Kodea, produktua edo enpresa'):tr('Fármaco, marca, ATC o requisito','Botika, marka, ATC edo baldintza')
  const filters=ort?familyFilters():tab==='pro'?select('nutri',[['',tr('Todos los grupos','Talde guztiak')],...[...new Set(index.map(x=>x.group).filter(Boolean))].sort().map(g=>[g,g])],nutriGroup):''
- return (ort?shelf():'')+(tab==='far'?'<div class="actions noprint">'+btn('visa:start',tr('Comprobar visado por presentación','Egiaztatu bisatua aurkezpenaren arabera'),'mini')+'</div>':'')+'<div class="controls cat-filters">'+input('filter',prompt,filter)+filters+'</div>'
+ return (ort?'<div class="actions noprint">'+btn('ow:start',tr('Circuito de ortoprótesis: comparar códigos y documentación','Ortoprotesien ibilbidea: kodeak eta agiriak alderatu'),'primary')+'</div>'+shelf():'')+(tab==='far'?'<div class="actions noprint">'+btn('visa:start',tr('Comprobar visado por presentación','Egiaztatu bisatua aurkezpenaren arabera'),'mini')+'</div>':'')+'<div class="controls cat-filters">'+input('filter',prompt,filter)+filters+'</div>'
 }
 function restoreCatalog(o){
  catalogItem=o.entry||'';visibility=o.visa||'';nutriGroup=o.nutri||''
@@ -71,6 +71,7 @@ function resultHead(n){
 }
 const emptyCatalog=()=>info(tr('Sin coincidencias en esta selección. Revisa los filtros. La ausencia de una entrada no determina la cobertura.','Ez dago emaitzarik hautaketa honetan. Egiaztatu iragazkiak. Emaitzarik ezak ez du estaldura zehazten.'))
 function ortCatalog(){
+ if(sensitive(filter))return block()
  const q=norm(filter).replace(/^codigo (antiguo )?/,'')
  const words=q.split(' ').filter(w=>!['de','del','la','y','para','las','el','con','los'].includes(w)).map(w=>({'sillas':'silla','audifonos':'audifono','andadores':'andador','muletas':'muleta','medias':'media','guantes':'guante'}[w]||w))
  const eligible=p=>!visibility||variants(p,kind).some(r=>(checkRow(r,p)||!r.visa?'?':r.visa)===visibility)||visibility==='?'&&!variants(p,kind).length
@@ -85,7 +86,7 @@ function codeRow(v,k){
  const old=[...new Set(rr.map(r=>r.old).filter(Boolean))].join(' / ')
  const check=rr.some(r=>checkRow(r,v))
  const amount=check?tr('Revisar','Egiaztatu'):rr.length>1?tr('Ver variantes','Aldaerak'):rr[0]?.amounts?.length?cur(rr[0].amounts[2]):rr[0]?.sp?'S/P':'—'
- return btn('product:'+v.code,'<span><b>'+v.code+'</b> '+esc(pname(v))+'<small>'+esc(tr(...v.family))+(old?' · '+tr('Ant. ','Aurr. ')+esc(old):'')+(filter&&ortExact(v,filter)?' · '+tr('Código exacto','Kode zehatza'):'')+'</small></span><span><em>'+tr('Visado','Bisatua')+' </em>'+(!rr.length?'—':vv.length===1?visaText(vv[0]):tr('Variable','Aldakorra'))+'</span><span><em>'+tr('Máx. público','Gehienekoa')+' </em>'+amount+'</span><span><em>SNS </em>'+(v.source==='ort1'?ceiling(v):'—')+'</span>','code-row')
+ return btn('product:'+v.code,'<span><b>'+v.code+'</b> '+esc(pname(v))+'<small>'+esc(tr(...v.family))+(old?' · '+tr('Ant. ','Aurr. ')+esc(old):'')+(filter&&ortExact(v,filter)?' · '+(v.codePart===norm(filter).replace(/^codigo (antiguo )?/,'').replaceAll(' ','')?tr('Código actual exacto','Egungo kode zehatza'):tr('Referencia anterior · sin equivalencia confirmada','Aurreko erreferentzia · baliokidetasuna baieztatu gabe')):'')+'</small></span><span><em>'+tr('Visado','Bisatua')+' </em>'+(!rr.length?'—':vv.length===1?visaText(vv[0]):tr('Variable','Aldakorra'))+'</span><span><em>'+tr('Máx. público','Gehienekoa')+' </em>'+amount+'</span><span><em>SNS </em>'+(v.source==='ort1'?ceiling(v):'—')+'</span>','code-row')
 }
 function variantNotes(r){
  if(r.doc==='adapt')return notePanel(r)
@@ -115,7 +116,7 @@ function productDetail(v,start){
  const rr=variants(v)
  const conflict=rr.length>1||rr.some(r=>r.amounts?.length&&v.max!=null&&v.max!==r.amounts[0])
  const original=v.local.map(r=>r.pages.map(p=>sourceBtn(r.doc,pdfName(r.doc)+' · '+p,'#page='+p)).join('')+(r.doc==='adapt'?sourceBtn('adaptAlt','Irekia · '+r.pages[0],'#page='+r.pages[0]):'')).join('')
- return '<article class="ortDetail box pad"><div class="actions noprint">'+goBack()+(page==='catalog'&&v.months?btn('life:'+v.code,icon('calc',17)+tr('Calcular vida media','Kalkulatu batez besteko iraupena'),'mini'):'')+btn('contact:ortoprotesis',icon('tel',16)+tr('Contactar','Kontaktua'),'mini')+btn('print',icon('print',16)+tr('Imprimir','Inprimatu'),'mini')+'</div><h2>'+esc(v.code)+' · '+esc(pname(v))+'</h2><p class="meta">'+esc(tr(...v.family))+' · '+tr('Consulta documental · 18/12/2026','Dokumentu kontsulta · 2026/12/18')+'</p>'+
+ return '<article class="ortDetail box pad"><div class="actions noprint">'+goBack()+btn('ow:code-'+v.code.replace(' ',''),tr('Comprobar tipo y trámite','Egiaztatu mota eta izapidea'),'primary')+(page==='catalog'&&v.months?btn('life:'+v.code,icon('calc',17)+tr('Calcular vida media','Kalkulatu batez besteko iraupena'),'mini'):'')+btn('contact:ortoprotesis',icon('tel',16)+tr('Contactar','Kontaktua'),'mini')+btn('print',icon('print',16)+tr('Imprimir','Inprimatu'),'mini')+'</div><h2>'+esc(v.code)+' · '+esc(pname(v))+'</h2><p class="meta">'+esc(tr(...v.family))+' · '+tr('Consulta documental · 18/12/2026','Dokumentu kontsulta · 2026/12/18')+'</p>'+
  (conflict?info(tr('Las referencias varían. Contrasta el código anterior y la configuración antes de elegir una fila. Los importes no se suman.','Erreferentziak aldatzen dira. Egiaztatu aurreko kodea eta konfigurazioa. Ez batu zenbatekoak.'),true):'')+
  (v.local.length?v.local.map(r=>heading('Euskadi · '+pdfName(r.doc))+info(docGuide(r.doc))+'<div class="variants">'+variants(v,r.doc).map(x=>variantPanel(x,v)).join('')+'</div>').join(''):info(tr('Sin equivalencia vasca identificada en las cuatro tablas. Consulta a la unidad de ortoprótesis.','Lau tauletan ez dugu baliokidetzarik aurkitu. Galdetu ortoprotesi unitateari.')))+
  (v.source==='ort1'?heading(tr('SNS · Catálogo común','OSN · Katalogo erkidea'))+(v.max!=null&&Math.abs(v.max/1.1-v.net)>.025?info(tr('Las cifras fiscales publicadas no concuerdan al aplicar el 10 %. Contrasta el BOE.','Zenbatekoak ez datoz bat % 10 aplikatzean. Egiaztatu BOEn.'),true):'')+'<div class="results">'+dataRow(tr('Referencia','Erreferentzia'),v.section)+dataRow(tr('Elaboración','Prestaketa'),v.make)+dataRow(tr('IMF con impuestos','IMF zergekin'),v.max==null?tr('SP · Sin IMF fijado','SP · IMF finkaturik gabe'):cur(v.max))+dataRow(tr('IMF sin impuestos','IMF zergarik gabe'),v.net==null?'SP':cur(v.net))+dataRow(tr('Aportación de referencia','Erreferentziazko ekarpena'),v.share==null?pending:cur(v.share))+dataRow(tr('Vida media','Batez besteko iraupena'),life(v))+(v.months&&Number.isFinite(start)?dataRow(tr('Fin orientativo de vida media','Iraupenaren gutxi gorabeherako amaiera'),fmt(addMonths(start,v.months))):'')+'</div>':'')+
@@ -135,19 +136,20 @@ function catalogExact(x,q){
  return false
 }
 function ortExact(x,q){
- const clean=n=>norm(n).replaceAll(' ','')
- const code=clean(norm(q).replace(/^(?:codigo(?: antiguo)?|kode(?: zaharra)?) /,''))
- if(!code)return false
- if(x.codePart===code)return true
- return x.local.some(r=>r.old?.split(' / ').some(v=>clean(v)===code))
+ const raw=String(q||'').trim().replace(/^(?:c[oó]digo(?: antiguo)?|kode(?: zaharra)?)\s+/i,'')
+ const code=owNormalize(raw)
+ if(!owCode(code))return false
+ if(owCurrent(code))return x.codePart===norm(code).replaceAll(' ','')
+ return variants(x).some(r=>owOldTokens(r.old).includes(code))
 }
+
 function exactFirst(items,fn,q){
  return items.map((x,i)=>({x,i,exact:fn(x,q)})).sort((a,b)=>Number(b.exact)-Number(a.exact)||a.i-b.i).map(v=>v.x)
 }
 function ortResultRows(items,query,max=3){
  const list=items.slice(0,max),exact=list.filter(x=>ortExact(x,query)),related=list.filter(x=>!ortExact(x,query))
  const group=(title,rows)=>rows.length?'<div class="match-label">'+title+'</div><div class="box">'+rows.map(prodrow).join('')+'</div>':''
- return group(tr('Código exacto','Kode zehatza'),exact)+group(tr('Coincidencias relacionadas','Lotutako emaitzak'),related)
+ return group(tr('Código exacto o referencia anterior','Kode zehatza edo aurreko erreferentzia'),exact)+group(tr('Coincidencias relacionadas','Lotutako emaitzak'),related)
 }
 function catalogRows(items,query,max=limit){
  const list=items.slice(0,max)

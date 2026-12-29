@@ -1,0 +1,13 @@
+#ort-workflow .vw-block{margin:14px 0}
+.ow-results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
+.ow-match{border:1px solid #d3e2e8;border-radius:10px;background:white;padding:13px;text-align:left;color:#183d53;display:flex;align-items:flex-start;justify-content:space-between;gap:8px;min-width:0;overflow-wrap:anywhere}
+.ow-match small{display:block;color:#567485;font-size:.81rem;margin-bottom:4px}
+.ow-match strong{color:#08766b;white-space:nowrap;font-size:.9rem}
+.ow-match.selected,.ow-chosen{outline:2px solid #08786d;border-radius:10px}
+.ow-variants{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+.ow-variants>div{min-width:0}
+#ort-workflow .localref{margin:0;height:100%;overflow-wrap:anywhere}
+#ort-workflow .localref .metrics{grid-template-columns:repeat(3,minmax(0,1fr))}
+#ort-workflow .vw-form select{min-width:0;max-width:100%;text-overflow:ellipsis}
+@media(max-width:820px){.ow-results,.ow-variants{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.ow-match{padding:9px}.ow-match strong{font-size:.8rem}#ort-workflow .metrics{gap:4px}#ort-workflow .metrics b{font-size:.92rem}}

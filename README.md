@@ -230,3 +230,35 @@ Pruebas sintéticas de fechas límite, revisión de partes, cambio de año,
 casos especiales, fechas históricas, días previos, régimen y cambio de fuente.
 Las fechas y las elecciones se mantienen en memoria de la sesión, sin enviar
 ningún dato de caso al servidor. Piloto pendiente de validación profesional.
+
+### P2 · piloto de ortoprótesis (tercer circuito)
+
+La ruta `#ortocircuito` se conecta al catálogo existente, desde las fichas del
+tipo y el recorrido guiado. Permite buscar códigos de tipo actuales completos
+o referencias anteriores literales, confrontar todos los tipos correspondientes
+y seleccionar explícitamente un tipo y una fila vasca. Un grupo anterior (por
+ejemplo 501-508) no implica equivalencia individual; se muestran referencias
+literales y extremos, pero no se infieren códigos intermedios. El catálogo
+conserva su buscador por producto, con etiquetas diferenciadas y bloqueo de
+identificadores.
+
+El circuito presenta por separado IMF SNS con/sin impuestos, aportación de
+referencia, vida media y variantes vasca(s), con página de origen, importes,
+visado, plazo y observaciones. Las discrepancias fiscales o entre tablas,
+códigos de reparación locales, ausencia de fila, importes S/P, renovaciones
+sin plazo único y revisión editorial vencida o posible cambio se muestran
+como incidencias, no como decisiones de cobertura o financiación. Se verifica
+el visado documentalmente, si procede, y se distinguen primera prescripción,
+renovación, reparación y abono/reintegro, antes o después de dispensar.
+Las cinco marcas de comprobación se mantienen en memoria y se reinician al
+cambiar tipo, fila o contexto. No se piden datos de pacientes ni se tramita
+una prestación. La impresión es una lista genérica con fuentes y pendientes,
+no una resolución ni un cálculo económico.
+
+Fuentes contrastadas: [RD 1030/2006, anexo VI](https://www.boe.es/buscar/act.php?id=BOE-A-2006-16212#anvi),
+[Decreto 9/1997](https://www.euskadi.eus/contenidos/decreto/bopv199700689/es_def/index.shtml),
+[Inspección Médica de Euskadi](https://www.euskadi.eus/informacion/inspeccion-medica/web01-a2inform/es/),
+[Orden SCB/45/2019](https://www.boe.es/buscar/doc.php?id=BOE-A-2019-856),
+[trámite 060860](https://www.euskadi.eus/web01-tramite/es/contenidos/ayuda_subvencion/financiacion_gastos_sanitarios/es_def/index.shtml).
+Consulta del catálogo local: 18/12/2026. La revisión de aplicación de Oferta,
+edición y validación técnica, clínica y lingüística profesional sigue pendiente.
