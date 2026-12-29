@@ -170,3 +170,35 @@ guardadas/recientes, cambio ES/EU, privacidad, navegación por teclado,
 integridad P0 y ruta Osalan. Las medidas de posición y pruebas automatizadas no
 sustituyen una prueba cronometrada con profesionales reales ni una validación de
 los procedimientos.
+
+### P2 · piloto del circuito documental de visado
+
+La ruta `#visado` unifica cuatro pasos: código nacional de seis cifras,
+lecturas separadas de CIMA y BIFIMED, selección explícita de un grupo del
+listado vasco y comprobación de documentación, alcance, renovación y
+competencia. Se accede desde la portada, el menú, el catálogo y su consulta
+por CN, sin sustituir el índice documental de P0. El resultado orientativo
+por principio activo o código nunca selecciona automáticamente un grupo.
+
+Solo se transmite a la consulta existente el CN público. Las marcas de
+comprobación, el grupo y el ámbito/momento son opciones cerradas y permanecen
+en memoria; cambiar el código, salir, recargar o reiniciar descarta la
+comprobación. No se admiten datos identificativos o clínicos ni se crea un
+expediente. La impresión es una lista genérica, no un informe del paciente.
+
+Las lecturas incompletas, CN discordantes, suspensión/revocación, edición
+caducada o con posible cambio, grupos sin notas, discrepancias conocidas y
+alcance distinto del circuito ordinario no se convierten en decisiones.
+Incluso con todas las marcas cotejadas, el resultado exige revisión profesional:
+no acredita financiación de un caso, no autoriza ni deniega ni tramita el
+visado. La financiación general y el extracto de resoluciones en BIFIMED no
+sustituyen el cotejo de la resolución completa por indicación.
+
+Fuentes de referencia: [RD 618/2007, art. 2](https://www.boe.es/buscar/act.php?id=BOE-A-2007-9692#a2),
+[listado oficial vasco de medicamentos de visado](https://www.euskadi.eus/informacion/medicamentos-de-visado/web01-a2farma/es/),
+[CIMA](https://cima.aemps.es/) y
+[manual de BIFIMED](https://www.sanidad.gob.es/areas/farmacia/infoMedicamentos/buscador/docs/manualBuscadorMedicamentos.pdf#page=6).
+Edición local del listado: 01/12/2026. La validación técnico-clínica y
+lingüística con profesionales responsables sigue pendiente. Los escenarios
+automatizados son sintéticos y comprueban navegación, controles y prudencia,
+no decisiones clínicas.

@@ -46,7 +46,7 @@ function flowView(){
  elements+=decisionSummary(c)+'<div class="actions">'+btn('open:'+r.id,icon('book',18)+tr('Pasos y fundamento','Urratsak eta oinarria'),'primary')+workflowActions(c)+'</div>'
  if(topic==='via'&&['via-tarifas','via-ambulatorio'].includes(r.id))elements+=tripTable()
  if(topic==='via'&&r.id!=='via-vigencia')elements+=cardsBar(['via-vigencia','via-justificantes','via-limite'])
- if(topic==='far'&&r.id==='far-visado')elements+=cnPanel()
+ if(topic==='far'&&r.id==='far-visado')elements+='<div class="actions">'+btn('visa:start',tr('Comprobar visado por presentación','Egiaztatu bisatua aurkezpenaren arabera'),'primary')+'</div>'+cnPanel()
  }
  return '<div class="flow box pad" aria-live="polite">'+elements+'</div>'
 }

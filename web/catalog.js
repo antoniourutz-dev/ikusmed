@@ -15,7 +15,7 @@ function catalogHeader(){
  const ort=tab==='ort'
  const prompt=ort?tr('Código actual, anterior o producto','Oraingo kodea, aurrekoa edo produktua'):tab==='pro'?tr('Código, producto o empresa','Kodea, produktua edo enpresa'):tr('Fármaco, marca, ATC o requisito','Botika, marka, ATC edo baldintza')
  const filters=ort?familyFilters():tab==='pro'?select('nutri',[['',tr('Todos los grupos','Talde guztiak')],...[...new Set(index.map(x=>x.group).filter(Boolean))].sort().map(g=>[g,g])],nutriGroup):''
- return (ort?shelf():'')+'<div class="controls cat-filters">'+input('filter',prompt,filter)+filters+'</div>'
+ return (ort?shelf():'')+(tab==='far'?'<div class="actions noprint">'+btn('visa:start',tr('Comprobar visado por presentación','Egiaztatu bisatua aurkezpenaren arabera'),'mini')+'</div>':'')+'<div class="controls cat-filters">'+input('filter',prompt,filter)+filters+'</div>'
 }
 function restoreCatalog(o){
  catalogItem=o.entry||'';visibility=o.visa||'';nutriGroup=o.nutri||''
@@ -172,7 +172,7 @@ function itemDetails(x){
  const key=({SEMAGLUTIDA:'far-ozempic',APIXABAN:'far-eliquis',DONEPEZILO:'far-donepezilo','LAGRIMAS ARTIFICIALES':'far-lagrimas',LISDEXANFETAMINA:'far-tdah'})[x.term]
  const cardsForEntry=diet?['pro-dieta','pro-enteral','pro-metabolico','pro-espesante']:[...(key?[key]:[]),'far-visado','far-informe','far-financiacion']
  const meta=diet?[[tr('Código nacional','Kode nazionala'),x.cn],[tr('Grupo','Taldea'),x.group],[tr('Presentación','Aurkezpena'),x.pack],[tr('Empresa','Enpresa'),x.company]]:[['ATC',x.atc],[tr('Marcas identificadas','Identifikatutako markak'),x.brands?.join(' · ')]]
- return '<section class="box pad ortDetail"><div class="actions noprint">'+goBack()+btn('print',icon('print',16)+tr('Imprimir','Inprimatu'),'mini')+'</div><h2>'+esc(diet?x.term.split(' · ')[1]:x.term)+'</h2>'+(diet?'':visaNotice())+'<p class="meta">'+esc(src[x.source].title)+' · '+tr('pág. ','or. ')+x.page+'</p><div class="results">'+meta.filter(([,v])=>v).map(pair=>dataRow(...pair)).join('')+'</div>'+
+ return '<section class="box pad ortDetail"><div class="actions noprint">'+goBack()+btn('print',icon('print',16)+tr('Imprimir','Inprimatu'),'mini')+'</div><h2>'+esc(diet?x.term.split(' · ')[1]:x.term)+'</h2>'+(diet?'':visaNotice()+'<div class="actions noprint">'+btn('visa:entry-'+index.indexOf(x),tr('Comprobar esta presentación','Egiaztatu aurkezpen hau'),'primary')+'</div>')+'<p class="meta">'+esc(src[x.source].title)+' · '+tr('pág. ','or. ')+x.page+'</p><div class="results">'+meta.filter(([,v])=>v).map(pair=>dataRow(...pair)).join('')+'</div>'+
  info(diet?tr('Confirma que el envase y el código coinciden con la prescripción. Comprueba indicación, vía de administración e informe antes del visado.','Egiaztatu ontzia eta kodea preskripzioarekin bat datozela. Begiratu indikazioa, administrazio bidea eta txostena bisatu aurretik.'):tr('Figura en el índice vasco de visado. La inclusión del principio activo no acredita la financiación de todas sus presentaciones ni indicaciones.','Euskadiko bisatu aurkibidean dago. Printzipio aktiboa agertzeak ez du aurkezpen eta indikazio guztien finantzaketa bermatzen.'))+
  (diet?'':visaDetails(x))+
  (matches.length?heading(tr('Presentaciones con ficha local','Tokiko fitxadun aurkezpenak'))+matches.map(m=>'<section class="localref"><h3>'+esc(m.name)+'</h3><p>'+esc(eu?m.eu:m.financing)+'</p>'+btn('drug:'+m.cn,'CN '+m.cn+' · CIMA / BIFIMED','mini')+'</section>').join(''):'')+

@@ -4,7 +4,7 @@ const assert=require('node:assert/strict')
 const surface={append(){},addEventListener(){},classList:{remove(){}},children:[]}
 const dom={documentElement:{},body:surface,querySelector(){return surface},querySelectorAll(){return []},addEventListener(){}}
 const localData=new Map()
-const env=vm.createContext({setTimeout,clearTimeout,localStorage:{getItem:k=>localData.get(k)??null,setItem:(k,v)=>localData.set(k,v)},visaFar:JSON.parse(fs.readFileSync('web/data/far.json')),visaCriteria:JSON.parse(fs.readFileSync('web/visados.json')),crypto:require('node:crypto').webcrypto,TextEncoder,Uint8Array,document:dom,window:surface,innerWidth:1350,location:{hash:''},scrollTo(){},console,assert,history:{pushState(a,b,h){env.location.hash=h},replaceState(a,b,h){env.location.hash=h}},fetch:async file=>({json:()=>JSON.parse(fs.readFileSync('web/'+file.split('?')[0]))})})
+const env=vm.createContext({setTimeout,clearTimeout,localStorage:{getItem:k=>localData.get(k)??null,setItem:(k,v)=>localData.set(k,v)},visaFar:JSON.parse(fs.readFileSync('web/data/far.json')),visaCriteria:JSON.parse(fs.readFileSync('web/visados.json')),localData,crypto:require('node:crypto').webcrypto,TextEncoder,Uint8Array,document:dom,window:surface,innerWidth:1350,location:{hash:''},scrollTo(){},console,assert,history:{pushState(a,b,h){env.location.hash=h},replaceState(a,b,h){env.location.hash=h}},fetch:async file=>({json:()=>JSON.parse(fs.readFileSync('web/'+file.split('?')[0]))})})
 for(const [,f] of fs.readFileSync('web/index.html','utf8').matchAll(/<script defer src="([^"?]+)/g))vm.runInContext(fs.readFileSync('web/'+f,'utf8'),env,{filename:f})
 vm.runInContext(`(async()=>{
 await init()
@@ -409,6 +409,53 @@ for(const lang of [false,true]){
 eu=false;deskWipe();go('home')
 console.log('P1: cinco vistas, preferencias permitidas, coincidencias exactas y acceso Osalan comprobados')
 
+// P2: synthetic source responses; only documentary review, no case or clinical decision.
+go('visado')
+assert.equal(page,'visado')
+assert.equal(vw.code,'')
+assert.equal(vwCN('00000000T'),false)
+const vwMock=(cn,active='APIXABAN')=>({checkedAt:'2026-12-29T09:00:00Z',value:{cn,name:'PRESENTACIÓN SINTÉTICA',active,market:true,url:'https://cima.aemps.es/'}})
+const sampleCode='694840'
+assert.equal(vwAccept(vwMock('999999'),sampleCode).error,'format')
+assert.equal(vwAccept({error:'missing'},sampleCode).error,'missing')
+vw=vwNew({visaCode:sampleCode});vw.checkedCode=sampleCode;vw.step=2
+vw.sources={cima:vwAccept(vwMock(sampleCode),sampleCode),bif:vwAccept(vwMock(sampleCode),sampleCode)}
+assert(vwCandidateIndices().includes(12))
+assert.equal(vw.entry,null)
+assert(!vwAssess().complete)
+vw.entry=12;vw.group=1;vw.scope='office';vw.stage='continuation'
+for(const [k] of vwChecks)vw.marks[k]='checked'
+assert(vwAssess().complete,JSON.stringify(vwAssess()))
+assert(vwSummary().includes('requiere revisión profesional'))
+assert(!vwSummary().includes('visado concedido'))
+assert(vwPrintSheet().includes('PENDIENTE'.toLowerCase())||vwPrintSheet().includes('pendiente'))
+let origEntry=vw.entry;vw.entry=5;vw.group=0
+assert(vwAssess().issues.some(x=>x.id==='active-mismatch'))
+vw.entry=origEntry;vw.group=1
+vw.scope='other';assert(vwAssess().issues.some(x=>x.id==='scope'));vw.scope='office'
+vw.sources.bif={error:'missing'};assert(vwAssess().issues.some(x=>x.id==='bif'))
+vw.sources.bif=vwAccept(vwMock(sampleCode),sampleCode)
+vw.sources.cima.value.suspended=true;assert(vwAssess().issues.some(x=>x.id==='product-status'));vw.sources.cima.value.suspended=false
+vw.sources.cima.value.market=false;assert(vwAssess().issues.some(x=>x.id==='market'));vw.sources.cima.value.market=true
+vw.checkedCode='723346';assert(vwAssess().issues.some(x=>x.id==='known-conflict'));vw.checkedCode=sampleCode
+const vwOldControl=statusMap['gv/med'];statusMap['gv/med']={changed:true}
+assert(vwAssess().issues.some(x=>x.id==='edition-state'))
+if(vwOldControl)statusMap['gv/med']=vwOldControl;else delete statusMap['gv/med']
+for(const lang of [false,true]){
+ eu=lang
+ for(let step=1;step<=4;step++){vw.step=step;assert(!/undefined|NaN/.test(visaWorkPage()),'visado '+step)}
+ assert(vwPrintSheet().includes(sampleCode))
+}
+eu=false
+visaWorkChange({id:'vwGroup',value:'0'})
+assert.equal(vw.marks.edition,undefined)
+assert.equal(vw.marks.document,undefined)
+assert.equal(vw.marks.identity,'checked')
+assert(!vwAssess().complete)
+visaWorkInput('999999');assert.equal(vw.checkedCode,'');assert.equal(Object.keys(vw.marks).length,0)
+go('home');go('visado');assert.equal(vw.code,'');assert.equal(vw.entry,null)
+assert(!Array.from(localData.values()).some(x=>String(x).includes(sampleCode)))
+console.log('P2: fuentes separadas, CN exacto, selección explícita, discrepancias, reinicio y privacidad comprobados')
 assert.equal(passages.length,176)
 assert.equal(passages.filter(t=>t.mode==='art').length,145)
 for(const v of volumes){

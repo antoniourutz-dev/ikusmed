@@ -2,7 +2,7 @@
 // A local view preference, never authentication or authorization. Only predefined IDs are persisted.
 const deskTasks=[
  ['it','calc:it','calc','Calcular una baja','Baja kalkulatu','Hitos y revisiones','Mugarriak eta berrikuspenak'],
- ['visado','cat:far','far','Visado farmacéutico','Farmazia-bisatua','CN, presentación y requisitos','KN, aurkezpena eta baldintzak'],
+ ['visado','visa:start','far','Visado farmacéutico','Farmazia-bisatua','CN, fuentes y documentación','KN, iturriak eta agiriak'],
  ['ort','cat:ort','ort','Ortoprótesis','Ortoprotesiak','Códigos, importes y visado','Kodeak, zenbatekoak eta bisatua'],
  ['conciertos','go:conciertos','book','Derivaciones y conciertos','Bideratzeak eta itunak','Prestación y circuito','Prestazioa eta ibilbidea'],
  ['plazos','territorial','calendar','Plazos y festivos','Epeak eta jaiegunak','Calendario y sede','Egutegia eta egoitza'],
