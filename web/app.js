@@ -47,7 +47,7 @@ function frame(){
 const protect=()=>btn('go:help',icon('shield',17)+tr('No introduzcas datos personales ni clínicos identificables.','Ez sartu datu pertsonalik edo identifikatzeko datu klinikorik.'),'protect')
 const searchBar=()=>`<form id="search">${icon('search',24)}<input type="search" id="query" aria-label="${tr('Buscar consulta','Bilatu kontsulta')}" value="${esc(term)}" autocomplete="off" maxlength="300" spellcheck="false" placeholder="${innerWidth<560?tr('Consulta…','Kontsulta…'):innerWidth<1130?tr('Pregunta, término o código…','Galdera, terminoa edo kodea…'):tr('Escribe una pregunta, un término o un código…','Idatzi galdera, terminoa edo kodea…')}"><button class="primary">${tr('Buscar','Bilatu')}</button></form>`
 const bookmark=id=>ib('save:'+id,'saved',saved.includes(id)?tr('Quitar de guardadas','Kendu gordetakoetatik'):tr('Guardar ficha','Gorde fitxa'),20,saved.includes(id))
-const row=(c,answer=false)=>`<div class="row">${btn('open:'+c.id,badge(c.area)+'<span class="rowtxt"><strong>'+esc(txt(c).q)+'</strong><span>'+label(c.area)+'</span>'+(answer?'<small>'+esc(txt(c).a)+'</small>':'')+'</span>','rowbtn')}${bookmark(c.id)}</div>`
+const row=(c,answer=false)=>`<div class="row">${btn('open:'+c.id,badge(c.area)+'<span class="rowtxt"><strong>'+esc(txt(c).q)+'</strong><span>'+label(c.area)+' · '+esc(src[c.refs[0][0]].org)+'</span>'+cardReviewLine(c)+(answer?'<small>'+esc(txt(c).a)+'</small>':'')+'</span>','rowbtn')}${bookmark(c.id)}</div>`
 const rows=(list,answer=false)=>'<div class="box list">'+list.map(c=>row(c,answer)).join('')+'</div>'
 const noResult=()=>`<div class="box empty">${badge('search',26)}<h2>${tr('No consta en las fichas disponibles','Ez dago fitxetan jasota')}</h2><p>${tr('Prueba con otros términos o comprueba la fuente oficial. Si persiste la duda, consulta con la unidad competente.','Saiatu beste hitz batzuekin edo begiratu iturri ofiziala. Zalantzak jarraitzen badu, galdetu dagokion unitateari.')}</p><div class="actions">${['guide','sources','dir'].map(k=>btn('go:'+k,label(k),'mini')).join('')}</div></div>`
 const block=()=>info(tr('Retira identificadores, fechas personales y datos de contacto. Formula la consulta con los datos generales del trámite.','Kendu identifikatzaileak, data pertsonalak eta harremanetarako datuak. Erabili izapidearen datu orokorrak.'),true)
@@ -72,7 +72,7 @@ function catalogHits(q,a=''){
  let ix=[],px=[],town=[]
  if(words.length||token.length>3){
  const significant=words.filter(w=>w.length>=5||/^\d{3}/.test(w))
- if(!a||['far','pro'].includes(a))ix=index.filter(v=>(!a||v.source.startsWith(a))&&(words.length&&words.every(w=>v.search.includes(w))||significant.some(w=>v.search.split(' ').includes(w)&&!['agua','envase','sabor','leche','natural','polvo','bolsa'].includes(w))))
+ if(!a||['far','pro'].includes(a))ix=index.filter(v=>visaAvailable(v)&&(!a||v.source.startsWith(a))&&(words.length&&words.every(w=>v.search.includes(w))||significant.some(w=>v.search.split(' ').includes(w)&&!['agua','envase','sabor','leche','natural','polvo','bolsa'].includes(w))))
  if(!a||a==='ort')px=products.filter(v=>ortMatch(v,norm(q).replace(/^codigo (antiguo )?/,''),words))
  if(!a||['ges','ort'].includes(a))town=offices.filter(o=>words.some(w=>norm(o[0]+' '+o[1]).split(' ').includes(w)&&!['san','delegacion','territorial'].includes(w)))
  }
@@ -97,7 +97,7 @@ function results(){
  if(missingYear(term))return info(tr('No consta una convocatoria para ese año en esta base. Solo se ha incorporado la de 2026, ya cerrada. Revisa las publicaciones de Salud antes de aplicar sus condiciones.','Ez dago urte horretako deialdirik bilduma honetan. 2026koa bakarrik dago eta itxita dago. Begiratu Osasunaren argitalpenak baldintzak aplikatu aurretik.'),true)+sourceBtn('norm')+cardsBar(['ayu-adherencia'])
  const list=rank(cards.filter(c=>!area||c.area===area),term),{ix,px,town}=catalogHits(term,area)
  const docs=term&&terms(term).length?sources.filter(s=>(!area||s.areas.includes(area))&&terms(term).every(w=>s.search.includes(w))).slice(0,5):[]
- let h=shortcuts(term)+contracted+lawLinks(term)+((!area||area==='far')?drugLinks(term)+relatedActive(term):'')
+ let h=(!visaState.ok&&(!area||area==='far')?visaNotice():'')+shortcuts(term)+contracted+lawLinks(term)+((!area||area==='far')?drugLinks(term)+relatedActive(term):'')
  const dial=isPhoneQuery(term)&&matchContacts(term).length
  if(dial)h=phoneResults(term)+h
  if(vaQuery(term))h+='<div class="actions extras">'+jump('dva','file')+sourceBtn('va-cita',tr('Pedir cita previa','Hartu hitzordua'))+sourceBtn('va-model',tr('Modelo DVA','Agiri eredua'))+'</div>'
@@ -268,9 +268,10 @@ $('#modal').addEventListener('cancel',e=>{e.preventDefault();closeCard()})
 window.addEventListener('popstate',route)
 async function init(){
  try{
- const visas=fetch('visados.json').then(r=>r.json()).catch(()=>null)
+ const release=typeof visaManifest==='object'&&typeof visaManifest?.criteriaSha256==='string'?visaManifest.criteriaSha256.slice(0,12):'unverified'
+ const visas=fetch('visados.json?v='+release).then(r=>r.ok===false?null:r.json()).catch(()=>null)
  const texts=fetch('normas.json').then(r=>r.json()).catch(()=>[])
- const files=await Promise.all(['it','far','ort','ayu','cen','ges','viajes','derechos','presentaciones','establecimientos'].map(k=>fetch('data/'+k+'.json').then(r=>r.json())))
+ const files=await Promise.all(['it','far','ort','ayu','cen','ges','viajes','derechos','presentaciones','establecimientos'].map(k=>fetch('data/'+k+'.json'+(k==='far'?'?v='+release:'')).then(r=>r.json())))
  const directoryData=files.pop();meds=files.pop();let group=new Map()
  for(let f of files){for(let s of f.sources){
  src[s.id]=s
@@ -290,7 +291,7 @@ async function init(){
  group.get(src.nom.url).areas.push('far','pro')
  for(let k of ['norm','bopv','boe'])group.get(src[k].url).areas.push(...Object.keys(areas))
  group.get(src['far-list'].url).areas.push('far','pro');group.get(src['pro-list'].url).areas.push('pro')
- attachVisas(await visas)
+ await attachVisas(await visas,files[1])
  indexTexts(await texts)
  saved=saved.filter(k=>byId[k]);for(let k in flags)if(!byId[k])delete flags[k]
  route()

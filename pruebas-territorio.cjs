@@ -3,7 +3,7 @@ const fs=require('node:fs')
 const assert=require('node:assert/strict')
 const surface={append(){},addEventListener(){},classList:{remove(){}},children:[]}
 const dom={documentElement:{},body:surface,querySelector(){return surface},querySelectorAll(){return []},addEventListener(){}}
-const env=vm.createContext({document:dom,window:surface,innerWidth:1350,location:{hash:''},scrollTo(){},console,assert,history:{pushState(a,b,h){env.location.hash=h},replaceState(a,b,h){env.location.hash=h}},fetch:async file=>({json:()=>JSON.parse(fs.readFileSync('web/'+file))})})
+const env=vm.createContext({visaFar:JSON.parse(fs.readFileSync('web/data/far.json')),visaCriteria:JSON.parse(fs.readFileSync('web/visados.json')),crypto:require('node:crypto').webcrypto,TextEncoder,Uint8Array,document:dom,window:surface,innerWidth:1350,location:{hash:''},scrollTo(){},console,assert,history:{pushState(a,b,h){env.location.hash=h},replaceState(a,b,h){env.location.hash=h}},fetch:async file=>({json:()=>JSON.parse(fs.readFileSync('web/'+file.split('?')[0]))})})
 for(const [,f] of fs.readFileSync('web/index.html','utf8').matchAll(/<script defer src="([^"?]+)/g))vm.runInContext(fs.readFileSync('web/'+f,'utf8'),env,{filename:f})
 vm.runInContext(`(async()=>{
 await init()
@@ -314,6 +314,72 @@ for(const x of visaEntries)for(const g of x.groups){
  for(const n of g.notes)assert(html.includes(esc(n)),x.term)
  assert(html.includes('page='+g.p),x.term)
 }
+// P0: a partial, orphaned, tampered or mismatched release never attaches any criteria.
+assert(visaState.ok)
+const freshVisa=()=>JSON.parse(JSON.stringify(visaCriteria))
+const freshFar=()=>JSON.parse(JSON.stringify(visaFar))
+assert((await visaCheck(visaManifest,freshFar(),freshVisa())).ok)
+const collector=visaEntries.find(x=>x.term==='COLECTOR DE ORINA FEMENINO')
+const paperVisa=visaEntries.find(x=>x.page===108&&x.term.startsWith('AUTOVACUNAS BACTERIANAS'))
+const otherBlank={...visaEntries[0],groups:[{...visaEntries[0].groups[0],notes:[]}]}
+assert(visaSection(collector.groups[0],0,collector).includes('colector'))
+assert(visaSection(otherBlank.groups[0],0,otherBlank).includes('Esta fila no especifica')&&!visaSection(otherBlank.groups[0],0,otherBlank).includes('colector'))
+assert(visaSection(paperVisa.groups[0],0,paperVisa).includes('Formato papel')&&visaSection(paperVisa.groups[0],0,paperVisa).includes('folio impreso 100'))
+
+const failures=[
+ [null,freshFar(),'edition'],
+ [({...freshVisa(),edition:'2027-01-01'}),freshFar(),'edition'],
+ [({...freshVisa(),digest:'0'.repeat(64)}),freshFar(),'edition'],
+ [({...freshVisa(),entries:freshVisa().entries.slice(1)}),freshFar(),'missing'],
+ [({...freshVisa(),entries:[...freshVisa().entries.slice(1),freshVisa().entries[1]]}),freshFar(),'duplicate-criteria'],
+ [freshVisa(),({...freshFar(),index:freshFar().index.slice(1)}),'orphan']
+]
+const shifted=freshVisa();shifted.entries[0].page+=1;failures.push([shifted,freshFar(),'orphan'])
+const edit=freshVisa();edit.entries[0].groups[0].notes[0]+=' ALTERADO';failures.push([edit,freshFar(),'hash'])
+const badGroup=freshVisa();badGroup.entries[0].groups[0].packs=[];failures.push([badGroup,freshFar(),'group-schema'])
+const editedIdx=freshFar();editedIdx.index[0].brands=['ALTERADA'];failures.push([freshVisa(),editedIdx,'hash'])
+const wrongURL=freshFar();wrongURL.sources.find(x=>x.id==='far-list').url='https://www.euskadi.eus/otro.pdf';failures.push([freshVisa(),wrongURL,'source'])
+for(const [data,far,issue] of failures){
+ const state=await attachVisas(data,far)
+ assert(!state.ok&&state.issues.includes(issue),state.issues.join(','))
+ assert(index.filter(x=>x.source==='far-list').every(x=>!x.groups&&!x.criteria))
+ assert.equal(activeOptions().length,0)
+ assert.equal(bySubstance('APIXABAN').length,0)
+ assert.equal(catalogHits('APIXABAN','far').ix.length,0)
+ for(const lang of [false,true]){
+  eu=lang;go('catalog',{tab:'far',filter:'APIXABAN'})
+  assert(indexedCatalog().includes('data-visa-status')&&!indexedCatalog().includes('data-a="ix:'))
+  go('catalog',{tab:'far',entry:'ref-12'})
+  assert(catalogEntry().includes('data-visa-status')&&!catalogEntry().includes('vgroup'))
+  go('catalog',{tab:'pro',filter:'503425'})
+  assert(indexedCatalog().includes('503425'))
+ }
+ assert((await attachVisas(freshVisa(),freshFar())).ok)
+}
+eu=false
+go('catalog',{tab:'far',filter:'APIXABAN'})
+assert(indexedCatalog().includes('Integridad documental comprobada'))
+assert(indexedCatalog().includes('Cotejo técnico-clínico y lingüístico: pendiente'))
+catalogAction('ix','12')
+assert(location.hash.includes('ref-'+visaManifest.indexSha256.slice(0,12)+'-12'))
+assert(catalogEntry().includes('APIXABAN')&&catalogEntry().includes('ELIQUIS 5 MG'))
+go('catalog',{tab:'far',entry:'ref-12'})
+assert(catalogEntry().includes('APIXABAN'))
+go('catalog',{tab:'far',entry:'ref-000000000000-12'})
+assert(catalogEntry().includes('otra edición')&&!catalogEntry().includes('ELIQUIS'))
+const prevVisaControl=statusMap['gv/med']
+statusMap['gv/med']={changed:true}
+assert(visaStatusContent().includes('Posible cambio'))
+if(prevVisaControl)statusMap['gv/med']=prevVisaControl;else delete statusMap['gv/med']
+go('home')
+for(const lang of [false,true]){
+ eu=lang
+ assert(row(byId['it-mutua']).includes(lang?'Balioztatzeko':'Pendiente de validación')&&row(byId['it-mutua']).includes('data-card-review'))
+ assert(concertOpen(concertEntries.find(x=>x.group===1)).includes(lang?'Erreferentzia historikoa':'Referencia histórica'))
+ assert(concertOpen(concertEntries.find(x=>x.group===0)).includes(lang?'balioztatzeko':'pendiente de validación'))
+}
+eu=false
+console.log('P0 Visados: sello, cierre íntegro ante '+failures.length+' fallos, recuperación, enlaces por edición y avisos comprobados')
 assert.equal(passages.length,176)
 assert.equal(passages.filter(t=>t.mode==='art').length,145)
 for(const v of volumes){

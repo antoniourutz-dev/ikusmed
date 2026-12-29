@@ -53,3 +53,7 @@ dialog::backdrop{background:#09223e70;backdrop-filter:blur(3px)}.dialogbar{posit
 @media print{.printonly{display:block}.toast{display:none}}
 .direct p.meta{font-size:.928rem;color:#754411}.watches{margin-top:16px;padding:0 20px}.watch{padding:18px 0}.watch+.watch{border-top:1px solid var(--border)}.watch .actions{margin-top:12px}
 @media(max-width:560px){.hero{background-image:linear-gradient(180deg,#e1f4f400 7%,#e1f4f4 81%),linear-gradient(90deg,#e1f4f4 25%,#e1f4f400 79%),url(donostia.svg);background-size:100% 137px,100% 150px,315px auto}.hero h1{max-width:71%}.hero .protect{max-width:100%}.bread b{white-space:normal}.opts{margin-left:2px}.opts .switch button{padding:5px 7px}.value,.field,.choices .mini,.direct p{overflow-wrap:anywhere}}
+
+/* Make the editorial status visible without confusing retrieval with approval. */
+.rowtxt .row-review,.concertRow .row-review{display:block;color:#435f74;font-size:.81rem;line-height:1.35;margin-top:3px}
+.rowtxt .row-review-alert,.concertRow .row-review-alert{color:#7d4c09;font-weight:650}

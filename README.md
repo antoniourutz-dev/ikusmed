@@ -109,3 +109,36 @@ Son cortes estáticos con enlaces a los originales. Al actualizar, comprobar fec
 La pestaña `#labor/osalan` integra las tablas oficiales 0, 1, 6 y 12 de Osalan: resumen acumulado con el periodo equivalente de 2025, accidentes nuevos acumulados por territorio/sector y tipo traumático, accidentes nuevos mensuales por territorio/división CNAE y trayecto, y partes de enfermedad profesional por grupo y sexo. Son 11 meses, de enero a noviembre, no el cierre anual. No se combinan con la IT general ni se suman los partes de la otra serie CEPROSS. El CSV conserva el periodo, la fuente y el estado editorial.
 
 El importador `scripts/import-osalan.py` verifica la estructura, códigos, sumas de origen y coherencia de los cortes de los cuatro ZIP oficiales identificados en el script. Reproduce `web/osalan-data.js` con las huellas SHA-256 de los ZIP. No corrige discrepancias publicadas: en marzo tabla 6 contiene una discordancia de gravedad en servicios/Euskadi; en tabla 12 hay diferencias con el resumen desde abril y falta una fila en agosto. Se señalan en pantalla. El CSV en euskera de CNAE contiene códigos y etiquetas vacías; la interfaz EU explica por qué las descripciones procedentes de la fuente figuran en castellano. La reconstrucción de etiquetas parcialmente truncadas usa únicamente la cadena más completa publicada para el mismo código cuando las versiones cortas son subcadenas exactas.
+
+### P0 · edición y trazabilidad del catálogo de visados
+
+El listado farmacéutico de 01/12/2026 queda asociado a un sello de edición
+(`web/visa-edition.js`). Contiene URL, fecha, huella SHA-256 del PDF oficial
+comprobada el 29/12/2026 (108 páginas), conteo de 177 entradas / 201 grupos y
+huellas de los dos objetos JSON relevantes. El índice y los criterios se verifican
+como una unidad: claves únicas, correspondencia bidireccional, grupos, páginas,
+origen, edición y huellas. Un fallo detiene la compilación; en el navegador no se
+adjunta ni muestra parcialmente el catálogo y se ofrece el acceso oficial. Otros
+servicios, dietéticos, ortoprótesis y consultas por CN siguen disponibles.
+
+Para una edición nueva, conservar la versión publicada durante el cotejo. Obtener
+el PDF oficial, actualizar **todo** el índice y extracto, el título y el URL de
+fuente, y comprobar especialmente páginas desplazadas, referencias de fichas,
+presentaciones, indicaciones, excepciones y grupos que no especifican condiciones.
+Solo tras esa revisión, crear el sello explícitamente:
+
+    node scripts/validate-visa-edition.cjs --seal /ruta/al/PDF-oficial.pdf AAAA-MM-DD ENTRADAS_COTEJADAS GRUPOS_COTEJADOS
+    npm test
+
+La fecha es la comprobación documental, no una aprobación clínica ni lingüística.
+El sello no se regenera en el build. Los conteos de entrada deben provenir del cotejo independiente y no del propio extracto. La fecha del documento debe coincidir con su portada; una corrección sobre la misma huella PDF exige el indicador explícito `--reviewed-correction` tras cotejar los cambios. No se debe cambiar la huella o el conteo para
+hacer pasar una edición incompleta. Si la fuente se modifica o vence la revisión
+editorial, se identifica la edición local sin declararla aplicable. La aprobación
+técnico-clínica, lingüística y responsable profesional siguen pendientes. Los
+enlaces de ficha de visados nuevos incluyen la huella del índice de su edición;
+las referencias numéricas antiguas se resuelven únicamente con el índice
+diciembre 2026 de origen. Se conserva el aviso concreto 23B05 y se usa un aviso
+genérico para otros grupos sin indicaciones. Los localizadores indican página
+del PDF; el caso de formato papel de la página PDF 108 se distingue del folio
+impreso 100. Las tarjetas muestran estado editorial y la guía de conciertos 2023
+se identifica como referencia histórica también antes de abrirla.

@@ -123,7 +123,7 @@ function concertFind(q,global=false){
  if(/^(conciertos?|centros? concertados?|itunpeko zentroak)$/.test(norm(q)))return concertEntries
  return concertIndex.filter(([e,t])=>words.every(w=>t.includes(w))&&(!global||words.some(w=>w.length>=3&&!/^(visado|informe|sesiones|centro|gipuzkoa|autorizacion|inspeccion|atencion|consulta|especialista|primaria|tratamiento|criterios|medica|medico|paciente|documentacion)$/.test(w)))).map(([e])=>e)
 }
-const concertOpen=e=>btn('concert:'+e.id,'<span lang="es"><strong>'+esc(e.title)+'</strong><small>'+esc(e.summary)+'</small></span>'+icon('file',18),'concertRow')
+const concertOpen=e=>btn('concert:'+e.id,'<span><strong lang="es">'+esc(e.title)+'</strong><small class="row-review '+(e.group?'row-review-alert':'')+'">'+tr(...(e.group?['Referencia histórica · abril 2023','Erreferentzia historikoa · 2023ko apirila']:['Edición 2025 · pendiente de validación','2025eko edizioa · balioztatzeko']))+'</small><small lang="es">'+esc(e.summary)+'</small></span>'+icon('file',18),'concertRow')
 function concertHits(q){
  const hits=concertFind(q,true)
  if(!hits.length)return ''

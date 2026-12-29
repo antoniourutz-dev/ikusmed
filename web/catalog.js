@@ -29,7 +29,12 @@ function openEntry(entry,dest){
 function catalogAction(a,b){
  if(a==='shelf')return go('catalog',{tab:'ort',kind:b})
  if(a==='product')return openEntry(b.replace(' ',''),'ort')
- if(a==='ix')return openEntry('ref-'+b,index[+b].source==='far-list'?'far':'pro')
+ if(a==='ix'){
+  const x=index[+b]
+  if(!x||!visaAvailable(x))return
+  const key=x.source==='far-list'?'ref-'+visaManifest.indexSha256.slice(0,12)+'-'+index.filter(v=>v.source==='far-list').indexOf(x):'ref-'+b
+  return openEntry(key,x.source==='far-list'?'far':'pro')
+ }
  if(a==='life')return go('calc',{tab:'ort',product:b})
  if(a==='backcatalog'){
   const opt=catalogMemory?.tab===tab?catalogMemory:{tab,kind}
@@ -40,7 +45,16 @@ function catalogAction(a,b){
 const goBack=()=>btn('backcatalog',tr('← Volver al catálogo','← Itzuli katalogora'),'mini')
 function catalogEntry(){
  const v=products.find(p=>p.codePart===norm(catalogItem))
- const x=/^ref-\d+$/.test(catalogItem)?index[+catalogItem.slice(4)]:null
+ if(tab==='far'&&!visaState.ok)return goBack()+visaNotice()
+ let x=null
+ if(tab==='far'){
+  const sealed=catalogItem.match(/^ref-([a-f0-9]{12})-(\d+)$/)
+  const legacy=catalogItem.match(/^ref-(\d+)$/)
+  const refs=index.filter(v=>v.source==='far-list')
+  if(sealed&&sealed[1]===visaManifest.indexSha256.slice(0,12))x=refs[+sealed[2]]
+  else if(legacy&&visaManifest.indexSha256==='ff6de615309441316a5d10f77d12e5a31ccc67865979817961490d76dc5ead4a')x=refs[+legacy[1]]
+  else if(sealed||legacy)return goBack()+info(tr('Este enlace pertenece a otra edición del catálogo. Vuelve a buscar el medicamento en la edición actual.','Esteka hau katalogoaren beste edizio batekoa da. Bilatu berriro sendagaia egungo edizioan.'),true)
+ }else if(/^ref-\d+$/.test(catalogItem))x=index[+catalogItem.slice(4)]
  if(tab==='ort'&&v)return productDetail(v,NaN)
  if(x&&x.source===tab+'-list')return itemDetails(x)
  return goBack()+noResult()
@@ -114,18 +128,20 @@ function indexedRow(x){
 function indexedCatalog(){
  const words=norm(filter).split(' ').filter(t=>t&&!['de','del','la','para','visado','codigo'].includes(t))
  if(sensitive(filter))return block()
+ if(tab==='far'&&!visaState.ok)return visaNotice()
  const rows=index.filter(x=>x.source===tab+'-list'&&(!nutriGroup||x.group===nutriGroup)&&words.every(w=>x.search.includes(w)||x.criteria?.includes(w)))
  if(tab==='far'&&words.length)rows.sort((a,b)=>Number(words.every(w=>b.search.includes(w)))-Number(words.every(w=>a.search.includes(w))))
- return resultHead(rows.length)+(tab==='far'?'<p class="meta">'+tr('Busca por marca, presentación, ATC, especialidad o requisito.','Bilatu marka, aurkezpena, ATC, espezialitatea edo baldintza.')+'</p>':'')+(rows.length?'<div class="box">'+rows.slice(0,limit).map(indexedRow).join('')+'</div>'+more(rows.length):emptyCatalog())+
- info(tr('Listado de Euskadi de 01/12/2026. Abre la ficha para comprobar los datos y las condiciones disponibles. La financiación requiere valorar cada caso.','Euskadiko 2026/12/01eko zerrenda. Ireki fitxa datuak eta eskuragarri dauden baldintzak ikusteko. Finantzaketa kasuan kasu baloratu behar da.'))+controlLine('gv/med')+originals(sourceBtn(tab+'-list')+sourceBtn('far-gv'))
+ return (tab==='far'?visaNotice():'')+resultHead(rows.length)+(tab==='far'?'<p class="meta">'+tr('Busca por marca, presentación, ATC, especialidad o requisito.','Bilatu marka, aurkezpena, ATC, espezialitatea edo baldintza.')+'</p>':'')+(rows.length?'<div class="box">'+rows.slice(0,limit).map(indexedRow).join('')+'</div>'+more(rows.length):emptyCatalog())+
+ info(tr('Listado de Euskadi de '+(tab==='far'?visaEditionDate():'01/12/2026')+'. Abre la ficha para comprobar los datos y las condiciones disponibles. La financiación requiere valorar cada caso.','Euskadiko '+(tab==='far'?visaManifest.edition.replaceAll('-','/'):'2026/12/01')+'eko zerrenda. Ireki fitxa datuak eta eskuragarri dauden baldintzak ikusteko. Finantzaketa kasuan kasu baloratu behar da.'))+controlLine('gv/med')+originals(sourceBtn(tab+'-list')+sourceBtn('far-gv'))
 }
 function itemDetails(x){
+ if(!visaAvailable(x))return goBack()+visaNotice()
  const diet=!!x.cn,activeId=activeOptions().find(([id,n])=>n===x.term)?.[0]
  const matches=diet?[]:meds.filter(m=>norm(m.active)===norm(x.term))
  const key=({SEMAGLUTIDA:'far-ozempic',APIXABAN:'far-eliquis',DONEPEZILO:'far-donepezilo','LAGRIMAS ARTIFICIALES':'far-lagrimas',LISDEXANFETAMINA:'far-tdah'})[x.term]
  const cardsForEntry=diet?['pro-dieta','pro-enteral','pro-metabolico','pro-espesante']:[...(key?[key]:[]),'far-visado','far-informe','far-financiacion']
  const meta=diet?[[tr('Código nacional','Kode nazionala'),x.cn],[tr('Grupo','Taldea'),x.group],[tr('Presentación','Aurkezpena'),x.pack],[tr('Empresa','Enpresa'),x.company]]:[['ATC',x.atc],[tr('Marcas identificadas','Identifikatutako markak'),x.brands?.join(' · ')]]
- return '<section class="box pad ortDetail"><div class="actions noprint">'+goBack()+btn('print',icon('print',16)+tr('Imprimir','Inprimatu'),'mini')+'</div><h2>'+esc(diet?x.term.split(' · ')[1]:x.term)+'</h2><p class="meta">'+esc(src[x.source].title)+' · '+tr('pág. ','or. ')+x.page+'</p><div class="results">'+meta.filter(([,v])=>v).map(pair=>dataRow(...pair)).join('')+'</div>'+
+ return '<section class="box pad ortDetail"><div class="actions noprint">'+goBack()+btn('print',icon('print',16)+tr('Imprimir','Inprimatu'),'mini')+'</div><h2>'+esc(diet?x.term.split(' · ')[1]:x.term)+'</h2>'+(diet?'':visaNotice())+'<p class="meta">'+esc(src[x.source].title)+' · '+tr('pág. ','or. ')+x.page+'</p><div class="results">'+meta.filter(([,v])=>v).map(pair=>dataRow(...pair)).join('')+'</div>'+
  info(diet?tr('Confirma que el envase y el código coinciden con la prescripción. Comprueba indicación, vía de administración e informe antes del visado.','Egiaztatu ontzia eta kodea preskripzioarekin bat datozela. Begiratu indikazioa, administrazio bidea eta txostena bisatu aurretik.'):tr('Figura en el índice vasco de visado. La inclusión del principio activo no acredita la financiación de todas sus presentaciones ni indicaciones.','Euskadiko bisatu aurkibidean dago. Printzipio aktiboa agertzeak ez du aurkezpen eta indikazio guztien finantzaketa bermatzen.'))+
  (diet?'':visaDetails(x))+
  (matches.length?heading(tr('Presentaciones con ficha local','Tokiko fitxadun aurkezpenak'))+matches.map(m=>'<section class="localref"><h3>'+esc(m.name)+'</h3><p>'+esc(eu?m.eu:m.financing)+'</p>'+btn('drug:'+m.cn,'CN '+m.cn+' · CIMA / BIFIMED','mini')+'</section>').join(''):'')+

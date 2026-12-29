@@ -28,6 +28,11 @@ const checksFor=c=>{
  return [...new Set(routes)]
 }
 const stateText=c=>checksFor(c).some(k=>statusMap[k]?.changed)?tr('Posible cambio de fuente · Sin validar','Iturria aldatu ahal izan da · Balioztatu gabe'):today()>calendarLimit(c)?tr('Revisión vencida','Berrikuspen-epea amaituta'):tr('Pendiente de validación','Balioztatzeko')
+function cardReviewLine(c){
+ const changed=checksFor(c).some(k=>statusMap[k]?.changed)
+ const overdue=today()>calendarLimit(c)
+ return '<span class="row-review'+(changed||overdue?' row-review-alert':'')+'" data-card-review="'+esc(c.id)+'">'+esc(stateText(c))+' · '+tr('Edición ','Edizioa ')+edition(c)+' · '+reviewed(c)+'</span>'
+}
 function statusTag(c){return '<div class="state">'+icon('shield',16)+esc(stateText(c))+' · '+tr('Edición','Edizioa')+' '+edition(c)+' · '+reviewed(c)+'</div>'}
 function govRows(c){
  return [[tr('Revisión técnica','Berrikuspen teknikoa'),tr('Pendiente','Egiteke')],[tr('Revisión lingüística','Hizkuntza-berrikuspena'),tr('Pendiente','Egiteke')],[tr('Responsable','Arduraduna'),tr('Sin asignar','Esleitu gabe')],[tr('Fecha de consulta','Kontsulta-data'),reviewed(c)],[tr('Redacción o periodo','Idazkera edo epea'),versionFor(c)],[tr('Revisar antes del fin de','Berrikuspen-muga'),fmt(dateVal(calendarLimit(c)))],[tr('Versión documental','Dokumentu-bertsioa'),edition(c)+' · '+c.id]]
@@ -104,7 +109,7 @@ async function checkRemote(k){
  storage.set('history',statusLog)
  }
  storage.set('control',Object.fromEntries(Object.entries(statusMap).map(([k,{pending,...x}])=>[k,x])))
- repaint(k);if(active&&checksFor(byId[active]).includes(k))$('#modal .state').outerHTML=statusTag(byId[active])
+ repaint(k);$$('[data-card-review]').forEach(el=>{const c=byId[el.dataset.cardReview];if(c&&checksFor(c).includes(k))el.outerHTML=cardReviewLine(c)});if(k==='gv/med')$$('[data-visa-status]').forEach(el=>el.innerHTML=visaStatusContent());if(active&&checksFor(byId[active]).includes(k))$('#modal .state').outerHTML=statusTag(byId[active])
 }
 const makeNom=cn=>'https://www.sanidad.gob.es/farmacia/nomenclator.do?metodo=verDetalle&prod='+cn
 const makeBif=cn=>'https://www.sanidad.gob.es/farmacia/medicamentos.do?cn='+cn+'&metodo=verDetalle'
@@ -117,10 +122,10 @@ function cnPanel(){
 function bySubstance(active){
  if(!active)return []
  const words=' '+norm(active)+' '
- return index.filter(x=>x.source==='far-list'&&norm(x.term).length>=5&&words.includes(' '+norm(x.term)+' '))
+ return index.filter(x=>visaAvailable(x)&&x.source==='far-list'&&norm(x.term).length>=5&&words.includes(' '+norm(x.term)+' '))
 }
 function record(v){
- const match=index.filter(x=>x.source==='far-list'&&x.search.includes(norm(v.active))).slice(0,2)
+ const match=index.filter(x=>visaAvailable(x)&&x.source==='far-list'&&x.search.includes(norm(v.active))).slice(0,2)
  return '<div class="localdrug"><small>'+tr('Referencia local pendiente de validación','Balioztatu gabeko erreferentzia lokala')+' · '+esc(v.edition)+' · CN '+esc(v.cn)+'</small><b>'+esc(v.name)+'</b><p>'+esc(eu?v.eu:v.financing)+'</p><div class="actions">'+link(v.url,'BIFIMED · '+esc(v.cn),'mini')+link(makeNom(v.cn),tr('Nomenclátor','Izendegia')+' · '+esc(v.cn),'mini')+sourceBtn('far-gv',tr('Visados de Euskadi','Euskadiko bisatuak'))+'</div>'+match.map(ixLink).join('')+'</div>'
 }
 function drugLinks(q){
@@ -128,7 +133,7 @@ function drugLinks(q){
  if(!w.length)return ''
  const code=norm(q).match(/\b\d{6}\b/)?.[0]
  if(!code&&!w.some(t=>meds.some(v=>norm(v.name+' '+v.active).split(' ').includes(t)&&!['pluma','comprimidos','solucion','capsulas','envase','inyectable'].includes(t))))return ''
- if(code&&index.some(x=>x.term.startsWith(code)))return ''
+ if(code&&index.some(x=>visaAvailable(x)&&x.term.startsWith(code)))return ''
  const rows=meds.filter(v=>code?v.cn===code:w.some(t=>norm(v.name+' '+v.active).split(' ').includes(t)))
  return heading(tr('Presentaciones · Contrastar con CIMA y BIFIMED','Aurkezpenak · Egiaztatu CIMA eta BIFIMED bidez'))+'<div class="box">'+(rows.length?rows.map(v=>btn('drug:'+v.cn,icon('far')+'<span>'+esc(v.name)+'<small>'+esc(v.active)+' · '+esc(v.edition)+'</small></span><b>CN '+v.cn+'</b>','indexrow')).join(''):btn('drug:'+code,icon('far')+tr('Comprobar el código nacional ','Egiaztatu kode nazionala ')+code,'indexrow'))+'</div>'
 }
@@ -202,7 +207,7 @@ async function connectAction(a,b){
 function activeOptions(){
  const known=new Map()
  for(const [i,x] of index.entries()){
- if(x.source==='far-list'&&/^[A-Z]{5,}$/.test(x.term)&&!['UROMUNE','UROVACCINE','URITAI','NEOVACCINE'].includes(x.term)&&!known.has(x.term))known.set(x.term,String(i))
+ if(visaAvailable(x)&&x.source==='far-list'&&/^[A-Z]{5,}$/.test(x.term)&&!['UROMUNE','UROVACCINE','URITAI','NEOVACCINE'].includes(x.term)&&!known.has(x.term))known.set(x.term,String(i))
  }
  return [...known.entries()].map(([t,id])=>[id,t])
 }
@@ -222,8 +227,9 @@ async function loadIngredient(page=1){
  const token=++serial
  if(!id){target.innerHTML=info(tr('Selecciona un principio activo.','Aukeratu printzipio aktiboa.'));return}
  if($('#cn')){$('#cn').value='';cn='';$('#medresult')?.replaceChildren()}
+ if(!visaState.ok||!index[id]||index[id].source!=='far-list'){target.innerHTML=visaNotice();return}
  const name=index[id].term
- const local=index.filter(x=>x.source==='far-list'&&x.term===name).map(ixLink).join('')
+ const local=index.filter(x=>visaAvailable(x)&&x.source==='far-list'&&x.term===name).map(ixLink).join('')
  const older=meds.filter(x=>norm(x.active)===norm(name))
  const offline=local+(older.length?'<p>'+tr('Selección local · 12/2026','Tokiko hautaketa · 12/2026')+'</p>'+older.map(x=>btn('drug:'+x.cn,esc(x.name)+' · CN '+x.cn,'indexrow')).join(''):'')
  target.innerHTML=busy()+offline

@@ -42,3 +42,14 @@
 .vdoc{background:#eef6ff;color:#123e60}
 .vlimit{background:#fff8e9;color:#654719}
 @media print{.vpacks ul{max-height:none;overflow:visible}.vpara{break-inside:avoid}}
+
+/* A checked edition identifies the package, never clinical validation. */
+.visa-release{border:1px solid #b9d1db;border-radius:12px;background:#f1f7fa;padding:14px 16px;margin:12px 0;color:#15435c}
+.visa-release>strong{display:block;color:#15435c}
+.visa-release p{margin:6px 0 10px;font-size:.94rem}
+.visa-release-meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(215px,100%),1fr));gap:7px 12px;font-size:.87rem}
+.visa-release .actions{margin-top:12px}
+
+.visa-release .visa-pending{color:#75490e;font-weight:700}
+.visa-release-detail{margin:8px 0}
+.visa-release-detail summary{font-weight:650;cursor:pointer;font-size:.88rem;margin-bottom:6px}

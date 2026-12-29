@@ -29,8 +29,8 @@ function documentBody(id,pageNo=''){
   if(pageNo&&id===table)entries=products.filter(p=>p.local.some(r=>r.doc===table&&r.pages.includes(+pageNo))).map(productLine).join('')
  }else if(['far-list','pro-list'].includes(id)){
   const dest=id.split('-')[0]
-  body=btn('cat:'+dest,icon('search',18)+tr('Buscar en el catálogo','Bilatu katalogoan'),'primary')
-  if(pageNo)entries=index.filter(x=>x.source===id&&x.page===+pageNo).map(ixLink).join('')
+  body=btn('cat:'+dest,icon('search',18)+tr('Buscar en el catálogo','Bilatu katalogoan'),'primary')+(dest==='far'&&!visaState.ok?visaNotice():'')
+  if(pageNo)entries=index.filter(x=>visaAvailable(x)&&x.source===id&&x.page===+pageNo).map(ixLink).join('')
  }else if(['ley16','ley40'].includes(id)){
   const law=s.url.match(/BOE-A-\d+-\d+/)[0]
   body=link('https://www.boe.es/buscar/act.php?id='+law,tr('Leer en la web del BOE','Irakurri BOEren webgunean')+' ↗','primary')
