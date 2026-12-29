@@ -130,6 +130,27 @@
 .sick-entry .date-caption:empty{display:none}
 @media(max-width:759px){
  .tabs button.sel,.tabs button.sel:hover,.tabs button.sel:focus{background:#076c63;color:white}
- .tabs:has(+ #laborContent){display:grid;grid-template-columns:1fr}
+ .tabs:has(+ #laborContent){display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
  .tabs:has(+ #laborContent) button{justify-content:center;text-align:center}
+}
+
+/* OSALAN: tables preserve column meaning and are independently scrollable. */
+.oa-panel .select,.oa-panel select{min-width:0;width:100%;max-width:100%}
+.oa-panel .labor-options{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:759px){.oa-panel .labor-options{grid-template-columns:1fr}}
+@media(min-width:1650px){.oa-panel .labor-options:has(> :nth-child(4)){grid-template-columns:repeat(4,minmax(0,1fr))}}
+.oa-table-region{max-width:100%;overflow:auto;margin-block:12px;border-radius:8px}
+.oa-table-region:focus-visible{outline:2px solid #086f67;outline-offset:3px}
+.oa-table{width:100%;table-layout:auto!important}
+.oa-table th:first-child{width:auto!important;min-width:135px;text-align:left;overflow-wrap:normal}
+.oa-table th:not(:first-child),.oa-table td{text-align:right;white-space:nowrap}
+.oa-panel .oa-warning{background:#fff5e0;border:1px solid #d5b35b;border-radius:10px;padding:12px;color:#60420d}
+.oa-trend{padding:10px 0}
+.oa-trend summary{font-weight:700;cursor:pointer}
+@media(max-width:480px){.oa-table-region .oa-table{min-width:360px}.oa-table th:first-child{min-width:116px}}
+@media print{.oa-table-region{overflow:visible}.oa-table td,.oa-table th{white-space:normal}}
+
+@media(max-width:759px){
+ .labor-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ .labor-tabs button{min-width:0;white-space:normal;line-height:1.28;text-align:center;justify-content:center;height:100%;padding:10px 6px}
 }

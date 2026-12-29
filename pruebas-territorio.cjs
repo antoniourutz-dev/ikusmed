@@ -227,6 +227,46 @@ for(const lang of [false,true]){
  }
 }
 eu=false
+assert.equal(osalan2026.months.length,11)
+assert.equal(osalan2026.cnaeLabels.length,86)
+assert.equal(osalan2026.data[11].summary[0][0],35094)
+assert.equal(osalan2026.data[11].summary[1][0],33604)
+assert.equal(osalan2026.data[11].summary[11][0],3472)
+assert.equal(osalan2026.data[11].eepp.reduce((s,v)=>s+v[5],0),3484)
+assert.equal(osalan2026.data[8].eepp[5],null)
+assert(osalan2026.data[3].issues.sector.some(r=>r[0]===3&&r[1]===3&&r[2]==='severity'))
+for(const lang of [false,true]){
+ eu=lang
+ location.hash='#labor/osalan';route()
+ assert.equal(labor.tab,'osalan')
+ assert(pageIntro().includes('35.094'))
+ for(const m of osalan2026.months){
+  labor.laborOaMonth=String(m)
+  for(const [mode] of oaModes()){
+   labor.laborOaMode=mode
+   for(const region of ['0','1','2','3']){
+    labor.laborOaRegion=region
+    for(const kind of ['0','1']){
+     labor.laborOaKind=kind
+     const table=oaMatrix(), csv=oaCSV(), html=oaView()
+     assert.equal(csv.length,table.rows.length+1)
+     assert(csv.slice(1).every(row=>row.at(-1)===oaSource(mode)))
+     assert(!/NaN|undefined|Infinity/.test(html),mode+' '+m)
+     assert(html.includes('labor:csv'))
+    }
+   }
+  }
+ }
+ labor.laborOaMode='eepp';labor.laborOaMonth='8'
+ assert(oaMatrix().rows[5][1]===null&&oaCSV().at(-1)[1]==='')
+ assert(oaView().includes('oa-warning'))
+ labor.laborOaMonth='11'
+ assert(oaView().includes('3.484')&&oaView().includes('3.472'))
+ labor.laborOaMode='sector';labor.laborOaMonth='3';labor.laborOaRegion='3';labor.laborOaKind='0'
+ assert(oaView().includes('oa-warning')&&oaMatrix().rows[3][0].endsWith('*'))
+}
+eu=false
+console.log('OSALAN: 11 meses, 86 divisiones, rutas ES/EU, controles de origen, ausencia y CSV verificados')
 console.log('Menú, fechas de IT, partes, CEPROSS y accidentes comprobados en ES y EU')
 assert.equal(new Set(concertEntries.map(e=>e.id)).size,concertEntries.length)
 assert.equal(concertEntries.filter(e=>!e.group).length,11)

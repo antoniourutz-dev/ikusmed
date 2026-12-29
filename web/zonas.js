@@ -150,7 +150,7 @@ function refreshZones(){
 }
 function zonePage(){
  return '<section class="zone-page">'+tabnav()+'<div id="zoneBody">'+zoneBody()+'</div>'+
- '<div class="actions noprint">'+jump('seguridad','seguridad')+btn('calc:it',icon('calc',17)+tr('Calcular una baja','Baja kalkulatu'),'mini')+jump('labor','it')+'</div></section>'
+ '<div class="actions noprint">'+jump('seguridad','seguridad')+btn('calc:it',icon('calc',17)+tr('Calcular una baja','Baja kalkulatu'),'mini')+btn('labor:osalan',icon('it',17)+'Osalan · Euskadi 2026','mini')+jump('labor','it')+'</div></section>'
 }
 function zoneBody(){
  const d=zoneDataset(),m=+zones.metric,selected=+zones.row,r=d.rows[selected]

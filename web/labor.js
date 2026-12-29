@@ -27,10 +27,10 @@ const accidentRows=[
  ['Cantabria',5429,15,232.9,0.64],['La Rioja',3796,4,272.4,0.29],['Ceuta',538,0,222.1,0],['Melilla',381,0,153.6,0]
 ]
 const atrTotal=[456390,553,213.9,0.26]
-const workTabs=()=>[['partes',tr('Enfermedades profesionales','Lanbide-gaixotasunak')],['accidentes',tr('Accidentes de trabajo','Lan-istripuak')],['sospecha',tr('Comunicar una sospecha','Susmo bat jakinarazi')]]
+const workTabs=()=>[['partes',tr('Enfermedades profesionales','Lanbide-gaixotasunak')],['accidentes',tr('Accidentes de trabajo','Lan-istripuak')],['osalan',tr('Osalan · Euskadi 2026','Osalan · Euskadi 2026')],['sospecha',tr('Comunicar una sospecha','Susmo bat jakinarazi')]]
 let labor={}
 function resetLabor(k){
- labor={tab:workTabs().find(x=>x[0]===k)?.[0]||'partes',laborDim:'territory',laborSex:'all',laborMetric:'3',laborArea:'Euskadi',laborVia:'sps',done:new Set()}
+ labor={tab:workTabs().find(x=>x[0]===k)?.[0]||'partes',laborDim:'territory',laborSex:'all',laborMetric:'3',laborArea:'Euskadi',laborVia:'sps',laborOaMode:'summary',laborOaMonth:String(osalan2026.months.at(-1)),laborOaRegion:'3',laborOaKind:'0',laborOaSex:'all',done:new Set()}
 }
 const dimLabels=()=>[['territory',tr('Territorio','Lurraldea')],['group',tr('Grupo de enfermedad','Gaixotasun-taldea')],['age',tr('Edad en años','Adina urtetan')]]
 const sexLabels=()=>[['all',tr('Ambos sexos','Bi sexuak')],['w',tr('Mujeres','Emakumeak')],['m',tr('Hombres','Gizonak')]]
@@ -91,7 +91,7 @@ function suspectView(){
 }
 function reviewCount(){return labor.done.size+' / '+suspectSteps().length+tr(' revisados',' berrikusita')}
 function laborPage(){
- return '<div class="tabs">'+workTabs().map(([k,t])=>btn('labor:'+k,t,labor.tab===k?'sel':'','aria-pressed="'+(labor.tab===k)+'"')).join('')+'</div><div id="laborContent">'+(labor.tab==='sospecha'?suspectView():labor.tab==='accidentes'?accidentView():partsView())+'</div>'
+ return '<div class="tabs labor-tabs">'+workTabs().map(([k,t])=>btn('labor:'+k,t,labor.tab===k?'sel':'','aria-pressed="'+(labor.tab===k)+'"')).join('')+'</div><div id="laborContent">'+(labor.tab==='sospecha'?suspectView():labor.tab==='accidentes'?accidentView():labor.tab==='osalan'?oaView():partsView())+'</div>'
 }
 function laborChange(el){
  if(el.id.startsWith('laborStep')){
@@ -101,10 +101,12 @@ function laborChange(el){
  }
  labor[el.id]=el.value
  if(el.id==='laborVia')labor.done.clear()
+ if(el.id==='laborOaMode')labor.laborOaKind='0'
  render()
  $('#'+el.id).focus({preventScroll:true})
 }
 function laborCSV(){
+ if(labor.tab==='osalan')return oaCSV()
  if(labor.tab==='accidentes'){
   const i=+labor.laborMetric,source=laborSources.atr+'#page='+(i>2?10:6)
   return [['ATR · MITES',tr('Periodo','Aldia'),tr('Indicador','Adierazlea'),i>2?'100 000 / mes':'n','URL'],...accidentRows.slice().sort((a,b)=>b[i]-a[i]).map(row=>[row[0],'2026-01 / 2026-10',labelFor(metricLabels(),labor.laborMetric),String(row[i]).replace('.',','),source])]
@@ -118,7 +120,7 @@ function laborAction(k){
  if(k==='csv'){
   const a=document.createElement('a')
   a.href=URL.createObjectURL(new Blob(['\uFEFF'+laborCSV().map(row=>row.map(x=>'"'+String(x).replaceAll('"','""')+'"').join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'}))
-  a.download='IkusMed-'+labor.tab+'-2026.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+  a.download=labor.tab==='osalan'?'IkusMed-Osalan-'+labor.laborOaMode+'-2026-'+labor.laborOaMonth.padStart(2,'0')+'.csv':'IkusMed-'+labor.tab+'-2026.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
   return
  }
  if(k===labor.tab&&page==='labor')return
