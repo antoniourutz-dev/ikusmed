@@ -71,6 +71,78 @@ for(eu of [false,true]){
 }
 eu=false
 console.log('Colegiados ES/EU, números, listas temporales, duplicados, conflictos y limpieza verificados')
+assert.equal(ssServices().length,14)
+assert.equal(new Set(ssServices().map((_,i)=>ssServiceURL(i))).size,14)
+for(let i=0;i<14;i++)assert(ssServiceURL(i).startsWith('https://prestaciones.seg-social.es/servicio/'))
+assert.equal(matchContacts("teléfono de la Seguridad Social").length,3)
+assert.equal(matchContacts("INSS").length,2)
+assert.equal(matchContacts("TGSS").length,1)
+for(const [n] of ssPhoneData()){
+ assert(publicTel(n))
+ assert.equal(matchContacts(n)[0].type,'ss')
+ assert(phoneResults(n).includes('tel:+34'+n))
+ assert(!publicTel(n+'0'))
+}
+assert(sensitive('915421177')&&!publicTel('915421177'))
+for(const [d,cents] of [[1,0],[3,0],[4,6000],[15,72000],[16,78000],[20,102000],[21,109500],[30,177000],[365,2689500]])assert.equal(ssAmounts('100',d,'comun').total,cents)
+assert.equal(ssAmounts('60',30,'comun').total,106200)
+assert.equal(ssAmounts('60',1,'profesional').total,0)
+assert.equal(ssAmounts('60,00',2,'profesional').total,4500)
+for(const [b,d] of [['',1],['0',1],['12.567',1],['100',366],['100',0],['-50',20],['a',1],['10','1.5']])assert.equal(ssAmounts(b,d,'comun'),null)
+assert.equal(ssAmounts(100,30,'otro'),null)
+assert.equal(itRegions.length,20)
+assert.equal(itRegions.filter((_,i)=>i!==1).reduce((s,r)=>s+r[3],0),itRegions[1][3])
+assert.deepEqual(itRegions[0].slice(1,6),[48.6,53.9,120012,115.87,7.17])
+assert.deepEqual(itProfiles.map(g=>g.reduce((s,r)=>s+r[2],0)),[1975765,1975764,1975765])
+assert.equal(itSectors.length,22)
+assert.deepEqual(itSectors[17],['R',128.25,7.64,4.5,2.5])
+for(const set of Object.values(itAccidents)){
+ for(const [total,work,travel,low,high,fatal] of set){assert.equal(total,work+travel);assert.equal(total,low+high+fatal)}
+ for(let i=0;i<6;i++)assert.equal(set[3][i],set[0][i]+set[1][i]+set[2][i])
+}
+for(eu of [false,true]){
+ for(const k of ['seguridad','zonas'])assert(menuMatches('').includes(k))
+ for(const [q,k] of [['bajas por zonas','zonas'],['baja gipuzkoa','zonas'],['inss','seguridad'],['gsin','seguridad']])assert(menuMatches(q).includes(k),q)
+ for(const v of ['tramites','contacto','subsidio']){
+  location.hash='#seguridad/'+v;route()
+  assert.equal(page,'seguridad')
+  assert.equal(tab,v)
+  assert(!pageIntro().includes('undefined'))
+  if(v==='contacto')for(const [n] of ssPhoneData())assert(pageIntro().includes('tel:+34'+n))
+  if(v==='tramites')for(const [key] of ssCategories())assert(ssTasks(key).includes('https://prestaciones.seg-social.es/'))
+  if(v==='subsidio')assert(ssCalculation('60',30,'comun').includes('1.062,00'))
+ }
+ for(const v of ['territorios','ccaa','perfil']){
+  location.hash='#zonas/'+v;route()
+  assert.equal(page,'zonas')
+  assert.equal(tab,v)
+  const count=zoneDataset().groups?.length||1
+  for(let i=0;i<count;i++){
+   zones.kind=String(i)
+   const d=zoneDataset(),csv=zoneCSV()
+   assert.equal(csv.length,1+d.metrics.length*d.rows.length*(d.prior?2:1))
+   assert(csv.slice(1).every(row=>row[8].startsWith('https://')&&row.every(x=>typeof x==='string')))
+   if(v==='perfil'&&i===3)assert.equal(csv[35][6],'4,5')
+   for(let j=0;j<d.metrics.length;j++){
+    zones.metric=String(j)
+    zones.row=String(d.rows.length-1)
+    const html=pageIntro()
+    assert(!html.includes('NaN')&&!html.includes('undefined')&&!html.includes('Infinity'))
+    assert(html.includes('zone:csv'))
+   }
+   zones=zoneState()
+  }
+ }
+ go('home')
+ assert(home().includes('ss:contacto'))
+ for(const [q,button] of [['bajas por territorio','go:zonas'],['teléfono seguridad social','ss:contacto'],['cita previa INSS','ss:contacto'],['cuánto cobro de baja','ss:subsidio']]){
+  flow=null;term=q
+  assert(results().includes(button),q)
+ }
+ term='';flow=null
+}
+eu=false
+console.log('Trámites, contactos, subsidio, series, coherencia, filtros y descargas comprobados en ES/EU')
 const fullNav=menuMatches('')
 assert.equal(new Set(fullNav).size,fullNav.length)
 assert.equal(essential.length,4)
@@ -228,7 +300,7 @@ for(const s of sources.filter(x=>isDocument(x.id))){
 }
 assert(documentBody('far-list','15').includes('SEMAGLUTIDA'))
 assert(documentBody('adapt','21').includes('SRM 040A'))
-assert.equal(contacts.length,24)
+assert.equal(contacts.length,27)
 assert.equal(matchContacts("teléfono de ortoprótesis en Gipuzkoa")[0].nums.length,3)
 assert.equal(matchContacts("943 02 30 06")[0].type,'va')
 assert.equal(matchContacts("reintegros en Álava")[0].type,'refund')

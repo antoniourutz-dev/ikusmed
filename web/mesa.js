@@ -4,6 +4,7 @@ const calendarIds=['ges-meses','ges-fiestas','ges-alzada','ges-reposicion','ges-
 const waitLink=()=>jump('espera','espera')
 const calendarLink=()=>btn('territorial',icon('calendar',17)+tr('Plazos y festivos','Epeak eta jaiegunak'),'mini')
 function crossLinks(c){
+ if(c.area==='it')return jump('seguridad','seguridad')+ssJump('contacto',tr('Contactar con el INSS','GSINekin harremanetan jarri'))
  if(['cen-profesionales','cen-evaluacion'].includes(c.id))return jump('colegiados','colegiados')
  if(cardWaitIds.includes(c.id))return waitLink()
  if(calendarIds.includes(c.id))return calendarLink()
@@ -14,6 +15,11 @@ function shortcuts(q){
  if(!q||outside(q)||missingYear(q)||sensitive(q))return ''
  const n=norm(q)
  let actions=''
+ if(/seguridad social|gizarte segurantza|\b(inss|gsin|tgss|caiss)\b|pago directo|cita previa|subsidio|prestacion.*baja|cuanto (cobr|pag)|zenbat kobr/.test(n)){
+  actions+=/cita|telefono|llamar|contact|oficina|horario|hitzordu|tgss|caiss/.test(n)?ssJump('contacto',tr('Teléfonos y cita · Seguridad Social','Telefonoak eta hitzordua · Gizarte Segurantza')):jump('seguridad','seguridad')
+  if(/cuanto|subsidio|simula|zenbat/.test(n))actions+=ssJump('subsidio',tr('Calcular subsidio','Kalkulatu subsidioa'))
+ }
+ if(/absentismo|prevalencia|incidencia|baja.*(provincia|zona|territorio|euskadi|gipuzkoa|alava|bizkaia|lurralde)|estadistica.*(baja|incapacidad| it)|datos.*baja|bajak.*datu/.test(n))actions+=jump('zonas','zonas')
  if(/colegia|colegio.*medic|registro.*profesional|buscar.*medic|medik.*bilatu|elkargo|icoma|cgcom|comgi|\bcmb\b/.test(n))actions+=jump('colegiados','colegiados')
  if((!area||area==='it')&&/calcula.*(baja|incapacidad| it)|dias de baja|baja medica|baja laboral|partes? de confirmacion|baja.*(kalkul|egun)|berrespen agiri/.test(n))actions+=btn('calc:it',icon('calc',17)+tr('Calcular una baja','Baja kalkulatu'),'mini')
  if((!area||area==='it')&&/cepross|osalan|salud laboral|enfermedad(es)? profesional|sospecha.*laboral|accidentes? (de trabajo|laboral)|laneko (osasun|istripu|gaixotasun)|lanbide gaixotasun/.test(n))actions+=btn('labor:'+(/accidente|istripu/.test(n)?'accidentes':/sospecha|susmo/.test(n)?'sospecha':'partes'),icon('it',17)+label('labor'),'mini')
@@ -31,6 +37,7 @@ function waitTeaser(){
 function homeBody(){
  const changes=cards.filter(c=>checksFor(c).some(k=>statusMap[k]?.changed))
  return '<div id="homebody">'+frontDoor()+
+ '<div class="ss-quick">'+ssJump('tramites',label('seguridad'),'textbtn')+ssJump('contacto',tr('Teléfonos y cita','Telefonoak eta hitzordua'),'textbtn')+btn('go:zonas',icon('zonas',17)+label('zonas'),'textbtn')+'</div>'+
  '<div class="desk-grid"><section>'+heading(tr('Consultas frecuentes','Ohiko kontsultak'),btn('go:all',tr('Ver todas','Ikusi guztiak')+' →','textbtn'))+rows(hot.map(k=>byId[k]))+
  (recents.length?heading(tr('Vistas en esta sesión','Saio honetan ikusitakoak'),btn('clear',tr('Limpiar','Garbitu'),'textbtn'))+rows(recents.slice(0,4).map(k=>byId[k])):'')+
  heading(tr('Guías por tema','Gaiaren araberako gidak'))+quickPaths()+'</section>'+

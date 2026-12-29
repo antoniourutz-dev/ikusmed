@@ -11,6 +11,7 @@ const strip=()=>'<div class="territory noprint">'+official()+jump('dir','tel')+t
 const links=ks=>'<div class="actions">'+ks.map(k=>Array.isArray(k)?sourceBtn(...k):sourceBtn(k)).join('')+'</div>'
 const quickCard=(id,title)=>btn('open:'+id,esc(title||txt(byId[id]).q),'mini')
 const contactTypes={
+ ss:['Seguridad Social','Gizarte Segurantza','seguridad social estatales prestazioak'],
  ort:['Ortoprótesis','Ortoprotesiak','ortopedia ortoprotésica ortoprotesis protesis visado material'],
  rei:['Autorizaciones y reintegros','Baimenak eta itzulketak','autorizacion previa reintegros gastos desplazamientos asistencia sanitaria prestaciones reintegro derivaciones viajes'],
  auth:['Autorización previa','Aurretiko baimena','autorizaciones asistencia previa'],
@@ -33,10 +34,11 @@ const contacts=[
  [biz,'ort','944031500','ortoprotesis-bi'],[biz,'rei','944031500','imPrestacionesBizkaia'],[biz,'va','944031500','','Alameda Rekalde 39 · 48008 Bilbao'],
  [biz,'main','944032400','imedicaBilbao'],[biz,'office','946007720','imedicaEzkerraldea','Lurkizaga 6 · 48902','Barakaldo','Ezkerraldea'],
  [biz,'office','944032900','ImedicaUribe','Alango 30 · 48993','Getxo','Uribe'],
- ['Euskadi','reg','','registrodevoluntadesanticipadas-san','Donostia / San Sebastián 1 · 01010 Vitoria-Gasteiz']
+ ['Euskadi','reg','','registrodevoluntadesanticipadas-san','Donostia / San Sebastián 1 · 01010 Vitoria-Gasteiz'],
+ ...ssPhoneData().map(([n,,,,keys])=>['INSS / TGSS','ss',n,'','','',keys])
 ].map(([region,type,tels,mail,address=addresses[region],town='',osi=''])=>({
  region,type,nums:tels.split(' ').filter(Boolean),mail:mail?mail+'@euskadi.eus':'',address,town,osi,
- search:norm([region,...contactTypes[type],address,town,osi,mail?.startsWith('im')?mail:'',tels].join(' '))
+ search:norm([type==='ss'?'':region,...contactTypes[type],address,town,osi,mail?.startsWith('im')?mail:'',tels].join(' '))
 }))
 const telDigits=t=>t.trim().replace(/^(?:\+34|0034)/,'').replace(/[ .-]/g,'')
 const publicTel=s=>/^([+0-9 .-]+)$/.test(s)&&contacts.some(c=>c.nums.includes(telDigits(s.trim())))
@@ -49,6 +51,7 @@ function matchContacts(s,region=''){
  return hits
 }
 function contactBox(c){
+ if(c.type==='ss')return ssPhoneCard(c)
  const [es,eus]=contactTypes[c.type],t=tr(es,eus)
  const srcId=['va','reg'].includes(c.type)?'ayu6':'dir'
  return '<section class="contact box"><small>'+esc(c.region+(c.osi?' · '+c.osi:''))+'</small><h3>'+esc(c.town||t)+'</h3><div>'+esc(c.address)+'</div>'+
@@ -59,14 +62,14 @@ function contactBox(c){
  ({va:sourceBtn('va-cita',tr('Pedir cita','Hitzordua hartu')),ort:toOrth(),rei:jump('rei','rei',tr('Trámites','Izapideak'))}[c.type]||'')+'</div></section>'
 }
 const grid=cs=>'<div class="contactgrid">'+cs.map(contactBox).join('')+'</div>'
-const dirControls=()=>select('territory',[['',tr('Todos los territorios','Lurralde guztiak')],[gip,gip],[ara,'Araba / Álava'],[biz,biz],['Euskadi',tr('Registro central','Erregistro nagusia')]],kind)
+const dirControls=()=>select('territory',[['',tr('Todos los territorios','Lurralde guztiak')],[gip,gip],[ara,'Araba / Álava'],[biz,biz],['INSS / TGSS',label('seguridad')],['Euskadi',tr('Registro central','Erregistro nagusia')]],kind)
 function phones(){
  if(sensitive(filter)&&!publicTel(filter))return block()
  const cs=matchContacts(filter,kind)
  return '<div class="actions">'+official()+sourceBtn('ayu6',tr('Contactos del Registro','Erregistroko kontaktuak'))+'</div>'+
  heading(cs.length+' '+tr('contactos','kontaktu'),filter||kind?btn('go:dir',tr('Quitar filtros','Kendu iragazkiak'),'textbtn'):'')+
  (cs.length?grid(cs.slice(0,limit))+more(cs.length):info(tr('Sin coincidencias. Prueba otro municipio, territorio o servicio.','Emaitzarik gabe. Saiatu beste udalerri, lurralde edo zerbitzu batekin.')))+
- info(tr('Contactos públicos consultados el 18/12/2026. Confirma la oficina competente y el canal de entrega antes de enviar documentación. Evita datos de salud en el correo general.','2026/12/18an kontsultatutako kontaktu publikoak. Egiaztatu bulego eskuduna eta agiriak aurkezteko bidea. Ez bidali osasun daturik postontzi orokorrera.'))
+ info(tr('Contactos públicos de Euskadi consultados el 18/12/2026 y de la Seguridad Social el 29/12/2026. Confirma la oficina competente y el canal de entrega antes de enviar documentación. Evita datos de salud en el correo general.','Euskadiko kontaktuak 2026/12/18an eta Gizarte Segurantzakoak 2026/12/29an kontsultatu dira. Egiaztatu bulego eskuduna eta agiriak aurkezteko bidea. Ez bidali osasun daturik postontzi orokorrera.'))
 }
 const isPhoneQuery=s=>publicTel(s)||/\b(telefono\w*|tel|llamar|contacto\w*|direccion|correo|centralita|directorio|horario|bulego\w*|helbide\w*)\b/.test(norm(s))
 function phoneResults(s){

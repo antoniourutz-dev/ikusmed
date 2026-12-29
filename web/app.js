@@ -5,7 +5,7 @@ const storage={get(k,d){try{return JSON.parse(localStorage.getItem('ikusmed-'+k)
 let eu=storage.get('eu',false), saved=storage.get('saved',[]), flags=storage.get('flags',{}), recents=[], checked={}, src={}, cards=[], byId={}, products=[], stores=[], index=[], sources=[], page='home',term='',area='',kind='',active='',limit=20, filter='',ttimer
 const tr=(a,b)=>eu?b:a, txt=c=>eu?c.eu:c
 const areas={it:['Incapacidad temporal','Aldi baterako ezintasuna'],far:['Medicamentos y visados','Botikak eta bisatuak'],ort:['Ortoprótesis','Ortoprotesiak'],ayu:['Ayudas y prestaciones','Laguntzak eta prestazioak'],rei:['Autorizaciones y reintegros','Baimenak eta itzulketak'],seg:['Segunda opinión','Bigarren iritzia'],cen:['Centros sanitarios','Osasun-zentroak'],pro:['Productos sanitarios','Osasun-produktuak'],der:['Derechos del paciente','Pazientearen eskubideak'],ges:['Gestión administrativa','Administrazio-kudeaketa']}
-const labels={colegiados:['Médicos colegiados','Mediku elkargokideak'],labor:['Salud laboral','Laneko osasuna'],espera:['Listas de espera','Itxarote-zerrendak'],mapa:['Índice de normas','Arauen aurkibidea'],conciertos:['Centros concertados','Itunpeko zentroak'],normas:['Normativa y protocolos','Araudia eta protokoloak'],dva:['Voluntades anticipadas','Aurretiazko borondateak'],services:['Servicios de Inspección','Ikuskaritza zerbitzuak'],live:["Datos oficiales","Datu ofizialak"],aid:['Comprobador de copago','Koordainketaren egiaztapena'],home:['Inicio','Hasiera'],saved:['Guardadas','Gordeak'],sources:['Fuentes oficiales','Iturri ofizialak'],tools:['Herramientas','Tresnak'],review:['Revisiones','Berrikuspenak'],all:['Todas las consultas','Kontsulta guztiak'],results:['Resultados','Emaitzak'],calc:['Calculadoras','Kalkulagailuak'],guide:['Consulta guiada','Kontsulta gidatua'],lists:['Listas de comprobación','Egiaztapen-zerrendak'],dir:['Directorio telefónico','Telefono direktorioa'],catalog:['Catálogos','Katalogoak'],help:['Ayuda y privacidad','Laguntza eta pribatutasuna'],info:['Sobre IkusMed','IkusMed-i buruz'],guia:['Guía','Gida'],tramite:['Trámite','Izapidea'],norma:['Normativa','Araudia']}
+const labels={seguridad:['Seguridad Social','Gizarte Segurantza'],zonas:['Bajas por territorio','Bajak lurraldeka'],colegiados:['Médicos colegiados','Mediku elkargokideak'],labor:['Salud laboral','Laneko osasuna'],espera:['Listas de espera','Itxarote-zerrendak'],mapa:['Índice de normas','Arauen aurkibidea'],conciertos:['Centros concertados','Itunpeko zentroak'],normas:['Normativa y protocolos','Araudia eta protokoloak'],dva:['Voluntades anticipadas','Aurretiazko borondateak'],services:['Servicios de Inspección','Ikuskaritza zerbitzuak'],live:["Datos oficiales","Datu ofizialak"],aid:['Comprobador de copago','Koordainketaren egiaztapena'],home:['Inicio','Hasiera'],saved:['Guardadas','Gordeak'],sources:['Fuentes oficiales','Iturri ofizialak'],tools:['Herramientas','Tresnak'],review:['Revisiones','Berrikuspenak'],all:['Todas las consultas','Kontsulta guztiak'],results:['Resultados','Emaitzak'],calc:['Calculadoras','Kalkulagailuak'],guide:['Consulta guiada','Kontsulta gidatua'],lists:['Listas de comprobación','Egiaztapen-zerrendak'],dir:['Directorio telefónico','Telefono direktorioa'],catalog:['Catálogos','Katalogoak'],help:['Ayuda y privacidad','Laguntza eta pribatutasuna'],info:['Sobre IkusMed','IkusMed-i buruz'],guia:['Guía','Gida'],tramite:['Trámite','Izapidea'],norma:['Normativa','Araudia']}
 const label=k=>tr(...(areas[k]||labels[k]||[k,k]))
 const toolsList={calc:['Plazos de IT, trámites y ortoprótesis','ABE, izapide eta ortoprotesien epeak'],lists:['Documentación por trámite','Izapide bakoitzeko agiriak'],guide:['Resuelve tu duda paso a paso','Argitu zalantzak urratsez urrats'],dir:['Oficinas y ortopedias conveniadas','Bulegoak eta itunpeko ortopediak'],catalog:['Visados, dietéticos y ortoprótesis','Bisatuak, dietetikoak eta ortoprotesiak']}
 const hot=['it-mutua','far-visado','ort-renovar','seg-supuestos','rei-urgencia']
@@ -121,6 +121,8 @@ function pageIntro(){
  if(page==='home')return home()
  let top='<div class="title"><h1>'+label(page)+'</h1>'+(areas[page]?btn('start:'+page,icon('guide',18)+label('guide'),'mini'):'')+'</div>'
  if(page==='colegiados')return top+doctorPage()
+ if(page==='seguridad')return top+ssPage()
+ if(page==='zonas')return top+zonePage()
  if(page==='labor')return top+laborPage()
  if(page==='espera')return top+waitPage()
  if(page==='mapa')return top+mapPage()
@@ -131,7 +133,7 @@ function pageIntro(){
  if(page==='saved')return top+(saved.length?rows(saved.map(k=>byId[k])):`<div class="box empty">${badge('saved')}<h2>${tr('Ten tus fichas a mano','Izan fitxak eskura')}</h2><p>${tr('Usa el marcador de una ficha para guardarla en este navegador.','Erabili fitxaren laster-marka nabigatzaile honetan gordetzeko.')}</p>${btn('go:all',label('all'),'primary')}</div>`)
  if(page==='sources')return top+portalBar()+info(tr('Selección de fuentes públicas consultadas el 17, 18 y 27/12/2026. Abre la versión oficial antes de aplicar un criterio. Los listados mensuales pueden cambiar.','2026/12/17an, 18an eta 27an kontsultatutako iturri publikoen hautaketa. Ireki bertsio ofiziala irizpidea aplikatu aurretik. Hilabeteko zerrendak alda daitezke.'))+'<div class="controls">'+input('filter',tr('Buscar por título, norma o entidad','Bilatu izenburua, araua edo erakundea'),filter)+areaSelect()+select('kind',[['',tr('Todos los tipos','Mota guztiak')],...['norma','tramite','guia'].map(k=>[k,label(k)])],kind)+'</div><div id="out">'+library()+'</div>'
  if(areas[page]||['all','results'].includes(page)){
- let extras={it:['calc','labor','it6','mt'],far:['live','catalog','far-cima','far-bif','far-gv','nom'],pro:['pro-index','pro-an1','pro-an2'],ort:['ort-index','dir','ort5'],ayu:['dva','aid','ayu2'],cen:['colegiados','cen3','cen4','reg'],seg:['seg1','seg2'],rei:['conciertos','rei2','rei3','rei4'],der:['sapu','derechos','aepd','mapa'],ges:['dir','calc','espera','sapu']}[page]
+ let extras={it:['calc','seguridad','zonas','labor','it6','mt'],far:['live','catalog','far-cima','far-bif','far-gv','nom'],pro:['pro-index','pro-an1','pro-an2'],ort:['ort-index','dir','ort5'],ayu:['dva','aid','ayu2'],cen:['colegiados','cen3','cen4','reg'],seg:['seg1','seg2'],rei:['conciertos','rei2','rei3','rei4'],der:['sapu','derechos','aepd','mapa'],ges:['dir','calc','espera','sapu']}[page]
  return top+'<div class="controls">'+searchBar()+(areas[page]?'':areaSelect())+'</div>'+protect()+(extras?'<div class="actions extras">'+extras.map(k=>k==='ort-index'?toOrth():['pro-index','catalog'].includes(k)?btn('cat:'+(k==='catalog'?'far':'pro'),label('catalog'),'mini'):src[k]?sourceBtn(k,({'far-cima':'CIMA','far-bif':'BIFIMED',cen3:tr('Tramitación','Izapideak'),cen4:'REGCESS',seg1:tr('Decreto 149/2007','149/2007 Dekretua')})[k]):btn('go:'+k,icon(k,17)+(k==='aid'?tr('Comprobar ayuda','Egiaztatu laguntza'):label(k)),'mini')).join('')+'</div>':'')+(page==='ort'?shelf():'')+'<div id="out">'+results()+'</div>'
  }
  return top+contextBar()+toolView()
@@ -139,7 +141,7 @@ function pageIntro(){
 function render(){
  frame()
  document.title=label(page)+' · IkusMed · Gipuzkoa'
- $('#main').innerHTML=pageIntro()+`<footer><span>${icon('calendar',16)}${tr('Consulta de fuentes · 17, 18 y 27 dic 2026','Iturrien kontsulta · 2026 abe 17, 18, 27')}</span>${btn('go:help',tr('Piloto pendiente de validación profesional','Proba profesionalek balioztatu gabe'),'textbtn')}</footer>`
+ $('#main').innerHTML=pageIntro()+`<footer><span>${icon('calendar',16)}${tr('Consulta de fuentes · 17–29 dic 2026','Iturrien kontsulta · 2026 abe 17–29')}</span>${btn('go:help',tr('Piloto pendiente de validación profesional','Proba profesionalek balioztatu gabe'),'textbtn')}</footer>`
 }
 function go(next,options={}){
  if(page==='colegiados'&&next!==page)resetDoctors()
@@ -157,7 +159,7 @@ function route(){
  if($('#reader').open)$('#reader').close()
  const [k,v,code]=location.hash.slice(1).split('/')
  if(k==='f'&&Object.hasOwn(byId,v)){if(!$('#side').children.length)render();openCard(v,false);return}
- let next=Object.hasOwn(areas,k)||['home','services','conciertos','dva','saved','sources','tools','review','all','results','calc','guide','lists','dir','catalog','help','aid','live','normas','espera','mapa','labor','colegiados'].includes(k)?k:'home'
+ let next=Object.hasOwn(areas,k)||['home','services','conciertos','dva','saved','sources','tools','review','all','results','calc','guide','lists','dir','catalog','help','aid','live','normas','espera','mapa','labor','colegiados','seguridad','zonas'].includes(k)?k:'home'
  closeDialog();flow=null;currentCase='';confirmList='';calcMemo={};page=next;area=areas[next]?next:'';term='';filter='';kind='';limit=20;resetTool({tab:v,product:next==='calc'&&v==='ort'&&products.find(p=>p.codePart===norm(code))?.code});restoreCatalog({entry:next==='catalog'?code:''})
  if(next==='labor')resetLabor(v)
  if(next==='espera')resetWait(v,code)
@@ -200,6 +202,10 @@ function copyText(s){
 function cardText(c){let v=txt(c);return [v.q,stateText(c),...govRows(c).map(p=>p.join(" · ")),v.a,...v.steps.map((s,i)=>i+1+'. '+s),v.warn,...c.refs.map(([k,t,h])=>src[k].title+' · '+t+' '+ext(k,h)),tr('IkusMed · Piloto sin validar','IkusMed · Balioztatu gabeko proba')+' · '+reviewed(c)].join('\n\n')}
 const reasons=[['Revisar la respuesta','Berrikusi erantzuna'],['Fuente desactualizada','Iturri zaharkitua'],['Falta información','Informazioa falta da'],['Revisar traducción','Berrikusi itzulpena']]
 function dispatch(a,b){
+ if(a==='zone')return zoneAction(b)
+ if(a==='ss')return go('seguridad',{tab:b})
+ if(a==='sspick')return ssPick(b)
+ if(a==='ssreset'||a==='ssexample')return ssFill(a==='ssexample')
  if(a==='doctor')return doctorAction(b)
  if(a==='sick')return sickAction(b)
  if(a==='labor')return laborAction(b)

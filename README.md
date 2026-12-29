@@ -92,3 +92,14 @@ La ruta `#colegiados` enlaza las consultas individuales de Álava, Gipuzkoa y Bi
 La opción Mi lista procesa localmente dos columnas de uso autorizado con nombre y número. Admite pegar desde una hoja de cálculo o seleccionar CSV o TSV en UTF-8 de hasta 4 MB. Se conserva el cero inicial si el dato original es texto. Los nombres repetidos con números diferentes siguen visibles. Si un mismo número tiene nombres distintos, se excluye y se contabiliza el conflicto. La lista se descarta al cambiar de sección o abandonar la página. Los enlaces no contienen los valores de la consulta. La copia explícita del número usa el portapapeles del dispositivo.
 
 No se incorpora un censo personal al repositorio, al servidor ni al almacenamiento del navegador. Las pruebas utilizan datos sintéticos.
+
+## Seguridad Social y datos de bajas · 29/12/2026
+
+- `#seguridad` reúne 14 servicios del Portal de Prestaciones y enlaza las fichas de incapacidad temporal, sus modelos de solicitud, el manual del INSS y la normativa. El aviso de revisión de altas de mutuas distingue los plazos del art. 4 del RD 1430/2009 y la descripción de la web de tramitación.
+- `#seguridad/contacto` separa las consultas al INSS, la cita y la Tesorería. La información de oficinas se abre en el localizador oficial. Solo los tres teléfonos institucionales completos añadidos al directorio admiten búsqueda como número público.
+- `#seguridad/subsidio` estima el importe bruto del subsidio ordinario para personas asalariadas en el régimen general, con derecho reconocido y contrato vigente. Los cálculos usan la base diaria indicada, céntimos por tramo y días naturales del 1 al 365. No representa una nómina ni los supuestos especiales. Se procesa localmente.
+- `#zonas` separa las memorias de mutuas 2023 y 2024 (cuadros 11–13) de los accidentes de trabajo con baja de Osalan publicados por Eustat en la tabla 0009599 (2024 y 2025). La cobertura de las mutuas es parcial.
+- `#zonas/ccaa` utiliza la metodología revisada el 21 de diciembre de 2026. Transcripción del anexo de septiembre de 2026, páginas 24 y 25. La variación de duración de la Comunitat Valenciana está tapada en el gráfico y se conserva como dato ausente.
+- `#zonas/perfil` recoge datos estatales por contingencias comunes de las tablas 3, 4, 7, 8, 11, 12 y 13. Se conservan las cifras publicadas, incluido el desfase de un proceso entre los grupos de edad de la tabla 12 y su total. No se combinan desgloses independientes ni se extrapolan al ámbito local.
+
+Son cortes estáticos con enlaces a los originales. Al actualizar, comprobar fechas, cobertura, denominadores y redondeos, ajustar las series y las pruebas y ejecutar npm test. Cada CSV incluye la serie seleccionada con todos los indicadores y sus URL. Ningún formulario de la web recoge informes personales ni realiza trámites ante la Seguridad Social.

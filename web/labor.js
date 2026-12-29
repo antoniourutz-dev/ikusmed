@@ -45,7 +45,7 @@ function occupationData(dim,sex){
  })
 }
 const workPdf=i=>link(laborSources[i],'CEPROSS '+i+' ↗','mini')
-const workHelp=()=>'<div class="actions extras noprint">'+btn('labor:sospecha',icon('lists',17)+tr('Revisar una sospecha','Susmo bat aztertu'),'mini')+quickCard('it-contingencia',tr('Determinar la contingencia','Kontingentzia zehaztea'))+btn('calc:it',icon('calc',17)+tr('Calcular una baja','Baja kalkulatu'),'mini')+'</div>'
+const workHelp=()=>'<div class="actions extras noprint">'+jump('zonas','zonas')+btn('labor:sospecha',icon('lists',17)+tr('Revisar una sospecha','Susmo bat aztertu'),'mini')+quickCard('it-contingencia',tr('Determinar la contingencia','Kontingentzia zehaztea'))+btn('calc:it',icon('calc',17)+tr('Calcular una baja','Baja kalkulatu'),'mini')+'</div>'
 function partsView(){
  const dim=labor.laborDim,sex=labor.laborSex
  const rows=occupationData(dim,sex),sums=[1,2,3].map(i=>rows.reduce((s,r)=>s+r[i],0))
