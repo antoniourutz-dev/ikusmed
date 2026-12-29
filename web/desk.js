@@ -1,6 +1,7 @@
 'use strict'
 // A local view preference, never authentication or authorization. Only predefined IDs are persisted.
 const deskTasks=[
+ ['atencion','aw:start','lists','Atención administrativa','Administrazio-arreta','Guiones y trámites','Gidoiak eta izapideak'],
  ['it','calc:it','calc','Calcular una baja','Baja kalkulatu','Hitos y revisiones','Mugarriak eta berrikuspenak'],
  ['visado','visa:start','far','Visado farmacéutico','Farmazia-bisatua','CN, fuentes y documentación','KN, iturriak eta agiriak'],
  ['ort','cat:ort','ort','Ortoprótesis','Ortoprotesiak','Códigos, importes y visado','Kodeak, zenbatekoak eta bisatua'],
@@ -24,7 +25,7 @@ const deskProfiles={
  medicine:{label:['Medicina','Medikuntza'],tasks:['it','visado','conciertos','ort','sospecha','cn'],cards:['it-alta','it-prorroga','far-informe','rei-concertado']},
  nursing:{label:['Enfermería','Erizaintza'],tasks:['visado','ort','derechos','sospecha','conciertos','dir'],cards:['far-visado','ort-ec','der-copia','rei-concertado']},
  technical:{label:['Personal técnico','Teknikariak'],tasks:['normas','visado','ort','labor','zonas','plazos'],cards:['far-informe','ort-ec','ges-plazo','it-mutua']},
- administrative:{label:['Administración','Administrazioa'],tasks:['inss','tramites','plazos','dir','colegiados','derechos'],cards:['ges-plazo','cen-profesionales','der-copia','rei-concertado']}
+ administrative:{label:['Administración','Administrazioa'],tasks:['atencion','inss','tramites','plazos','dir','derechos'],cards:['ges-plazo','cen-profesionales','der-copia','rei-concertado']}
 }
 const deskTaskIDs=new Set(deskTasks.map(x=>x[0]))
 const deskSafeRole=r=>typeof r==='string'&&Object.hasOwn(deskProfiles,r)?r:'general'

@@ -589,6 +589,49 @@ numbers={...numbers,itRegime:''};assert(!sickResult().includes('data-it-mileston
 numbers={itRegime:'ordinary',start:'2023-05-17',asOf:'2023-05-31',previous:0};assert(sickResult().includes('17/05/2023'));assert(!sickResult().includes('data-it-milestone="365"'))
 console.log('P2 Derivaciones: territorialidad, histórico, continuidad, vías y hitos IT 365/545 comprobados')
 
+// P2 administration: generic phone scripts, official forms, boundaries and escalation.
+go('atencion');assert.equal(page,'atencion');assert.equal(aw.topic,'')
+assert.equal(new Set(awTopics.map(t=>t.id)).size,18)
+for(const lang of [false,true]){
+ eu=lang
+ for(const t of awTopics){
+  aw={...awNew({adminTopic:t.id}),territory:'Gipuzkoa'}
+  assert(t.cards.every(id=>byId[id]),t.id)
+  assert(t.forms.every(([id])=>src[id]),t.id)
+  assert(!/undefined|NaN/.test(adminWorkPage()),t.id)
+  assert(awPrint().includes(tr(...t.label)))
+ }
+}
+eu=false
+aw={...awNew({adminTopic:'queja'}),territory:'Gipuzkoa'}
+for(const [k] of awChecks)aw.marks[k]='checked'
+assert(awAssess().complete)
+assert(awScript().includes('no suspende por sí solo sus plazos'))
+aw.intent='third';assert(awAssess().issues.some(x=>x.id==='identity'));assert(awScript().includes('No puedo confirmar ni facilitar datos'))
+aw.identity='verified';assert(awAssess().issues.some(x=>x.id==='case'));assert(!awAssess().complete);assert(awScript().includes('expediente oficial autorizado'))
+aw={...awNew({adminTopic:'notificacion'}),territory:'Araba',intent:'deadline'}
+assert(awAssess().issues.some(x=>x.id==='deadline'));assert(awScript().includes('Un aviso no es necesariamente una notificación'))
+aw.priority='clinical';assert(awScript().includes('112'));assert(!awBody(awTopic()).includes('data-a="territorial"'));assert(!awBody(awTopic()).includes('aw-forms'))
+aw={...awNew(),priority:'clinical'};assert(adminWorkPage().includes('SOS Deiak · 112'))
+aw={...awNew({adminTopic:'copago'}),territory:'Bizkaia'}
+assert(awAssess().issues.some(x=>x.id==='closed'));assert(awScript().includes('2026 ha cerrado'))
+assert(!awSourcePanel(awTopic()).includes('0336326'))
+aw={...awNew({adminTopic:'derivacion'}),territory:'Gipuzkoa'};assert(awSourcePanel(awTopic()).includes('0608501'));assert(awBody(awTopic()).includes('dw:start'))
+aw={...awNew({adminTopic:'reintegro'}),territory:'Gipuzkoa'};assert(awSourcePanel(awTopic()).includes('060860'))
+const oldAwControl=statusMap['gv/ins'];statusMap['gv/ins']={changed:true}
+assert(awAssess().issues.some(x=>x.id==='source'));assert(awScript().includes('versión vigente'))
+if(oldAwControl)statusMap['gv/ins']=oldAwControl;else delete statusMap['gv/ins']
+assert(awSourcesStale({...awTopic(),cards:['unknown']}))
+aw={...awNew({adminTopic:'it'}),territory:'Araba'};for(const [k] of awChecks)aw.marks[k]='checked'
+adminWorkChange({id:'awIntent',value:'file'});assert.equal(Object.keys(aw.marks).length,0)
+assert.equal(aw.identity,'')
+adminWorkAction('directory');assert.equal(page,'dir');assert.equal(kind,'Araba')
+go('atencion');assert.equal(aw.topic,'');assert.equal(aw.territory,'')
+adminWorkAction('card-der-copia');assert.equal(aw.topic,'historia')
+assert(!Array.from(localData.values()).some(x=>String(x).includes('rectificacion')))
+assert(deskProfiles.administrative.tasks.includes('atencion'))
+console.log('P2 Atención administrativa: 18 guiones, ámbitos, fuentes, privacidad, escalado y reinicio comprobados')
+
 assert.equal(passages.length,176)
 assert.equal(passages.filter(t=>t.mode==='art').length,145)
 for(const v of volumes){

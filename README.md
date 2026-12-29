@@ -304,3 +304,41 @@ El corte anterior a junio de 2023 es una restricción conservadora del piloto,
 no la fecha jurídica de la reforma del art. 170 (17/05/2023). Se enlaza el
 [RDL 2/2023, DT 4.ª y DF 10.ª](https://www.boe.es/buscar/act.php?id=BOE-A-2023-6967)
 para contrastar la transición, incluidos procedimientos ya iniciados.
+
+### P2 · Atención administrativa (quinto circuito)
+
+La ruta `#atencion` es un escritorio de orientación general para consultas
+telefónicas o en mostrador. Está disponible en el menú, desde fichas
+relacionadas y como acceso prioritario de la vista Administración en P1
+(sin modificar las preferencias personalizadas previas). Los 18 guiones
+bilingües recogen consultas frecuentes: oficina, queja, copia de historia,
+representación, personas fallecidas, rectificación, notificación, subsanación,
+recurso, listas de espera, segunda opinión, derivaciones, reintegros, IT,
+visados, ortoprótesis, copago y voluntades anticipadas.
+
+Solo admite elecciones fijas. El territorio de la unidad, tipo de consulta y
+situación de escalado orientan la respuesta; la identidad/legitimación solo
+se marca si ha sido comprobada fuera, en el sistema oficial autorizado. No
+se consultan ni registran expedientes, ni se facilitan datos de terceros.
+Ante dudas de privacidad, fuente modificada o revisión vencida, se abstiene
+del fondo y remite a la unidad responsable. Si se desconoce el acto y su
+notificación, no fija el vencimiento. Ante emergencia sanitaria, prioriza el
+112 y oculta los formularios administrativos. Las cuatro comprobaciones
+genéricas se reinician al cambiar de contexto, no se almacenan y permiten
+imprimir una ficha genérica o copiar un guion orientativo, sin datos de caso.
+
+Enlaces al procedimiento y a la versión vigente del formulario en su fuente
+oficial, no copias que puedan quedar obsoletas. Por ejemplo:
+[SAPU](https://sede.euskadi.eus/informacion/servicio-de-atencion-al-paciente-y-usuario-departamento-salud/web01-a2inform/es/),
+[Ley 39/2015](https://www.boe.es/buscar/act.php?id=BOE-A-2015-10565),
+[autorización 0608501](https://www.euskadi.eus/web01-tramite/es/contenidos/autorizacion/autoriza_asistencia_cent_sanit/es_def/index.shtml),
+[reintegro 060860](https://www.euskadi.eus/web01-tramite/es/contenidos/ayuda_subvencion/financiacion_gastos_sanitarios/es_def/index.shtml),
+[INSS · formularios de IT](https://www.seg-social.es/wps/portal/wss/internet/Pensionistas/Servicios/34887/40968/41028/desc41028?changeLanguage=es),
+[voluntades anticipadas](https://www.euskadi.eus/informacion/voluntades-anticipadas-va/web01-a2inform/es/),
+[copago](https://www.euskadi.eus/informacion/ayudas-para-la-adherencia-al-tratamiento-copago/web01-a2inform/es/)
+y [SOS Deiak](https://www.euskadi.eus/sos-deiak-112/web01-a2larri/es/).
+La convocatoria de copago 2026 se identifica como cerrada, no como solicitud
+nueva. Se preserva la fecha de consulta y revisión editorial de cada ficha;
+la validación técnico-clínica, jurídica, lingüística y por personal competente
+de los cinco pilotos P2 sigue pendiente. Los guiones no sustituyen decisiones
+profesionales ni la normativa o expediente oficiales.
